@@ -117,13 +117,13 @@ namespace Abilities
             float baseValue = angleXCurveData.baseValue;
 
             currentAngles.x = angleXCurveData.curve.Evaluate(evaluationTime)
-                * baseValue;
+                * baseValue * Time.fixedDeltaTime;
 
             currentAngles.y = angleYCurveData.curve.Evaluate(evaluationTime)
-                * baseValue;
+                * baseValue * Time.fixedDeltaTime;
 
             currentAngles.z = angleZCurveData.curve.Evaluate(evaluationTime)
-                * baseValue;
+                * baseValue * Time.fixedDeltaTime;
 
             currentAngleRotation = AbilityTools.AnglesToRotation(currentAngles);
         }
