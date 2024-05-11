@@ -35,7 +35,7 @@ TagManager:
   - 
   - 
   - 
-  - 
+  - EffectLayer
   - 
   m_SortingLayers:
   - name: Default
