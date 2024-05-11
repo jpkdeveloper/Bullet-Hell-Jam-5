@@ -11,7 +11,6 @@ public class CameraFollow : MonoBehaviour
     public Camera mainCamera;
 
     public Transform aimLook;
-    public float aimAngle;
     Vector3 mousePos;
     private void Start()
     {
