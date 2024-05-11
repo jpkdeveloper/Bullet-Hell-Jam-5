@@ -20,7 +20,7 @@ public class CameraFollow : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        transform.position= target.transform.position;
+        transform.position = Vector3.Slerp(transform.position, target.transform.position, 5 * Time.deltaTime);
         mousePos = GetMousePosition().position;
         aimLook.position = GetMousePosition().position;
     }
