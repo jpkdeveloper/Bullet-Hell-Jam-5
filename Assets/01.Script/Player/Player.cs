@@ -6,8 +6,10 @@ using UnityEngine;
 public class Player : MonoBehaviour
 {
     [SerializeField] private Rigidbody rigidBody;
-    [SerializeField] private Transform model;
+    [SerializeField] public Transform model;
+    [SerializeField] public Transform headAim;
     [SerializeField] private Animator anim;
+    [SerializeField] private CameraFollow camFollow;
     [SerializeField] private float speed = 5;
     [SerializeField] private float turnSpeed = 360;
     [SerializeField] private Vector3 dirToMouse;
@@ -30,11 +32,6 @@ public class Player : MonoBehaviour
         world_input = model.transform.InverseTransformDirection(calculated_input.ToIso()).normalized * 2f;
         anim.SetFloat("x", world_input.x);
         anim.SetFloat("y", world_input.z);
-
-        //dirToMouse = (Aim()-transform.position).normalized;
-        //anim.SetFloat("aim_y", dirToMouse.z);
-        //anim.SetFloat("aim_x", dirToMouse.x);
-        //Debug.DrawRay(transform.position, dirToMouse);  
     }
 
     private void FixedUpdate()

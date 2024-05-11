@@ -1,3 +1,4 @@
+using NaughtyAttributes.Test;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
@@ -22,7 +23,6 @@ public class CameraFollow : MonoBehaviour
     {
         transform.position= target.transform.position;
         mousePos = GetMousePosition().position;
-        aimAngle = Vector3.Angle(transform.forward, transform.position - mousePos);
         aimLook.position = GetMousePosition().position;
     }
 
