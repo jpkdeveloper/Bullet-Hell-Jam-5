@@ -3,12 +3,14 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using static UnityEngine.ParticleSystem;
 
 
 public class ParticleWrapper
 {
     public ParticleSystem ParticleSystem { get; private set; }
     public ParticleSO ParticleSO { get; private set; }
+    private Particle[] particles;
 
     public ParticleWrapper(ParticleSO particleSO)
     {
@@ -42,6 +44,18 @@ public class ParticleWrapper
     {
         var mainModule = ParticleSystem.main;
         mainModule.startSize = size;
+
+        particles = new Particle[ParticleSystem.main.maxParticles];
+       
+        int numParticlesAlive = ParticleSystem.GetParticles(particles);
+
+        for (int i = 0; i < numParticlesAlive; i++)
+        {
+            particles[i].startSize = size; 
+        }
+
+
+        ParticleSystem.SetParticles(particles, numParticlesAlive);
     }
 
     public void ReturnParticles()
@@ -104,18 +118,18 @@ public class ParticleManager : StaticInstance<ParticleManager>
         return result;
     }
 
-    public void ReturnParticleSystemToPool(ParticleWrapper particleSystem)
+    public void ReturnParticleSystemToPool(ParticleWrapper particleWrapper)
     {
-        if (!particleSystemPools.ContainsKey(particleSystem.ParticleSO))
+        if (!particleSystemPools.ContainsKey(particleWrapper.ParticleSO))
         {
             return;
         }
 
         StartCoroutine(ReturnDelay());
-        particleSystem.AttachParticleSystem(transform);
-        particleSystem.Deactivate();
+        particleWrapper.AttachParticleSystem(transform);
+        particleWrapper.Deactivate();
 
-        particleSystemPools[particleSystem.ParticleSO].Enqueue(particleSystem);
+        particleSystemPools[particleWrapper.ParticleSO].Enqueue(particleWrapper);
     }
 
     public IEnumerator ReturnDelay()

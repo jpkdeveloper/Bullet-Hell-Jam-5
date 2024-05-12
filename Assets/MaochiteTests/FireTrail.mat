@@ -160,13 +160,13 @@ Material:
     - _Color: {r: 4.541205, g: 0, b: 0, a: 1}
     - _ColorAddSubDiff: {r: 1, g: 0, b: 0, a: 0}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
-    - _FresnelColor: {r: 238.85646, g: 11.533013, b: 0, a: 0}
+    - _FresnelColor: {r: 0.9282494, g: 0, b: 3.44159, a: 0}
     - _MainColor: {r: 1, g: 0, b: 0, a: 1}
     - _NoiseSpeed: {r: -0.1, g: 0.1, b: 0, a: 0}
     - _NoiseTiling: {r: 1, g: 1, b: 0, a: 0}
     - _SoftParticleFadeParams: {r: 0, g: 0, b: 0, a: 0}
     - _SpecColor: {r: 1, g: 0, b: 0, a: 1}
-    - _VoronoiColor: {r: 10.556064, g: 2.5254161, b: 0.21908788, a: 0}
+    - _VoronoiColor: {r: 1.9766747, g: 0.04139629, b: 0.50909346, a: 0}
     - _VoronoiSpeed: {r: 0.1, g: 0, b: 0, a: 0}
     - _VoronoiTiling: {r: 2, g: 2, b: 0, a: 0}
   m_BuildTextureStacks: []

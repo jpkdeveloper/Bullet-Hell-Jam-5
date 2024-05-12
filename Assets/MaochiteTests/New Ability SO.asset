@@ -16,7 +16,6 @@ MonoBehaviour:
   <ColliderMask>k__BackingField: 0
   <ModifiableStats>k__BackingField: 0
   <AttributeData>k__BackingField:
-    <Range>k__BackingField: 1
     <Duration>k__BackingField: 5
   <VFXData>k__BackingField:
     <ParticlePrimary>k__BackingField: {fileID: 11400000, guid: c528c9fcd13b14f42a7400f37d5a3ff5,
@@ -26,7 +25,7 @@ MonoBehaviour:
   <CompositionData>k__BackingField:
     relativeStartLocation: 0
     <LocalCoordinates>k__BackingField: 1
-    <RemoveYDirection>k__BackingField: 0
+    <RemoveYDirection>k__BackingField: 1
     <OffsetData>k__BackingField:
       <StartPositionOffsetType>k__BackingField: 0
       startPositionOffset: {x: 0, y: 0, z: 0}
@@ -41,11 +40,39 @@ MonoBehaviour:
       rotationRandomRangeA: {x: 0, y: 0, z: 0}
       rotationRandomRangeB: {x: 0, y: 0, z: 0}
       <ModifiedPositionOffsetType>k__BackingField: 0
-      modifiedPositionOffset: {x: 2.01, y: 0, z: 0}
+      modifiedPositionOffset: {x: 0, y: 0, z: 8}
       modifiedRandomRangeA: {x: 0, y: 0, z: 0}
       modifiedRandomRangeB: {x: 0, y: 0, z: 0}
+  <IncrementData>k__BackingField:
+    <NumIncrements>k__BackingField: 60
+    <IncrementsPerGap>k__BackingField: 70
+    <GapTime>k__BackingField: 0.6
+    angleCurveY:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 1
+        outSlope: 1
+        tangentMode: 34
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 1
+        value: 2
+        inSlope: 1
+        outSlope: 1
+        tangentMode: 34
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
   <CapacityData>k__BackingField:
-    <AbilityAmount>k__BackingField: 8
+    <AbilityAmount>k__BackingField: 6
     <SpreadAngle>k__BackingField: 360
     <MaximumSpreadAngle>k__BackingField: 360
   <SizeData>k__BackingField:
@@ -74,7 +101,7 @@ MonoBehaviour:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-  <RotationData>k__BackingField:
+  <ActiveRotationData>k__BackingField:
     angleCurveX:
       serializedVersion: 2
       m_Curve:
@@ -83,7 +110,7 @@ MonoBehaviour:
         value: 0
         inSlope: 0
         outSlope: 0
-        tangentMode: 34
+        tangentMode: 0
         weightedMode: 0
         inWeight: 0
         outWeight: 0
@@ -92,7 +119,7 @@ MonoBehaviour:
         value: 0
         inSlope: 0
         outSlope: 0
-        tangentMode: 34
+        tangentMode: 0
         weightedMode: 0
         inWeight: 0
         outWeight: 0
@@ -103,49 +130,103 @@ MonoBehaviour:
       serializedVersion: 2
       m_Curve:
       - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 2.7383657
-        outSlope: 2.7383657
-        tangentMode: 34
+        time: 0.020454993
+        value: 0.71296656
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
         weightedMode: 0
         inWeight: 0
-        outWeight: 0.33333334
+        outWeight: 0
       - serializedVersion: 3
-        time: 0.18369827
-        value: 0.50303304
-        inSlope: -0.24807648
-        outSlope: -0.24807648
+        time: 0.09807149
+        value: 0.9941984
+        inSlope: 0
+        outSlope: 0
         tangentMode: 0
         weightedMode: 0
-        inWeight: 0.22099635
-        outWeight: 0.33333334
+        inWeight: 0
+        outWeight: 0
       - serializedVersion: 3
-        time: 0.5018911
-        value: -0.49098647
-        inSlope: -0.08552607
-        outSlope: -0.08552607
+        time: 0.21218541
+        value: 0.7016695
+        inSlope: 0
+        outSlope: 0
         tangentMode: 0
         weightedMode: 0
-        inWeight: 0.1816333
-        outWeight: 0.33333334
+        inWeight: 0
+        outWeight: 0
       - serializedVersion: 3
-        time: 0.7921272
-        value: 0.49382085
-        inSlope: 0.114274
-        outSlope: 0.114274
+        time: 0.3007518
+        value: 0.9961029
+        inSlope: 0
+        outSlope: 0
         tangentMode: 0
         weightedMode: 0
-        inWeight: 0.33333334
-        outWeight: 0.33333334
+        inWeight: 0
+        outWeight: 0
       - serializedVersion: 3
-        time: 0.9955173
-        value: 0.06293261
-        inSlope: -2.1185308
-        outSlope: -2.1185308
-        tangentMode: 34
+        time: 0.41237217
+        value: 0.6958193
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
         weightedMode: 0
-        inWeight: 0.33333334
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.49999988
+        value: 0.9922058
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.61443985
+        value: 0.6997164
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.69924796
+        value: 0.99415433
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.8127481
+        value: 0.6997164
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.89849603
+        value: 0.99415433
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1.0128552
+        value: 0.7094622
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
         outWeight: 0
       m_PreInfinity: 2
       m_PostInfinity: 2
@@ -158,7 +239,7 @@ MonoBehaviour:
         value: 0
         inSlope: 0
         outSlope: 0
-        tangentMode: 34
+        tangentMode: 0
         weightedMode: 0
         inWeight: 0
         outWeight: 0
@@ -167,7 +248,7 @@ MonoBehaviour:
         value: 0
         inSlope: 0
         outSlope: 0
-        tangentMode: 34
+        tangentMode: 0
         weightedMode: 0
         inWeight: 0
         outWeight: 0
@@ -183,7 +264,7 @@ MonoBehaviour:
     chainRange: 1
     chainFallback: 0
   <MovementData>k__BackingField:
-    baseSpeed: 5.9
+    baseSpeed: 3.2
     speedMultiplier:
       serializedVersion: 2
       m_Curve:

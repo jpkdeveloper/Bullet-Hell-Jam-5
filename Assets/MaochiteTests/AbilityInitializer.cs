@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Stats;
 using static AbilityTools;
+using System.Collections;
 
 namespace Abilities
 {
@@ -90,6 +91,15 @@ namespace Abilities
             public float rotOffset;
         }
 
+        private struct InitialIncrementData
+        {
+            public int numIncrements;
+            public int incrementsPerGap;
+            public float gapTime;
+            public float timeBetweenIncrements;
+            public float fullDuration;
+        }
+
         [SerializeField, Header("Prefab")] AbilityObject AbilityObjectPrefab;
 
         [SerializeField, Header("Pool")] int initalPoolSize = 500;
@@ -103,20 +113,46 @@ namespace Abilities
 
         public void Initialize(AbilityCastingData castingData)
         {
-            Ability ability = castingData.Ability;
+            StartCoroutine(Routine(castingData));
+        }
 
+        public IEnumerator Routine(AbilityCastingData castingData)
+        {
+            Ability ability = castingData.Ability;
+            float timeElapsed = 0;
+            float timeNormalized = 0;
 
             InitialCompositionData compositionData = SetCompositionData(ability, ref castingData);
             InitialSpreadData spreadData = SetAbilitySpreadData(ability);
+            InitialIncrementData incrementData = SetIncrementData(ability);
 
             UpdateStartAndTargetPositionOffset(ability, ref compositionData);
 
-            UpdateRotationOffset(ability, ref compositionData);
-            UpdateModifiedPositionOffset(ability, ref compositionData);
 
-            UpdateStartPositionAndDirection(ability, ref compositionData);
-            ApplyRotationWithForwardOffset(ref compositionData);
-            ApplySpreadRotationsThenAssign(ref compositionData, ref spreadData, ref castingData);
+            for (int i = 0; i < incrementData.numIncrements; i++)
+            {
+
+                timeNormalized =
+                    Mathf.Clamp01(timeElapsed / incrementData.fullDuration);
+
+                if (incrementData.incrementsPerGap != 0
+                    && i != 0
+                    && i % incrementData.incrementsPerGap == 0)
+                {
+                    timeElapsed += incrementData.gapTime;
+                    yield return new WaitForSeconds(incrementData.gapTime); 
+                }
+
+                UpdateRotationOffset(ability, ref compositionData, timeNormalized);
+                UpdateModifiedPositionOffset(ability, ref compositionData);
+
+                UpdateStartPositionAndDirection(ability, ref compositionData);
+                ApplyRotationWithForwardOffset(ref compositionData);
+                ApplySpreadRotationsThenAssign(ref compositionData, ref spreadData, ref castingData);
+
+                timeElapsed += incrementData.timeBetweenIncrements;
+                yield return new WaitForSeconds(incrementData.timeBetweenIncrements);
+            }
         }
 
         private InitialCompositionData SetCompositionData(Ability ability, ref AbilityCastingData castingData)
@@ -155,7 +191,7 @@ namespace Abilities
             InitialSpreadData abilitySpreadData = new()
             {
                 rotOffset = 0,
-                abilityAmount = Mathf.RoundToInt(ability.GetAbilityStat(AbilityStatType.AbilityAmount)),
+                abilityAmount = Mathf.RoundToInt(ability.AbilitySO.CapacityData.AbilityAmount),
                 maxSpreadDegrees = ability.AbilitySO.CapacityData.MaximumSpreadAngle
             };
 
@@ -163,6 +199,27 @@ namespace Abilities
                 / abilitySpreadData.abilityAmount;
 
             return abilitySpreadData;
+        }
+
+        private InitialIncrementData SetIncrementData(Ability ability)
+        {
+            AbilitySO abilitySO = ability.AbilitySO;
+
+            InitialIncrementData incrementInfo = new();
+
+            incrementInfo.numIncrements = abilitySO.IncrementData.NumIncrements;
+
+            incrementInfo.incrementsPerGap = abilitySO.IncrementData.IncrementsPerGap;
+
+            incrementInfo.gapTime = abilitySO.IncrementData.GapTime;
+
+            incrementInfo.timeBetweenIncrements = ability.AbilitySO.AttributeData.Duration
+                / abilitySO.IncrementData.NumIncrements;
+
+            incrementInfo.fullDuration = incrementInfo.incrementsPerGap * (int)incrementInfo.gapTime
+                + incrementInfo.timeBetweenIncrements * abilitySO.IncrementData.NumIncrements;
+
+            return incrementInfo;
         }
 
         private void UpdateStartAndTargetPositionOffset(Ability ability, ref InitialCompositionData compositionData)
@@ -230,7 +287,7 @@ namespace Abilities
             }
         }
 
-        private void UpdateRotationOffset(Ability ability, ref InitialCompositionData compositionData)
+        private void UpdateRotationOffset(Ability ability, ref InitialCompositionData compositionData, float normalizedTime)
         {
             Vector3 rotationalOffset;
 
@@ -251,6 +308,10 @@ namespace Abilities
 
                 compositionData.rotation = AnglesToRotation(rotationalOffset);
             }
+
+            float y = ability.AbilitySO.IncrementData.AngleCurveY.Evaluate(normalizedTime) * 360.0f;
+
+            compositionData.rotation *= AnglesToRotation(new Vector3(0, y, 0));
         }
 
         private void UpdateModifiedPositionOffset(Ability ability, ref InitialCompositionData compositionData)
