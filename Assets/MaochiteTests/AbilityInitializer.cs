@@ -133,7 +133,7 @@ namespace Abilities
             {
 
                 timeNormalized =
-                     Mathf.Clamp01(timeElapsed / (incrementData.fullDuration + (incrementData.fullDuration / incrementData.numIncrements)));
+                     Mathf.Clamp01(timeElapsed / incrementData.fullDuration);
 
                 if (incrementData.incrementsPerGap != 0
                     && i != 0
@@ -142,7 +142,7 @@ namespace Abilities
                     timeElapsed += incrementData.gapTime;
                     yield return new WaitForSeconds(incrementData.gapTime);
                     timeNormalized =
-                         Mathf.Clamp01(timeElapsed / (incrementData.fullDuration + (incrementData.fullDuration / incrementData.numIncrements)));
+                         Mathf.Clamp01(timeElapsed / incrementData.fullDuration);
                 }
 
                 UpdateRotationOffset(ability, ref compositionData, timeNormalized);
@@ -218,8 +218,8 @@ namespace Abilities
             incrementInfo.timeBetweenIncrements = ability.AbilitySO.AttributeData.Duration
                 / abilitySO.IncrementData.NumIncrements;
 
-            incrementInfo.fullDuration = incrementInfo.incrementsPerGap * (int)incrementInfo.gapTime
-                + incrementInfo.timeBetweenIncrements * abilitySO.IncrementData.NumIncrements;
+            int numGaps = (abilitySO.IncrementData.NumIncrements - 1) / incrementInfo.incrementsPerGap;
+            incrementInfo.fullDuration = (numGaps * incrementInfo.gapTime) + (incrementInfo.timeBetweenIncrements * abilitySO.IncrementData.NumIncrements);
 
             return incrementInfo;
         }
