@@ -71,9 +71,10 @@ namespace Abilities
         [field: SerializeField] public Attribute AttributeData { get; private set; }
         [field: SerializeField] public VFX VFXData { get; private set; }
         [field: SerializeField] public Composition CompositionData { get; private set; }
+        [field: SerializeField] public Incrementation IncrementData { get; private set; }
         [field: SerializeField] public Capacity CapacityData { get; private set; }
         [field: SerializeField] public Size SizeData { get; private set; }
-        [field: SerializeField] public Rotation RotationData { get; private set; }
+        [field: SerializeField] public ActiveRotation ActiveRotationData { get; private set; }
         [field: SerializeField] public Hit HitData { get; private set; }
         [field: SerializeField] public Movement MovementData { get; private set; }
 
@@ -81,7 +82,6 @@ namespace Abilities
         [Serializable]
         public class Attribute
         {
-            [field: SerializeField, Range(1, 100)] public float Range { get; private set; } = 1;
             [field: SerializeField, Range(0.01f, 60)] public float Duration { get; private set; } = 1f;
         }
 
@@ -190,6 +190,19 @@ namespace Abilities
         }
 
         [Serializable]
+        public class Incrementation
+        {
+            [field: SerializeField, Range(1, 1000)] public int NumIncrements { get; private set; } = 1;
+            [field: SerializeField, Range(1, 100)] public int IncrementsPerGap { get; private set; } = 1;
+            [field: SerializeField, Range(0, 100)] public float GapTime { get; private set; } = 1;
+
+            [SerializeField]
+            private AnimationCurve angleCurveY = new(
+            new Keyframe(0, 0), new Keyframe(1, 0));
+            public AnimationCurve AngleCurveY => angleCurveY;
+        }
+
+        [Serializable]
         public class Capacity
         {
             [field: SerializeField, Range(1, 10)] public int AbilityAmount { get; private set; } = 1;
@@ -210,9 +223,9 @@ namespace Abilities
         }
 
         [Serializable]
-        public class Rotation
+        public class ActiveRotation
         {
-            [SerializeField, InfoBox("Rotational Angle values range from 360 to -360 are normalized to 1 to -1 respectively", EInfoBoxType.Normal)]
+            [SerializeField, InfoBox("Rotational Angle values range from 360 to -360 are normalized from 1 to -1", EInfoBoxType.Normal)]
             private AnimationCurve angleCurveX = new(
                 new Keyframe(0, 0), new Keyframe(1, 0));
             public AnimationCurve AngleCurveX => angleCurveX;

@@ -205,9 +205,9 @@ namespace Abilities
             speedCurveData.curve = abilitySO.MovementData.SpeedCurveMultiplier;
             sizeCurveData.curve = abilitySO.SizeData.SizeCurveMultiplier;
 
-            angleXCurveData.curve = abilitySO.RotationData.AngleCurveX;
-            angleYCurveData.curve = abilitySO.RotationData.AngleCurveY;
-            angleZCurveData.curve = abilitySO.RotationData.AngleCurveZ;
+            angleXCurveData.curve = abilitySO.ActiveRotationData.AngleCurveX;
+            angleYCurveData.curve = abilitySO.ActiveRotationData.AngleCurveY;
+            angleZCurveData.curve = abilitySO.ActiveRotationData.AngleCurveZ;
 
             speedCurveData.baseValue = abilitySO.MovementData.BaseSpeed;
             sizeCurveData.baseValue = abilitySO.SizeData.BaseSize;
@@ -235,7 +235,7 @@ namespace Abilities
             {
                 primaryParticles = ParticleManager.Instance.RequestParticleSystem(abilitySO.VFXData.ParticlePrimary);
                 primaryParticles.AttachParticleSystem(transform);
-                primaryParticles.ChangeParticalSize(AbilitySO.SizeData.BaseSize);
+                primaryParticles.ChangeParticalSize(currentSize);
                 primaryParticles.Activate();
             }
 
