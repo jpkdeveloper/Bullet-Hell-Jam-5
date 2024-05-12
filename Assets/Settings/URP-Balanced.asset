@@ -48,7 +48,7 @@ MonoBehaviour:
   m_ShadowDistance: 120
   m_ShadowCascadeCount: 3
   m_Cascade2Split: 0.3650145
-  m_Cascade3Split: {x: 0.2054725, y: 0.4814687}
+  m_Cascade3Split: {x: 0.10997831, y: 0.48146868}
   m_Cascade4Split: {x: 0.067, y: 0.2, z: 0.467}
   m_CascadeBorder: 0.075618
   m_ShadowDepthBias: 0
