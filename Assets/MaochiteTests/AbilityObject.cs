@@ -27,12 +27,11 @@ namespace Abilities
             FurthestTarget,
             RandomTarget,
         }
+
         public struct CurveData
         {
             public AnimationCurve curve;
             public float baseValue;
-            public bool canLoop;
-            public float loopTime;
         }
 
         // Constants

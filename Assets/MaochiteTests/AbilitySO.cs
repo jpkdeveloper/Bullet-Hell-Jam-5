@@ -193,6 +193,7 @@ namespace Abilities
         public class Incrementation
         {
             [field: SerializeField, Range(1, 1000)] public int NumIncrements { get; private set; } = 1;
+            [field: SerializeField, Range(0.1f, 60)] public float TimeBetweenIncrements { get; private set; } = 0.5f;
             [field: SerializeField, Range(1, 100)] public int IncrementsPerGap { get; private set; } = 1;
             [field: SerializeField, Range(0, 100)] public float GapTime { get; private set; } = 1;
 
