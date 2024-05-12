@@ -44,29 +44,111 @@ MonoBehaviour:
       modifiedRandomRangeA: {x: 0, y: 0, z: 0}
       modifiedRandomRangeB: {x: 0, y: 0, z: 0}
   <IncrementData>k__BackingField:
-    <NumIncrements>k__BackingField: 50
-    <IncrementsPerGap>k__BackingField: 10
-    <GapTime>k__BackingField: 0.5
+    <NumIncrements>k__BackingField: 100
+    <TimeBetweenIncrements>k__BackingField: 0.1
+    <IncrementsPerGap>k__BackingField: 15
+    <GapTime>k__BackingField: 0.3
     angleCurveY:
       serializedVersion: 2
       m_Curve:
       - serializedVersion: 3
-        time: 0
-        value: 1
-        inSlope: 1
-        outSlope: 1
-        tangentMode: 34
+        time: 0.0056390963
+        value: 0.80865157
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
         weightedMode: 0
         inWeight: 0
-        outWeight: 0.33333334
+        outWeight: 0
       - serializedVersion: 3
-        time: 1
-        value: 2
-        inSlope: 1
-        outSlope: 1
-        tangentMode: 34
+        time: 0.09807149
+        value: 0.9941984
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
         weightedMode: 0
-        inWeight: 0.33333334
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.19736952
+        value: 0.7973545
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.3007518
+        value: 0.9961029
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.39755628
+        value: 0.7915043
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.49999988
+        value: 0.9922058
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.5996239
+        value: 0.7954014
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.69924796
+        value: 0.99415433
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.79793215
+        value: 0.7954014
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.89849603
+        value: 0.99415433
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.9980393
+        value: 0.80514723
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
         outWeight: 0
       m_PreInfinity: 2
       m_PostInfinity: 2
