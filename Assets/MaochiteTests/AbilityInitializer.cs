@@ -215,8 +215,7 @@ namespace Abilities
 
             incrementInfo.gapTime = abilitySO.IncrementData.GapTime;
 
-            incrementInfo.timeBetweenIncrements = ability.AbilitySO.AttributeData.Duration
-                / abilitySO.IncrementData.NumIncrements;
+            incrementInfo.timeBetweenIncrements = ability.AbilitySO.IncrementData.TimeBetweenIncrements;
 
             int numGaps = (abilitySO.IncrementData.NumIncrements - 1) / incrementInfo.incrementsPerGap;
             incrementInfo.fullDuration = (numGaps * incrementInfo.gapTime) + (incrementInfo.timeBetweenIncrements * abilitySO.IncrementData.NumIncrements);
