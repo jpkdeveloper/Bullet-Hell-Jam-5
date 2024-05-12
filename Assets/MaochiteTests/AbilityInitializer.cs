@@ -133,7 +133,7 @@ namespace Abilities
             {
 
                 timeNormalized =
-                    Mathf.Clamp01(timeElapsed / incrementData.fullDuration);
+                     Mathf.Clamp01(timeElapsed / (incrementData.fullDuration + (incrementData.fullDuration / incrementData.numIncrements)));
 
                 if (incrementData.incrementsPerGap != 0
                     && i != 0
