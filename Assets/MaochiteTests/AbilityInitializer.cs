@@ -140,7 +140,9 @@ namespace Abilities
                     && i % incrementData.incrementsPerGap == 0)
                 {
                     timeElapsed += incrementData.gapTime;
-                    yield return new WaitForSeconds(incrementData.gapTime); 
+                    yield return new WaitForSeconds(incrementData.gapTime);
+                    timeNormalized =
+                         Mathf.Clamp01(timeElapsed / (incrementData.fullDuration + (incrementData.fullDuration / incrementData.numIncrements)));
                 }
 
                 UpdateRotationOffset(ability, ref compositionData, timeNormalized);
