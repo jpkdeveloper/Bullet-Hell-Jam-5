@@ -1,4 +1,5 @@
 using Abilities;
+using Entities;
 using NaughtyAttributes;
 using System.Collections;
 using System.Collections.Generic;
@@ -6,19 +7,19 @@ using UnityEngine;
 
 public class TestScript : MonoBehaviour
 {
-    public Transform position;
+    public Entity<PlayerSO> entity;
     public Transform target;
     public AbilitySO abilitySO;
     private Ability Ability;
 
     private void Start()
     {
-        Ability = new Ability(abilitySO, null);
+        Ability = new AbilityPrimary(abilitySO, null);
     }
 
     [Button(enabledMode: EButtonEnableMode.Playmode)]
     private void FireAbility() 
     {
-        Ability.Cast(position, target);
+        Ability.Cast(entity, target.position);
     }
 }
