@@ -16,7 +16,7 @@ MonoBehaviour:
   injectionPoint: 550
   fetchColorBuffer: 1
   requirements: 7
-  passMaterial: {fileID: 2100000, guid: 1c4704e6d7091e14e8430d58f99c65b4, type: 2}
+  passMaterial: {fileID: 2100000, guid: 6598be1b2a024e6428449579c612725c, type: 2}
   passIndex: 0
   bindDepthStencilAttachment: 0
   m_Version: 1
@@ -40,7 +40,7 @@ MonoBehaviour:
       RenderQueueType: 0
       LayerMask:
         serializedVersion: 2
-        m_Bits: 1610612736
+        m_Bits: 3758108672
       PassNames: []
     overrideMaterial: {fileID: 2100000, guid: 0545d654ee46821449eaf86a41ab0e77, type: 2}
     overrideMaterialPassIndex: 0
@@ -82,7 +82,7 @@ MonoBehaviour:
       RenderQueueType: 0
       LayerMask:
         serializedVersion: 2
-        m_Bits: 1610612736
+        m_Bits: 3758108672
       PassNames: []
     overrideMaterial: {fileID: 0}
     overrideMaterialPassIndex: 0
@@ -187,7 +187,7 @@ MonoBehaviour:
   m_AssetVersion: 2
   m_OpaqueLayerMask:
     serializedVersion: 2
-    m_Bits: 119
+    m_Bits: 503
   m_TransparentLayerMask:
     serializedVersion: 2
     m_Bits: 119
