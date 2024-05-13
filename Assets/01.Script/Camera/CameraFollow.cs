@@ -1,3 +1,4 @@
+using Entities;
 using NaughtyAttributes.Test;
 using System.Collections;
 using System.Collections.Generic;
@@ -60,3 +61,4 @@ public class CameraFollow : MonoBehaviour
     }
     #endregion
 }
+
