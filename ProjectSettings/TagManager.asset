@@ -35,8 +35,8 @@ TagManager:
   - 
   - 
   - 
-  - 
-  - 
+  - EffectTransparentObj
+  - LightObj
   - EffectObj
   m_SortingLayers:
   - name: Default

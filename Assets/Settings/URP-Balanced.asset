@@ -46,11 +46,11 @@ MonoBehaviour:
   m_ReflectionProbeBlending: 0
   m_ReflectionProbeBoxProjection: 0
   m_ShadowDistance: 120
-  m_ShadowCascadeCount: 3
-  m_Cascade2Split: 0.3650145
-  m_Cascade3Split: {x: 0.10997831, y: 0.48146868}
-  m_Cascade4Split: {x: 0.067, y: 0.2, z: 0.467}
-  m_CascadeBorder: 0.075618
+  m_ShadowCascadeCount: 4
+  m_Cascade2Split: 0.21881428
+  m_Cascade3Split: {x: 0.3205049, y: 0.73410016}
+  m_Cascade4Split: {x: 0.20074633, y: 0.46253872, z: 0.75182915}
+  m_CascadeBorder: 0.09022533
   m_ShadowDepthBias: 0
   m_ShadowNormalBias: 0
   m_AnyShadowsSupported: 1
@@ -61,7 +61,7 @@ MonoBehaviour:
   m_AdditionalLightsCookieResolution: 512
   m_AdditionalLightsCookieFormat: 1
   m_UseSRPBatcher: 1
-  m_SupportsDynamicBatching: 0
+  m_SupportsDynamicBatching: 1
   m_MixedLightingSupported: 1
   m_SupportsLightCookies: 1
   m_SupportsLightLayers: 0
