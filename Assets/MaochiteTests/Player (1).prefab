@@ -263,6 +263,10 @@ MonoBehaviour:
   speed: 5
   turnSpeed: 360
   dirToMouse: {x: 0, y: 0, z: 0}
+  abilitySO: {fileID: 0}
+  groundMask:
+    serializedVersion: 2
+    m_Bits: 0
 --- !u!54 &4924013388121192458
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -374,7 +378,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 28ef707aee0b71b4cbd3ebac2c2a277c, type: 2}
+  - {fileID: 2100000, guid: 9c862819bb9dd6242866305b076dc914, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -644,6 +648,10 @@ PrefabInstance:
     - target: {fileID: 100016, guid: d917c7129a9e4c74e84188b278d96de7, type: 3}
       propertyPath: m_Name
       value: ClazyRunner
+      objectReference: {fileID: 0}
+    - target: {fileID: 100140, guid: d917c7129a9e4c74e84188b278d96de7, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 400016, guid: d917c7129a9e4c74e84188b278d96de7, type: 3}
       propertyPath: m_LocalPosition.x
