@@ -39,7 +39,7 @@ namespace Entities
         public override void Start()
         {
             mainCamera = Camera.main;
-            Ability = new AbilityPrimary(abilitySO, null);
+            Ability = new AbilityPrimary(abilitySO, this);
         }
 
         private void Update()
