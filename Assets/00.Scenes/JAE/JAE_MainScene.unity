@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.18140188, g: 0.22702658, b: 0.3073835, a: 1}
+  m_IndirectSpecularColor: {r: 0, g: 0, b: 0, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -5773,6 +5773,78 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 47b6bf0558b3e6c49b592f097d3a731c, type: 3}
+--- !u!1 &1664398293133110203
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8474184815935040877}
+  - component: {fileID: 4793522144437571937}
+  m_Layer: 0
+  m_Name: ParticleManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2663243979123274455
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7451557895917960480}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4793522144437571937
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1664398293133110203}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6cbcbac4c3fadf947aa40e69fc4a0d1f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  <ParticleSystemData>k__BackingField:
+  - {fileID: 11400000, guid: c528c9fcd13b14f42a7400f37d5a3ff5, type: 2}
+  - {fileID: 11400000, guid: aa83cfdbaff25894f987cfd2240148d6, type: 2}
+  - {fileID: 11400000, guid: d8906ff15088ea14b96c716eb1533ffd, type: 2}
+  - {fileID: 11400000, guid: 2b3be34ccef0b50488b5b11917c1ef02, type: 2}
+  - {fileID: 11400000, guid: ba7974c632dbe0b4eb7dddff6e029193, type: 2}
+  - {fileID: 11400000, guid: 7e6fc96146072214f9b04912727fd8a4, type: 2}
+  initalPoolSize: 500
+  poolExtension: 25
+  returnDelay: 2
+--- !u!114 &5580753123923508003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7451557895917960480}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19faf923750479f41a46359380edc313, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  AbilityObjectPrefab: {fileID: 4278537100229188237, guid: 4f039ea9a594cdf4d9479eede5b1b54a,
+    type: 3}
+  initalPoolSize: 500
+  poolExtension: 25
+  poolSize: 500
+  currentActive: 0
 --- !u!4 &6019537727887797917 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5970477556527920310, guid: 47b6bf0558b3e6c49b592f097d3a731c,
@@ -5859,6 +5931,38 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 48b09a96a1f4bfd479cc568d1526cfe4, type: 3}
+--- !u!1 &7451557895917960480
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2663243979123274455}
+  - component: {fileID: 5580753123923508003}
+  m_Layer: 0
+  m_Name: AbilityInitializer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8474184815935040877
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1664398293133110203}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.9293388, y: -4.61619, z: -17.202917}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -5883,3 +5987,5 @@ SceneRoots:
   - {fileID: 400742727}
   - {fileID: 1666252169}
   - {fileID: 864198402}
+  - {fileID: 2663243979123274455}
+  - {fileID: 8474184815935040877}
