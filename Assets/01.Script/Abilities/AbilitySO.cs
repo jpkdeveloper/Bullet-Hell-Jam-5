@@ -66,7 +66,6 @@ namespace Abilities
     {
         [field: SerializeField] public HitLayer HitMask { get; private set; }
         [field: SerializeField] public CollisionLayer ColliderMask { get; private set; }
-        [field: SerializeField] public AbilityStatFlags ModifiableStats { get; private set; }
         [field: SerializeField] public Attribute AttributeData { get; private set; }
         [field: SerializeField] public VFX VFXData { get; private set; }
         [field: SerializeField] public Composition CompositionData { get; private set; }
@@ -81,7 +80,9 @@ namespace Abilities
         [Serializable]
         public class Attribute
         {
-            [field: SerializeField, Range(0.01f, 60)] public float Duration { get; private set; } = 1f;
+            [field: SerializeField, Range(0.1f, 60)] public float Duration { get; private set; } = 1f;
+            [field: SerializeField, Range(1, 50)] public int Damage { get; private set; } = 1;
+            [field: SerializeField, Range(0.1f, 60)] public int Cooldown { get; private set; } = 1;
         }
 
         [Serializable]
@@ -326,22 +327,6 @@ namespace Abilities
                 private bool disableHomingOnHit = true;
                 public bool DisableHomingOnHit => disableHomingOnHit;
             }
-        }
-
-        public Stats<AbilityStatType, StatValue<AbilityStatType>> GetBaseStats()
-        {
-            Stats<AbilityStatType, StatValue<AbilityStatType>> statsList = new();
-
-            statsList.TryAddStatType(AbilityStatType.AbilityAmount);
-            statsList.TryAddStatType(AbilityStatType.Size);
-
-            statsList.AddStatValue(
-                new(AbilityStatType.AbilityAmount, StatValueType.Flat, CapacityData.AbilityAmount));
-
-            statsList.AddStatValue(
-                new(AbilityStatType.Size, StatValueType.Flat, SizeData.BaseSize));
-
-            return statsList;
         }
     }
 }
