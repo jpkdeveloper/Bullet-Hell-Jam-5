@@ -46,7 +46,7 @@ public class LevelManager : MonoBehaviour
 
     public void StartNextLevel()
     {
-        Debug.Log("Level " + currentLevel + 1 + " Start");
+        Debug.Log("Level " + (currentLevel + 1) + " Start");
 
         levels[currentLevel].EndLevel();
 
