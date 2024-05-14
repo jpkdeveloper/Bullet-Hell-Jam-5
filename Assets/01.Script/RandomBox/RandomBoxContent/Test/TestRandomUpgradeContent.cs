@@ -21,7 +21,12 @@ public class TestRandomUpgradeContent : RandomBoxContent
             RandomBoxManager.Instance.ChangeEndDescribeUI("Not getting a upgrade");
         }
 
-
         base.OnRandomBoxAccept(isWin);
+    }
+
+    public override void OnRandomBoxRefuse()
+    {
+
+        base.OnRandomBoxRefuse();
     }
 }
