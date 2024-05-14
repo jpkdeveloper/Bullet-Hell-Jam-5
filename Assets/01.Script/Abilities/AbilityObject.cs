@@ -618,40 +618,35 @@ namespace Abilities
 
             else //ChainFallback.Ricochet
             {
-                RicochetAbility(currentHitCollider);
+                if(!RicochetAbility(currentHitCollider))
+                {
+                    returnAbilityToPool = true;
+                }
             }
         }
 
         //Sucks, we need raycasts instead
-        void RicochetAbility(Collider currentHitCollider)
+        bool RicochetAbility(Collider currentHitCollider)
         {
-            Vector3 collisionPoint = currentHitCollider.ClosestPoint(transform.position);
-            Vector3 normal = (transform.position - collisionPoint).normalized;
-            Vector3 direction;
+            Vector3 adjustedPos = transform.position + (-transform.forward * 2);
+            LayerMask layerMask = LayerUtility.LayerToLayerMask(currentHitCollider.gameObject.layer);
 
-            //Kind of a bandaid as if the position and contact are too close then the normals zero out
-            if (normal == Vector3.zero)
+            RaycastHit hit;
+            if (Physics.Raycast(adjustedPos, transform.forward, out hit, 5, layerMask))
             {
-                direction = -transform.forward;
 
-                if (abilitySO.HitData.HitReponseYRotOnly)
-                {
-                    direction.y = 0;
-                }
-                hitRotation = Quaternion.LookRotation(-transform.forward, Vector3.up);
+                // Get the collision normal
+                Vector3 normal = hit.normal;
+
+                // Reflect the velocity
+                Vector3 reflectedVelocity = Vector3.Reflect(transform.forward, normal);
+
+                hitRotation = Quaternion.LookRotation(reflectedVelocity, Vector3.up);
+
+                return true;
             }
 
-            else
-            {
-                direction = Vector3.Reflect(transform.forward, normal);
-
-                if (abilitySO.HitData.HitReponseYRotOnly)
-                {
-                    direction.y = 0;
-                }
-
-                hitRotation = Quaternion.LookRotation(direction, Vector3.up);
-            }
+            return false;
         }
 
         //HashSet<Guid> TriggerExclusions(PrimaryAbilitySO castableAbility)
