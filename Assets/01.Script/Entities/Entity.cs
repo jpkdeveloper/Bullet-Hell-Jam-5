@@ -5,6 +5,8 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
+using Abilities;
+using static UnityEngine.EventSystems.EventTrigger;
 
 public interface IEntity : IDamagable
 {
@@ -12,12 +14,16 @@ public interface IEntity : IDamagable
     public bool IsActive { get; }
     public GameObject GameObject { get; }
     public Transform Transform { get; }
-    public Stats<EntityStatType, StatValue<EntityStatType>> EntityStats { get; }
-    public Stats<AbilityStatType, StatValue<AbilityStatType>> AbilityStats { get; }
 }
 
 namespace Entities
 {
+    public enum EntityStatType
+    {
+        Health,
+        MovementSpeed,
+    }
+
 
     public abstract class Entity<T> : MonoBehaviour, IEntity where T: EntitySO
     {
@@ -29,20 +35,20 @@ namespace Entities
         public virtual Guid TargetID { get; protected set; }
         public bool IsActive { get; protected set; } = false;
 
-        //Can be used for an upgrade system, but until then we only need to read from the SO
-        public Stats<EntityStatType, StatValue<EntityStatType>> EntityStats { get; protected set; }
-        public Stats<AbilityStatType, StatValue<AbilityStatType>> AbilityStats { get; protected set; }
 
+        [SerializeField, ReadOnly, Header("CurrentStats")] protected int _currentHealth = 0;
 
-        [SerializeField, ReadOnly, Header("Health")] protected float _maxHealth = 1;
-        [SerializeField, ReadOnly] protected float _currentHealth = 1;
+        [SerializeField, ReadOnly, Header("MaxStats")] protected int _maxHealth = 0;
+        [SerializeField, ReadOnly] protected int _maxMovementSpeed = 0;
 
-        [SerializeField, ReadOnly, Header("Movement")] protected float maxMovementSpeed = 1;
-        [SerializeField, ReadOnly] protected float _currentMovement = 1;
+        [SerializeField, ReadOnly, Header("Upgrades")] protected int _maxHealthUpgrade = 0;
+        [SerializeField, ReadOnly] protected int _movementSpeedUpgrade = 0;
+        [SerializeField, ReadOnly] protected int _damageUpgrade = 0;
+        [SerializeField, ReadOnly] protected int _fireSpeedUpgrade = 0;
+        [SerializeField, ReadOnly] protected int _projectileSpeedUpgrade = 0;
+        [SerializeField, ReadOnly] protected int _projectileSizeUpgrade = 0;
 
-        public abstract float CurrentHealth { get; set; }
-        public abstract float MaxHealth { get; set; }
-        public abstract float MovementSpeed { get; set; }
+        public abstract int CurrentHealth { get; set; }
 
         public virtual void Start()
         {
@@ -52,17 +58,47 @@ namespace Entities
             }
         }
 
+        protected void SetMaxHealth(int maxHealth)
+        {
+
+            if (!IsActive) return;
+
+            _maxHealth = maxHealth;
+
+            if (_maxHealth < 1)
+            {
+                _maxHealth = 1;
+            }
+
+            if (_currentHealth >= _maxHealth)
+            {
+                _currentHealth = _maxHealth;
+
+                //HealthBar.ToggleHealthBar(false);
+            }
+
+            else
+            {
+                //HealthBar.ToggleHealthBar(true);
+            }
+
+            //HealthBar.SetHealthBarValue(_currentHealth, _maxHealth);
+            
+        }
+
+        protected abstract void SetMovementSpeed(int movementSpeed);
+
+        protected abstract void UpdateEntityStats();
+
         public virtual void AssignEntity(T entitySO)
         {
             EntitySO = entitySO;
             TargetID = Guid.NewGuid();
 
+            //SetMaxHealth(entitySO.DefaultHealth);
+            //SetMovementSpeed(entitySO.DefaultMovementSpeed);
 
-            maxMovementSpeed = EntitySO.MaxMovementSpeed;
-
-            MaxHealth = entitySO.MaxHealth;
-            MovementSpeed = entitySO.MovementSpeed;
-            CurrentHealth = MaxHealth;
+            //CurrentHealth = _maxHealth;
 
             IsActive = true;
         }

@@ -1,5 +1,5 @@
 public interface IDamagable
 {
-    public float CurrentHealth { get; set; }
+    public int CurrentHealth { get; set; }
 }
 

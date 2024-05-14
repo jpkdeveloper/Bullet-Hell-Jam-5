@@ -1,12 +1,15 @@
 using Abilities;
+using Modifications;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using static UnityEngine.EventSystems.EventTrigger;
 
 //script made by ryan soohoo :-)
 
 namespace Entities
 {
+
     public class Player : Entity<PlayerSO>
     {
         [SerializeField] private Rigidbody rigidBody;
@@ -24,9 +27,6 @@ namespace Entities
 
         private Camera mainCamera;
 
-        public override float CurrentHealth { get => throw new System.NotImplementedException(); set => throw new System.NotImplementedException(); }
-        public override float MaxHealth { get => throw new System.NotImplementedException(); set => throw new System.NotImplementedException(); }
-        public override float MovementSpeed { get => throw new System.NotImplementedException(); set => throw new System.NotImplementedException(); }
 
         private float cooldownTime = 0.25f;
         private float nextFireTime = 0f;
@@ -35,6 +35,39 @@ namespace Entities
         private Ability Ability;
         [Header("Temporary")] public AbilitySO abilitySO;
         [SerializeField] private LayerMask groundMask;
+
+        public override int CurrentHealth
+        {
+            set
+            {
+                if (!IsActive) return;
+
+                _currentHealth = value;
+
+                if (_currentHealth >= _maxHealth)
+                {
+                    _currentHealth = _maxHealth;
+                    //HealthBar.ToggleHealthBar(false);
+                }
+
+                else if (_currentHealth <= 0)
+                {
+                    //ReturnEntity();
+                }
+
+                else
+                {
+                    //HealthBar.ToggleHealthBar(true);
+                }
+
+                //HealthBar.SetHealthBarValue(_currentHealth, _maxHealth);
+            }
+
+            get
+            {
+                return _currentHealth;
+            }
+        }
 
         public override void Start()
         {
@@ -90,6 +123,30 @@ namespace Entities
 
             Quaternion rot = Quaternion.LookRotation(raw_input.ToIso(), Vector3.up);
             model.rotation = Quaternion.RotateTowards(model.rotation, rot, turnSpeed * Time.deltaTime);
+        }
+
+        protected override void SetMovementSpeed(int movementSpeed)
+        {
+            throw new System.NotImplementedException();
+        }
+
+        protected override void UpdateEntityStats()
+        {
+            int statValues = 0;
+
+            foreach(StatUpgrade upgrade in EntityModifications.Instance.CurrentPlayerUpgrades[StatUpgradeType.Health])
+            {
+                statValues += upgrade.Value;
+            }
+
+            SetMaxHealth(EntitySO.DefaultHealth + statValues);
+
+            foreach (StatUpgrade upgrade in EntityModifications.Instance.CurrentPlayerUpgrades[StatUpgradeType.MovementSpeed])
+            {
+                statValues += upgrade.Value;
+            }
+
+            SetMovementSpeed(EntitySO.DefaultHealth + statValues);
         }
     }
 }
