@@ -28,7 +28,6 @@ public class TestRandomBoxContent : RandomBoxContent
             RandomBoxManager.Instance.ChangeEndDescribeUI("Survive in the room");
             player.transform.position = losePos.position;
         }
-            
 
         base.OnRandomBoxAccept(isWin);
     }

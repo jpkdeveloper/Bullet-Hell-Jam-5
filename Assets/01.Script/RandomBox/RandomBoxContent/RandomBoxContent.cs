@@ -22,7 +22,7 @@ public class RandomBoxContent : MonoBehaviour, IRandomBoxContent
     [SerializeField] string describeUI;
     public string DescribeUI => describeUI;
 
-    bool isUsed = false;
+    protected bool isUsed = false;
 
     void Start()
     {
@@ -48,7 +48,7 @@ public class RandomBoxContent : MonoBehaviour, IRandomBoxContent
         RandomBoxManager.Instance.StartRandomBox(this);
     }
 
-    void DestroyContent()
+    protected virtual void EndContent()
     {
         Destroy(gameObject);
     }
@@ -56,12 +56,12 @@ public class RandomBoxContent : MonoBehaviour, IRandomBoxContent
     #region Accept and Refuse Setting
     public virtual void OnRandomBoxAccept(bool isUpgrade)
     {
-        DestroyContent();
+        EndContent();
     }
 
     public virtual void OnRandomBoxRefuse()
     {
-        DestroyContent();
+        EndContent();
     }
     #endregion Accept and Refuse Setting
 }
