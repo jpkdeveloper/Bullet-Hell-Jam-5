@@ -653,6 +653,8 @@ namespace Abilities
 
         void EntityHitEvent(IEntity entity)
         {
+            //Debug.Log("Hit entity "+entity + " " + abilitySO.AttributeData.Damage);
+
             entity.CurrentHealth -= abilitySO.AttributeData.Damage;
         }
 

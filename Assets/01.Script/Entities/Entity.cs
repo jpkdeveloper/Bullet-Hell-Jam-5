@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Abilities;
 using Weapons;
+using UnityEngine.Events;
 
 public interface IEntity : IDamagable
 {
@@ -70,5 +71,16 @@ namespace Entities
             UpdateEntityStats();
             CurrentHealth = _maxHealth;
         }
+        #region Destroy Setting
+        [HideInInspector] public UnityEvent OnEntityDestroyed;
+        
+        protected virtual void DestroyEntity()
+        {
+            //Call OnDestroyed Events and remove all event listeners
+            OnEntityDestroyed.Invoke();
+            OnEntityDestroyed.RemoveAllListeners();
+        }
+
+        #endregion Destroy Setting
     }
 }

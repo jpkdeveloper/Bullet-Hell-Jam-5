@@ -30,7 +30,8 @@ namespace Entities
 
                 else if (_currentHealth <= 0)
                 {
-                    EnemyManager.Instance.ReturnEnemyToPool(this);
+                    //EnemyManager.Instance.ReturnEnemyToPool(this);
+                    DestroyEntity();
                 }
 
                 else
@@ -102,6 +103,13 @@ namespace Entities
         {
             SetMaxHealth(EntityModifications.Instance.GetHealthModified(EntitySO));
             SetMovementSpeed(EntityModifications.Instance.GetMovementModified(EntitySO));
+        }
+
+        protected override void DestroyEntity()
+        {
+            base.DestroyEntity();
+
+            EnemyManager.Instance.ReturnEnemyToPool(this);
         }
     }
 }

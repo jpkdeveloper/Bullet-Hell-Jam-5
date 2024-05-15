@@ -131,15 +131,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 31d95d12c6f4e6a44b868624b17c7857, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <WeaponPrimarySO>k__BackingField: {fileID: 11400000, guid: a1aad5108eb4a4845b431c7d88129e08,
+    type: 2}
   _currentHealth: 0
   _maxHealth: 0
   _maxMovementSpeed: 0
-  _maxHealthUpgrade: 0
-  _movementSpeedUpgrade: 0
-  _damageUpgrade: 0
-  _fireSpeedUpgrade: 0
-  _projectileSpeedUpgrade: 0
-  _projectileSizeUpgrade: 0
   healthBar: {fileID: 9186627229977942930}
   healthBarRotConstraint: {fileID: 8714388748048691902}
 --- !u!136 &6691961592677206407
