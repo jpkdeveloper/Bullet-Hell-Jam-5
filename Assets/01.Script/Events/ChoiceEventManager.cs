@@ -12,6 +12,7 @@ namespace Events
         Failure
     }
 
+    //I already made choiceManager(which is RandomBoxManager) so I'll use this as Stat Choice Manager( - Jae)
     public class ChoiceEventManager : MonoBehaviour
     {
         public class ChoiceEventWrapper
@@ -39,14 +40,18 @@ namespace Events
             }
         }
 
-        public void SelectChoiceEvent(ChoiceEventSO choiceEvent)
+        //Finding this Function in this class with using "StatChoiceManager" tags (- Jae)
+        public void SelectChoiceEvent(ChoiceEventSO choiceEvent, bool isSuccess)
         {
+            //choose Success outcome int the RandomBoxManager
+
             if (availableChoiceEvents.Contains(choiceEvent))
             {
-                float randomChance = Random.Range(0f, 100f);
+                //float randomChance = Random.Range(0f, 100f);
                 ChoiceOutcome choiceOutcome;
 
-                if (randomChance < choiceEvent.SuccessChance)
+                //randomChance < choiceEvent.SuccessChance
+                if (isSuccess)
                 {
                     choiceOutcome = ChoiceOutcome.Success;
                 }

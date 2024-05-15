@@ -15,4 +15,6 @@ MonoBehaviour:
   ChoiceDescription: 
   SuccessChance: 0
   SuccessDescription: 
+  SuccessStats: []
   FailureDescription: 
+  FailureStats: []

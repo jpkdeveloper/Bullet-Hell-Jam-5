@@ -1,3 +1,4 @@
+using Modifications;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEditor.PackageManager.UI;
@@ -53,7 +54,6 @@ public class LevelDoorContent : RandomBoxContent//Level door is part of random b
             RandomBoxManager.Instance.ChangeEndDescribeUI("Survive in the room");
             UseDoor();
         }
-
     }
 
     public override void OnRandomBoxRefuse()

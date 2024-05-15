@@ -17,10 +17,10 @@ public interface IRandomBoxContent
 public class RandomBoxContent : MonoBehaviour, IRandomBoxContent
 {
     [SerializeField, Range(0f, 100f)] float defaultPercentage = 50f;
-    public float DefaultPercentage => defaultPercentage;
+    public virtual float DefaultPercentage => defaultPercentage;
 
     [SerializeField] string describeUI;
-    public string DescribeUI => describeUI;
+    public virtual string DescribeUI => describeUI;
 
     protected bool isUsed = false;
 
@@ -54,7 +54,7 @@ public class RandomBoxContent : MonoBehaviour, IRandomBoxContent
     }
 
     #region Accept and Refuse Setting
-    public virtual void OnRandomBoxAccept(bool isUpgrade)
+    public virtual void OnRandomBoxAccept(bool isSuccess)
     {
         EndContent();
     }

@@ -9,9 +9,9 @@ public class TestRandomUpgradeContent : RandomBoxContent
     [SerializeField] GameObject Reword;
     [SerializeField] Transform RewordPos;
 
-    public override void OnRandomBoxAccept(bool isWin)
+    public override void OnRandomBoxAccept(bool isSuccess)
     {
-        if (isWin)
+        if (isSuccess)
         {
             RandomBoxManager.Instance.ChangeEndDescribeUI("Get a upgrade");
             Instantiate(Reword, RewordPos.position, Reword.transform.rotation);
@@ -21,7 +21,7 @@ public class TestRandomUpgradeContent : RandomBoxContent
             RandomBoxManager.Instance.ChangeEndDescribeUI("Not getting a upgrade");
         }
 
-        base.OnRandomBoxAccept(isWin);
+        base.OnRandomBoxAccept(isSuccess);
     }
 
     public override void OnRandomBoxRefuse()
