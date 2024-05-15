@@ -8052,7 +8052,7 @@ GameObject:
   - component: {fileID: 4924013388136112302}
   - component: {fileID: 6198376090260256206}
   m_Layer: 12
-  m_Name: Player (1)
+  m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -8695,11 +8695,11 @@ SceneRoots:
   - {fileID: 513326746}
   - {fileID: 1882194308}
   - {fileID: 6625966613897433691}
-  - {fileID: 7698466709327280688}
   - {fileID: 581419137}
   - {fileID: 2059903887}
   - {fileID: 461876192}
   - {fileID: 400742727}
   - {fileID: 1666252169}
   - {fileID: 864198402}
+  - {fileID: 7698466709327280688}
   - {fileID: 770403395}
