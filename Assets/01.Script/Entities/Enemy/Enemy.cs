@@ -1,3 +1,4 @@
+using BehaviorTree;
 using Modifications;
 using System.Collections;
 using System.Collections.Generic;
@@ -7,12 +8,18 @@ using UnityEngine.Animations;
 
 namespace Entities
 {
-    public class Enemy : Entity<EnemySO>
+    public class Enemy : Entity<EnemySO> , IBTMachine//Using Behavior Tree AI
     {
         public EnemySO EnemySO => (EnemySO)EntitySO;
 
         [SerializeField, Header("Health UI")] HealthBar healthBar;
         [SerializeField] private RotationConstraint healthBarRotConstraint;
+
+        //Data for Behavior Tree AI
+        Dictionary<string, object> _dataBT = new Dictionary<string, object>();
+        public Dictionary<string, object> dataBT { get => _dataBT; }
+
+        protected BTNode root;//Root Node
 
         public override int CurrentHealth
         {
@@ -87,6 +94,13 @@ namespace Entities
             healthBarRotConstraint.weight = 1;
             healthBarRotConstraint.AddSource(source);
             healthBarRotConstraint.constraintActive = true;
+
+            root = SetUpBT();//Set Up the Behavior Tree Node
+        }
+
+        private void Update()
+        {
+            UpdateBT();
         }
 
         protected override void SetMovementSpeed(int movementSpeed)
@@ -111,5 +125,20 @@ namespace Entities
 
             EnemyManager.Instance.ReturnEnemyToPool(this);
         }
+
+        #region BT Setting
+
+        protected void UpdateBT()
+        {
+            if(root != null)
+            {
+                root.Eveluate();
+            }
+        }
+
+        protected virtual BTNode SetUpBT() => null;
+
+        #endregion BT Setting
+
     }
 }
