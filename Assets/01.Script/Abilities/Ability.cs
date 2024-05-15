@@ -10,7 +10,7 @@ namespace Abilities
     public enum AbilityStatType
     {
         Damage,
-        CooldownReduction,
+        Cooldown,
         AbilitySpeed,
         AbilitySize,
     };
@@ -21,11 +21,12 @@ namespace Abilities
 
         public AbilitySO AbilitySO { get; private set; }
 
+        private float currentCooldown = 0;
 
         private Dictionary<AbilityStatType, float> currentAbilityStats = new()
         {
             [AbilityStatType.Damage] = 0,
-            [AbilityStatType.CooldownReduction] = 0,
+            [AbilityStatType.Cooldown] = 0,
             [AbilityStatType.AbilitySpeed] = 0,
             [AbilityStatType.AbilitySize] = 0,
         };
@@ -34,38 +35,54 @@ namespace Abilities
         {
             Entity = entity;
             AbilitySO = abilitySO;
+
+            UpdateAbilityStats();
         }
 
-        public void Cast(IEntity entity, Vector3 target)
+        public void Cast(Vector3 target)
         {
+            if (Time.time >= currentCooldown)
+            {
+                currentCooldown = Time.time + currentAbilityStats[AbilityStatType.Cooldown];
 
-            AbilityInitializer.Instance.Initialize(new(this, entity.Transform, target));
-        }
-
-        public void Cast(IEntity entity)
-        {
-
-            AbilityInitializer.Instance.Initialize(new(this, entity.Transform, entity.Transform.position));
+                AbilityInitializer.Instance.Initialize(new(this, Entity.Transform, target));
+            }
         }
 
         void UpdateAbilityStats()
         {
-            //currentAbilityStats[AbilityStatType.Damage] = AbilitySO.AttributeData.Damage
-            //    * Entity.CurrentAbilityUpgrades[AbilityStatType.Damage];
+            SetDamage(EntityModifications.Instance.GetDamageModified(Entity.EntitySO, AbilitySO));
+            SetCooldown(EntityModifications.Instance.GetCooldownModified(Entity.EntitySO, AbilitySO));
+            SetAbilitySpeed(EntityModifications.Instance.GetAbilitySpeedModified(Entity.EntitySO, AbilitySO));
+            SetAbilitySize(EntityModifications.Instance.GetAbilitySizeModified(Entity.EntitySO, AbilitySO));
         }
 
-        //public float GetAbilityStat(AbilityStatType abilityStatType)
-        //{
-        //    if (AbilityStats.TryGetValue(abilityStatType, out float value))
-        //    {
-        //        return value;
-        //    }
+        public void SetDamage(int damage)
+        {
+            if(damage < 1) damage = 1;
 
-        //    else
-        //    {
-        //        Debug.Log("BaseAbility: StatValue does not exist in list");
-        //        return 0;
-        //    }
-        //}
+            currentAbilityStats[AbilityStatType.Damage] = damage;
+        }
+
+        public void SetCooldown(float cooldown)
+        {
+            if (cooldown < 0.1f) cooldown = 0.1f;
+
+            currentAbilityStats[AbilityStatType.Cooldown] = cooldown;
+        }
+
+        public void SetAbilitySpeed(float abilitySpeed)
+        {
+            if (abilitySpeed < 1f) abilitySpeed = 1f;
+
+            currentAbilityStats[AbilityStatType.AbilitySpeed] = abilitySpeed;
+        }
+
+        public void SetAbilitySize(float abilitySize)
+        {
+            if (abilitySize < 0.1f) abilitySize = 0.1f;
+
+            currentAbilityStats[AbilityStatType.AbilitySize] = abilitySize;
+        }
     }
 }

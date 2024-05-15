@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.VFX;
 using Modifications;
+using Particles;
 
 /*
  * This class handles ability gameobjects after being instantiated by their unique scriptableobject

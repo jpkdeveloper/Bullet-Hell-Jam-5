@@ -13,10 +13,11 @@ MonoBehaviour:
   m_Name: StarShot
   m_EditorClassIdentifier: 
   <HitMask>k__BackingField: 0
-  <ColliderMask>k__BackingField: 0
-  <ModifiableStats>k__BackingField: 0
+  <ColliderMask>k__BackingField: 20
   <AttributeData>k__BackingField:
     <Duration>k__BackingField: 12
+    <Damage>k__BackingField: 1
+    <Cooldown>k__BackingField: 1
   <VFXData>k__BackingField:
     <ParticlePrimary>k__BackingField: {fileID: 11400000, guid: 7e6fc96146072214f9b04912727fd8a4,
       type: 2}
@@ -109,9 +110,9 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
   <CapacityData>k__BackingField:
-    <AbilityAmount>k__BackingField: 3
-    <SpreadAngle>k__BackingField: 106
-    <MaximumSpreadAngle>k__BackingField: 114
+    <AbilityAmount>k__BackingField: 4
+    <SpreadAngle>k__BackingField: 88
+    <MaximumSpreadAngle>k__BackingField: 88
   <SizeData>k__BackingField:
     baseSize: 1
     sizeCurveMultiplier:

@@ -4,6 +4,8 @@ using System;
 using UnityEngine.VFX;
 using NaughtyAttributes;
 using Modifications;
+using Particles;
+
 
 #if UNITY_EDITOR
 using UnityEditor;
@@ -82,7 +84,7 @@ namespace Abilities
         {
             [field: SerializeField, Range(0.1f, 60)] public float Duration { get; private set; } = 1f;
             [field: SerializeField, Range(1, 50)] public int Damage { get; private set; } = 1;
-            [field: SerializeField, Range(0.1f, 60)] public int Cooldown { get; private set; } = 1;
+            [field: SerializeField, Range(0.1f, 60)] public float Cooldown { get; private set; } = 1;
         }
 
         [Serializable]

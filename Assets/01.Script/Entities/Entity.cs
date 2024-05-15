@@ -1,19 +1,23 @@
 using NaughtyAttributes;
-using Modifications;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.AI;
 using Abilities;
-using static UnityEngine.EventSystems.EventTrigger;
+using Weapons;
 
 public interface IEntity : IDamagable
 {
     public Guid TargetID { get; }
     public bool IsActive { get; }
+    public EntitySO EntitySO { get; }
     public GameObject GameObject { get; }
     public Transform Transform { get; }
+}
+
+public interface IPlayer : IEntity 
+{
+    public bool ChangeWeapon(WeaponPrimarySO weaponPrimarySO);
 }
 
 namespace Entities
@@ -32,15 +36,17 @@ namespace Entities
     }
 
 
-    public abstract class Entity<T> : MonoBehaviour, IEntity where T: EntitySO
+    public abstract class Entity<T> : MonoBehaviour, IEntity where T : EntitySO
     {
 
         public virtual GameObject GameObject => gameObject;
         public virtual Transform Transform => gameObject.transform;
-        public virtual T EntitySO { get; protected set; }
+        public virtual EntitySO EntitySO { get; protected set; }
         public virtual Guid TargetID { get; protected set; }
         public bool IsActive { get; protected set; } = false;
 
+        [field: SerializeField, Header("Entity Weapon")] public WeaponPrimarySO WeaponPrimarySO { get; private set; }
+        public WeaponPrimary WeaponPrimary { get; protected set; }
 
         [SerializeField, ReadOnly, Header("CurrentStats")] protected int _currentHealth = 0;
 
@@ -48,7 +54,6 @@ namespace Entities
         [SerializeField, ReadOnly] protected int _maxMovementSpeed = 0;
 
         public abstract int CurrentHealth { get; set; }
-
         protected virtual void Start() { }
         protected abstract void SetMaxHealth(int maxHealth);
         protected abstract void SetMovementSpeed(int movementSpeed);
@@ -58,6 +63,7 @@ namespace Entities
             EntitySO = entitySO;
             TargetID = Guid.NewGuid();
 
+            WeaponPrimary = new(WeaponPrimarySO, this);
             //Set as active before updating properties
             IsActive = true;
 

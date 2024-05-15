@@ -73,14 +73,14 @@ public class EnemyManager : StaticInstance<EnemyManager>
 
     public void ReturnEnemyToPool(Enemy enemy)
     {
-        if (!enemySystemPools.ContainsKey(enemy.EntitySO))
+        if (!enemySystemPools.ContainsKey(enemy.EnemySO))
         {
             return;
         }
 
 
         enemy.gameObject.SetActive(false);
-        enemySystemPools[enemy.EntitySO].Enqueue(enemy);
+        enemySystemPools[enemy.EnemySO].Enqueue(enemy);
         activeEnemies.Remove(enemy);
         currentActive--;
     }
