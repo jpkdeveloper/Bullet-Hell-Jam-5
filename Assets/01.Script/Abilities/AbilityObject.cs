@@ -500,6 +500,7 @@ namespace Abilities
                     {
                         //Enemy was hit; add to dictionary
                         previousTargetHits[target.TargetID] = Time.time;
+                        EntityHitEvent(target);
 
                         //TriggerAbilityOnHit(target);
                         //TriggerEffectOnHit(target);
@@ -647,6 +648,11 @@ namespace Abilities
             }
 
             return false;
+        }
+
+        void EntityHitEvent(IEntity entity)
+        {
+            entity.CurrentHealth -= abilitySO.AttributeData.Damage;
         }
 
         //HashSet<Guid> TriggerExclusions(PrimaryAbilitySO castableAbility)

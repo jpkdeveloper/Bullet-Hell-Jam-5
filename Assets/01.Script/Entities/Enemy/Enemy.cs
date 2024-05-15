@@ -3,11 +3,15 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.Animations;
 
 namespace Entities
 {
     public class Enemy : Entity<EnemySO>
     {
+        [SerializeField, Header("Health UI")] HealthBar healthBar;
+        [SerializeField] private RotationConstraint healthBarRotConstraint;
+
         public override int CurrentHealth
         {
             set
@@ -19,20 +23,20 @@ namespace Entities
                 if (_currentHealth >= _maxHealth)
                 {
                     _currentHealth = _maxHealth;
-                    //HealthBar.ToggleHealthBar(false);
+                    healthBar.ToggleHealthBar(false);
                 }
 
                 else if (_currentHealth <= 0)
                 {
-                    //ReturnEntity();
+                    EnemyManager.Instance.ReturnEnemyToPool(this);
                 }
 
                 else
                 {
-                    //HealthBar.ToggleHealthBar(true);
+                    healthBar.ToggleHealthBar(true);
                 }
 
-                //HealthBar.SetHealthBarValue(_currentHealth, _maxHealth);
+                healthBar.SetHealthBarValue(_currentHealth, _maxHealth);
             }
 
             get
@@ -41,34 +45,61 @@ namespace Entities
             }
         }
 
+        protected override void SetMaxHealth(int maxHealth)
+        {
+
+            if (!IsActive) return;
+
+            _maxHealth = maxHealth;
+
+            if (_maxHealth < 1)
+            {
+                _maxHealth = 1;
+            }
+
+            if (_currentHealth >= _maxHealth)
+            {
+                _currentHealth = _maxHealth;
+
+                healthBar.ToggleHealthBar(false);
+            }
+
+            else
+            {
+                healthBar.ToggleHealthBar(true);
+            }
+
+           healthBar.SetHealthBarValue(_currentHealth, _maxHealth);
+
+        }
+
+        protected override void Start()
+        {
+            ConstraintSource source = new ConstraintSource
+            {
+                sourceTransform = EnemyManager.Instance.transform,
+                weight = 1,
+            };
+
+            healthBarRotConstraint.weight = 1;
+            healthBarRotConstraint.AddSource(source);
+            healthBarRotConstraint.constraintActive = true;
+        }
+
         protected override void SetMovementSpeed(int movementSpeed)
         {
-            throw new System.NotImplementedException();
+            //ToDo
         }
 
-        public override void AssignEntity(EnemySO enemySO)
+        public void AssignEnemy(EnemySO enemySO)
         {
-            base.AssignEntity(enemySO);
-
+            AssignEntity(enemySO);
         }
 
-        protected override void UpdateEntityStats()
+        public override void UpdateEntityStats()
         {
-            int statValues = 0;
-
-            foreach (StatUpgrade upgrade in EntityModifications.Instance.CurrentEnemyUpgrades[StatUpgradeType.Health])
-            {
-                statValues += upgrade.Value;
-            }
-
-            SetMaxHealth(EntitySO.DefaultHealth + statValues);
-
-            foreach (StatUpgrade upgrade in EntityModifications.Instance.CurrentEnemyUpgrades[StatUpgradeType.MovementSpeed])
-            {
-                statValues += upgrade.Value;
-            }
-
-            SetMovementSpeed(EntitySO.DefaultHealth + statValues);
+            SetMaxHealth(EntityModifications.Instance.GetHealthModified(EntitySO));
+            SetMovementSpeed(EntityModifications.Instance.GetMovementModified(EntitySO));
         }
     }
 }

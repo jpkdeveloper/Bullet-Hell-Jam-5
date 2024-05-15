@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b45b5fc07a32f5542949710254eafd95, type: 3}
   m_Name: BasicShot2
   m_EditorClassIdentifier: 
-  <HitMask>k__BackingField: 4
-  <ColliderMask>k__BackingField: 0
+  <HitMask>k__BackingField: 16
+  <ColliderMask>k__BackingField: 22
   <AttributeData>k__BackingField:
     <Duration>k__BackingField: 10
     <Damage>k__BackingField: 1

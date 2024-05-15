@@ -12,7 +12,9 @@ namespace Entities
 
     public class Player : Entity<PlayerSO>
     {
-        [SerializeField] private Rigidbody rigidBody;
+        [SerializeField, Header("Player Profile")] private PlayerSO playerSO;
+
+        [SerializeField, Header("Player Components")] private Rigidbody rigidBody;
         [SerializeField] public Transform model;
         [SerializeField] public Transform headAim;
         [SerializeField] private Animator anim;
@@ -47,12 +49,15 @@ namespace Entities
                 if (_currentHealth >= _maxHealth)
                 {
                     _currentHealth = _maxHealth;
+
+                    //Not sure if we want the player to have a healthbar
+
                     //HealthBar.ToggleHealthBar(false);
                 }
 
                 else if (_currentHealth <= 0)
                 {
-                    //ReturnEntity();
+                    //Defeat scenario
                 }
 
                 else
@@ -69,8 +74,38 @@ namespace Entities
             }
         }
 
-        public override void Start()
+        protected override void SetMaxHealth(int maxHealth)
         {
+
+            if (!IsActive) return;
+
+            _maxHealth = maxHealth;
+
+            if (_maxHealth < 1)
+            {
+                _maxHealth = 1;
+            }
+
+            if (_currentHealth >= _maxHealth)
+            {
+                _currentHealth = _maxHealth;
+
+                //healthBar.ToggleHealthBar(false);
+            }
+
+            else
+            {
+                //healthBar.ToggleHealthBar(true);
+            }
+
+            //healthBar.SetHealthBarValue(_currentHealth, _maxHealth);
+
+        }
+
+        protected override void Start()
+        {
+            AssignEntity(playerSO);
+
             mainCamera = Camera.main;
             Ability = new AbilityPrimary(abilitySO, this);
         }
@@ -127,26 +162,13 @@ namespace Entities
 
         protected override void SetMovementSpeed(int movementSpeed)
         {
-            throw new System.NotImplementedException();
+            //Todo
         }
 
-        protected override void UpdateEntityStats()
+        public override void UpdateEntityStats()
         {
-            int statValues = 0;
-
-            foreach(StatUpgrade upgrade in EntityModifications.Instance.CurrentPlayerUpgrades[StatUpgradeType.Health])
-            {
-                statValues += upgrade.Value;
-            }
-
-            SetMaxHealth(EntitySO.DefaultHealth + statValues);
-
-            foreach (StatUpgrade upgrade in EntityModifications.Instance.CurrentPlayerUpgrades[StatUpgradeType.MovementSpeed])
-            {
-                statValues += upgrade.Value;
-            }
-
-            SetMovementSpeed(EntitySO.DefaultHealth + statValues);
+            SetMaxHealth(EntityModifications.Instance.GetHealthModified(EntitySO));
+            SetMovementSpeed(EntityModifications.Instance.GetMovementModified(EntitySO));
         }
     }
 }

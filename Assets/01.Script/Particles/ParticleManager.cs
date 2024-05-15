@@ -88,10 +88,10 @@ public class ParticleManager : StaticInstance<ParticleManager>
     private void CreateNewParticlePool(ParticleSO particleSO)
     {
         particleSystemPools.Add(particleSO, new());
-        ExtendAbilityPool(particleSO, 1000);
+        ExtendParticlePool(particleSO, 1000);
     }
 
-    private void ExtendAbilityPool(ParticleSO particleSO, int amount)
+    private void ExtendParticlePool(ParticleSO particleSO, int amount)
     {
 
         for (int i = 0; i < amount; i++)
@@ -111,7 +111,7 @@ public class ParticleManager : StaticInstance<ParticleManager>
 
         if(!particleSystemPools[ParticleSO].TryDequeue(out ParticleWrapper result))
         {
-            ExtendAbilityPool(ParticleSO, poolExtension);
+            ExtendParticlePool(ParticleSO, poolExtension);
             result = particleSystemPools[ParticleSO].Dequeue();
         }
 

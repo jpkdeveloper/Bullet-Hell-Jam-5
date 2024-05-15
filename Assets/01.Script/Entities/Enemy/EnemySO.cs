@@ -1,9 +1,15 @@
+using Entities;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-[CreateAssetMenu(menuName = "EnemySO")]
-public class EnemySO : EntitySO
+namespace Entities
 {
+
+    [CreateAssetMenu(menuName = "EnemySO")]
+    public class EnemySO : EntitySO
+    {
+        [field: SerializeField, Header("Prefab")] public Enemy EnemyPrefab { get; private set; }
+    }
 
 }
