@@ -17,7 +17,7 @@ MonoBehaviour:
   <AttributeData>k__BackingField:
     <Duration>k__BackingField: 10
     <Damage>k__BackingField: 1
-    <Cooldown>k__BackingField: 1
+    <Cooldown>k__BackingField: 0.2
   <VFXData>k__BackingField:
     <ParticlePrimary>k__BackingField: {fileID: 11400000, guid: d8906ff15088ea14b96c716eb1533ffd,
       type: 2}
@@ -74,7 +74,7 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
   <CapacityData>k__BackingField:
-    <AbilityAmount>k__BackingField: 5
+    <AbilityAmount>k__BackingField: 1
     <SpreadAngle>k__BackingField: 64
     <MaximumSpreadAngle>k__BackingField: 54
   <SizeData>k__BackingField:

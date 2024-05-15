@@ -20,6 +20,6 @@ public class TestScript : MonoBehaviour
     [Button(enabledMode: EButtonEnableMode.Playmode)]
     private void FireAbility() 
     {
-        Ability.Cast(entity, target.position);
+        Ability.Cast(target.position);
     }
 }

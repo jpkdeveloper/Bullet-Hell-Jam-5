@@ -3,6 +3,7 @@ using Modifications;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Weapons;
 using static UnityEngine.EventSystems.EventTrigger;
 
 //script made by ryan soohoo :-)
@@ -10,7 +11,7 @@ using static UnityEngine.EventSystems.EventTrigger;
 namespace Entities
 {
 
-    public class Player : Entity<PlayerSO>
+    public class Player : Entity<PlayerSO>, IPlayer
     {
         [SerializeField, Header("Player Profile")] private PlayerSO playerSO;
 
@@ -29,15 +30,10 @@ namespace Entities
 
         private Camera mainCamera;
 
-
-        private float cooldownTime = 0.25f;
-        private float nextFireTime = 0f;
-
-
-        private Ability Ability;
-        [Header("Temporary")] public AbilitySO abilitySO;
         [SerializeField] private LayerMask groundMask;
 
+
+        public PlayerSO PlayerSO => (PlayerSO)EntitySO;
         public override int CurrentHealth
         {
             set
@@ -107,7 +103,6 @@ namespace Entities
             AssignEntity(playerSO);
 
             mainCamera = Camera.main;
-            Ability = new AbilityPrimary(abilitySO, this);
         }
 
         private void Update()
@@ -118,7 +113,7 @@ namespace Entities
             anim.SetFloat("x", world_input.x);
             anim.SetFloat("y", world_input.z);
 
-            if (Input.GetMouseButton(0) && Time.time >= nextFireTime)
+            if (Input.GetMouseButton(0))
             {
                 Shoot();
             }
@@ -146,8 +141,7 @@ namespace Entities
 
             if (Physics.Raycast(ray, out RaycastHit hitInfo, Mathf.Infinity, groundMask))
             {
-                Ability.Cast(this, hitInfo.point);
-                nextFireTime = Time.time + cooldownTime;
+                WeaponPrimary.ShootWeapon(hitInfo.point);
             }
             
         }
@@ -158,6 +152,13 @@ namespace Entities
 
             Quaternion rot = Quaternion.LookRotation(raw_input.ToIso(), Vector3.up);
             model.rotation = Quaternion.RotateTowards(model.rotation, rot, turnSpeed * Time.deltaTime);
+        }
+
+        public bool ChangeWeapon(WeaponPrimarySO weaponPrimarySO)
+        {
+            WeaponPrimary = new(weaponPrimarySO, this);
+
+            return true;
         }
 
         protected override void SetMovementSpeed(int movementSpeed)

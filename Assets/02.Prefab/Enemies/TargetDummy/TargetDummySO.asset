@@ -14,11 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <DefaultHealth>k__BackingField: 5
   <DefaultMovementSpeed>k__BackingField: 1
-  <HealthUpgrade>k__BackingField: 0
-  <MovementSpeedUpgrade>k__BackingField: 0
-  <DamageUpgrade>k__BackingField: 0
-  <FireSpeedUpgrade>k__BackingField: 0
-  <ProjectileSpeedUpgrade>k__BackingField: 0
-  <ProjectileSizeUpgrade>k__BackingField: 0
   <EnemyPrefab>k__BackingField: {fileID: -2686959002641680860, guid: cf98cf325a391d7499eed9f8b66f4817,
     type: 3}

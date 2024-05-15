@@ -2,8 +2,12 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-[CreateAssetMenu(menuName = "PlayerSO")]
-public class PlayerSO : EntitySO
+namespace Entities
 {
+    [CreateAssetMenu(menuName = "Entity/PlayerSO")]
+    public class PlayerSO : EntitySO
+    {
+
+    }
 
 }

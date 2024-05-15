@@ -9,6 +9,8 @@ namespace Entities
 {
     public class Enemy : Entity<EnemySO>
     {
+        public EnemySO EnemySO => (EnemySO)EntitySO;
+
         [SerializeField, Header("Health UI")] HealthBar healthBar;
         [SerializeField] private RotationConstraint healthBarRotConstraint;
 

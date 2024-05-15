@@ -1,0 +1,35 @@
+using Abilities;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Weapons
+{
+    public class WeaponSecondary
+    {
+        public WeaponSecondarySO WeaponSecondarySO {  get; private set; }
+        public int CurrentAmmo { get; private set; }
+        public Ability Ability { get; private set; }
+
+        public WeaponSecondary(WeaponSecondarySO weaponSecondarySO, IEntity entity)
+        {
+            WeaponSecondarySO = weaponSecondarySO;
+            Ability = new AbilityPrimary(weaponSecondarySO.AbilitySO, entity);
+            CurrentAmmo = weaponSecondarySO.AmmoCapacity;
+        }
+
+        public void ShootWeapon(Vector3 target)
+        {
+            if (CurrentAmmo > 0)
+            {
+                Ability.Cast(target);
+                CurrentAmmo--;
+
+                if(CurrentAmmo <= 0)
+                {
+                    //discard weapon
+                }
+            }
+        }
+    }
+}
