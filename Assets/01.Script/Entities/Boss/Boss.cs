@@ -4,11 +4,12 @@ using Modifications;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
 using UnityEngine.Animations;
 
 namespace Entities
 {
-    public class Boss : Entity<BossSO>
+    public class Boss : Entity<BossSO>, IBTMachine
     {
         public BossSO BossSO => (BossSO)EntitySO;
 
@@ -23,6 +24,13 @@ namespace Entities
 
         [Header("Scene Debug")]
         public BossSO BossSOTest;
+
+        // AI
+        public Dictionary<string, object> dataBT { get => _dataBT; }
+        protected Dictionary<string, object> _dataBT = new();
+        protected BTNode root;
+        protected NavMeshAgent nmAgent;
+        protected Transform target;
 
         public override int CurrentHealth
         {
@@ -108,12 +116,14 @@ namespace Entities
                 InsertEnemyAbility(abilityPrimarySO);
             }
 
+            root = SetUpBT();
         }
 
         private void Update()
         {
             if (!IsActive) return;
 
+            UpdateBT();
         }
 
         protected override void SetMovementSpeed(int movementSpeed)
@@ -170,6 +180,163 @@ namespace Entities
                 bossAbilityMap[abilitySO].Cast(pos);
             }
         }
+
+        // AI
+        protected void UpdateBT()
+        {
+            if (root != null)
+            {
+                root.Eveluate();
+            }
+        }
+
+        protected BTNode SetUpBT()
+        {
+            nmAgent = GetComponent<NavMeshAgent>();
+            target = GameObject.FindWithTag("Player").transform;
+
+            BTNode _root = new BTSelector(new List<BTNode> {
+                new UseBossNodeAbilitySequence(),
+                new BTSequence(new List<BTNode> {
+                    new MoveToNewNode(nmAgent),
+                    new RotateTowards(transform, target, 10000f),
+                }),
+            });
+
+            _root.RegisterMachine(this);
+
+            return _root;
+        }
     }
 
+    #region BT Node for Boss
+    public class MoveToNewNode : BTNode
+    {
+        private NavMeshAgent nmAgent;
+        private int nmAreaMask;
+        private bool moving;
+        private Vector3 currentNodeNavPos;
+        private int currentNodeIdx;
+
+        public MoveToNewNode(NavMeshAgent nmAgent)
+        {
+            this.nmAgent = nmAgent;
+
+            nmAreaMask = NavMesh.GetAreaFromName("Everything");
+            moving = false;
+            currentNodeIdx = -1;
+        }
+
+        public override NodeState Eveluate()
+        {
+            if (nmAgent == null)
+            {
+                Debug.LogError("NavMeshAgent was null!");
+                return NodeState.FAILURE;
+            }
+
+            Vector3 curPos = nmAgent.transform.position;
+
+            if (moving)
+            {
+                if (Vector3.Distance(curPos, currentNodeNavPos) > 0.05)
+                {
+                    return NodeState.RUNNING;
+                }
+                else
+                {
+                    // Reached new position, clear data
+                    Debug.LogFormat("Reached new position");
+                    moving = false;
+                    return NodeState.SUCCESS;
+                }
+            }
+
+            currentNodeIdx = (currentNodeIdx + 1) % BossManager.Instance.Nodes.Count;
+            BossNode currentNode = BossManager.Instance.Nodes[currentNodeIdx];
+            SetData("CurrentBossNode", currentNode);
+
+            NavMesh.SamplePosition(currentNode.transform.position, out NavMeshHit navHit, 1f, nmAreaMask);
+            Vector3 newPos = navHit.position;
+
+            Debug.LogFormat("Moving to new position: from={0} to={1}", curPos, newPos);
+            if (!nmAgent.SetDestination(newPos))
+            {
+                Debug.LogError("SetDestination() failed");
+                return NodeState.FAILURE;
+            }
+
+            currentNodeNavPos = newPos;
+            moving = true;
+            return NodeState.RUNNING;
+        }
+    }
+
+    public class UseBossNodeAbilitySequence : BTNode
+    {
+        private bool running;
+
+        public UseBossNodeAbilitySequence()
+        {
+            running = false;
+        }
+
+        public override NodeState Eveluate()
+        {
+            object _bossNode = GetData("CurrentBossNode");
+            if (_bossNode == null)
+            {
+                //Debug.LogError("CurrentBossNode was null!");
+                return NodeState.FAILURE;
+            }
+            BossNode bossNode = (BossNode)_bossNode;
+
+            if (running)
+            {
+                if (bossNode.SequenceCompleted())
+                {
+                    Debug.Log("Ability sequence ended");
+                    running = false;
+                    ClearData("CurrentBossNode");
+                    return NodeState.SUCCESS;
+                }
+            }
+            else
+            {
+                Debug.Log("Starting ability sequence");
+                bossNode.ExecuteBossNodeData();
+                running = true;
+            }
+
+            return NodeState.RUNNING;
+        }
+    }
+
+    public class RotateTowards : BTNode
+    {
+        private Transform self;
+        private Transform target;
+        private float rotateSpeed;
+
+        public RotateTowards(Transform self, Transform target, float rotateSpeed)
+        {
+            this.self = self;
+            this.target = target;
+            this.rotateSpeed = rotateSpeed;
+        }
+
+        public override NodeState Eveluate()
+        {
+            Debug.Log("Rotating to face target");
+            Vector3 dir = target.position - self.position;
+            dir.y = 0;
+            dir.Normalize();
+
+            Quaternion angle = Quaternion.LookRotation(dir);
+            self.rotation = Quaternion.Slerp(self.rotation, angle, rotateSpeed * Time.deltaTime);
+
+            return NodeState.SUCCESS;
+        }
+    }
+    #endregion BT Node for Boss
 }

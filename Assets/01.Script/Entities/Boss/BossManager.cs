@@ -32,9 +32,26 @@ namespace Entities
         public Dictionary<BossTargeting, Vector3> TargetLocations;
         public Boss CurrentBoss { get; private set; }
         private bool IsActive = false;
+        public List<BossNode> Nodes { get; private set; }
 
         [field: Header("Test/Debug")]
         [field: SerializeField] public BossSO TestBossSO { get; private set; }
+
+        private void Start()
+        {
+            Nodes = new List<BossNode>
+            {
+                BossNodeLocations.Node_1,
+                BossNodeLocations.Node_2,
+                BossNodeLocations.Node_3,
+                BossNodeLocations.Node_4,
+                BossNodeLocations.Node_5,
+                BossNodeLocations.Node_6,
+                BossNodeLocations.Node_7,
+                BossNodeLocations.Node_8,
+                BossNodeLocations.Node_9,
+            };
+        }
 
         public bool ActivateBoss(Boss boss)
         {

@@ -69,6 +69,11 @@ namespace Entities
             IsActive = true;
         }
 
+        public bool SequenceCompleted()
+        {
+            return bossNodeTimeElapsed >= bossNodeDuration;
+        }
+
         private void ExecuteSequenceAbility(CurrentSequenceData sequenceData, Vector3 pos)
         {
             CurrentBoss.UseBossAbility(sequenceData.Sequence.AbilityPrimarySO, pos);
@@ -83,7 +88,7 @@ namespace Entities
 
             if (bossNodeTimeElapsed > bossNodeDuration)
             {
-                IsActive = false;
+                DeactiveBossNode();
                 return;
             }
 
