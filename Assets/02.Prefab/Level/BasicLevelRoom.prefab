@@ -1905,6 +1905,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   defaultPercentage: 0
+  activateItemWhenSelecting: 0
   describeUI: Chance to Survive next door
   movePos: {fileID: 4708869529711765460}
   closedObj: {fileID: 9180872992993259781}

@@ -141,7 +141,9 @@ MonoBehaviour:
       m_Calls: []
   healthBar: {fileID: 9186627229977942930}
   healthBarRotConstraint: {fileID: 8714388748048691902}
-  isPooled: 1
+  contentItems: {fileID: 11400000, guid: 21722471d66026945997af09e4e92cb2, type: 2}
+  itemDropPercentage: 30
+  EnemySOTest: {fileID: 0}
 --- !u!136 &6691961592677206407
 CapsuleCollider:
   m_ObjectHideFlags: 0

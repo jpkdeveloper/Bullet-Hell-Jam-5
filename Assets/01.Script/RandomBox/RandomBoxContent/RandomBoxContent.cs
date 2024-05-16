@@ -8,6 +8,8 @@ public interface IRandomBoxContent
 
     public string DescribeUI { get; }
 
+    public bool ActivateItem { get; }
+
     public void OnRandomBoxAccept(bool isUpgrade);
 
     public void OnRandomBoxRefuse();
@@ -19,7 +21,10 @@ public class RandomBoxContent : MonoBehaviour, IRandomBoxContent
     [SerializeField, Range(0f, 100f)] float defaultPercentage = 50f;
     public virtual float DefaultPercentage => defaultPercentage;
 
-    [SerializeField] string describeUI;
+    [SerializeField, Space(10f)] bool activateItemWhenSelecting = true;
+    public bool ActivateItem { get => activateItemWhenSelecting;}
+
+    [SerializeField,Space(10f)] string describeUI;
     public virtual string DescribeUI => describeUI;
 
     protected bool isUsed = false;
