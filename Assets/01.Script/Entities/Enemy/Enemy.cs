@@ -23,6 +23,10 @@ namespace Entities
 
         protected BTNode root;//Root Node
 
+        [Header("Destroyed Reword")]
+        [SerializeField] ItemCreator contentItems;
+        [SerializeField, Range(0f, 100f)] float itemDropPercentage = 30f;
+
         [Header("Scene Debug")]
         public EnemySO EnemySOTest;
 
@@ -136,12 +140,20 @@ namespace Entities
         {
             base.DestroyEntity();
 
-            if(EnemySOTest != null)
+            if (contentItems)
+            {
+                if (Random.Range(0f, 100f) < itemDropPercentage)
+                {
+                    contentItems.CreateItem(transform.position);
+                }
+            }
+
+            if (EnemySOTest != null)
             {
                 Destroy(gameObject);
             }
-
             else EnemyManager.Instance.ReturnEnemyToPool(this);
+            
         }
 
         #region BT Setting

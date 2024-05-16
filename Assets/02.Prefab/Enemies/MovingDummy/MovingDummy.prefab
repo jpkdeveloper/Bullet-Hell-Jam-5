@@ -82,7 +82,9 @@ MonoBehaviour:
       m_Calls: []
   healthBar: {fileID: 2211119822073991776}
   healthBarRotConstraint: {fileID: 5545294186531788888}
-  isPooled: 1
+  contentItems: {fileID: 11400000, guid: 21722471d66026945997af09e4e92cb2, type: 2}
+  itemDropPercentage: 30
+  EnemySOTest: {fileID: 0}
   attackDelay: 2
   delayAfterAttack: 1
 --- !u!195 &4693530530153024154

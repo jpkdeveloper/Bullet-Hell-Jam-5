@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 using UnityEngine.Events;
+using UnityEngine.UI;
 
 public class RandomBoxManager : MonoBehaviour
 {
@@ -27,8 +28,13 @@ public class RandomBoxManager : MonoBehaviour
     List<ControlItem> controlItems = new List<ControlItem>();
 
     [SerializeField] RectTransform controlItemUIPrefab;
-    [SerializeField] Vector2 controlUIOffset;
-    List<RectTransform> controlItemItemUIs = new List<RectTransform>();
+    [SerializeField] RectTransform controlUIOffset;
+    List<RectTransform> controlItemUIs = new List<RectTransform>();
+
+    [Space(5f)]
+    [SerializeField] RectTransform itemButtonPrefab;
+    [SerializeField] RectTransform itemButtonOffset;
+    List<RectTransform> itemButtons = new List<RectTransform>();
 
     public UnityEvent<bool> OnAcceptRandomBox;
     public UnityEvent OnRefuseRandomBox;
@@ -110,6 +116,8 @@ public class RandomBoxManager : MonoBehaviour
 
         //Turn of UI;
         randomBoxUI.SetActive(true);
+
+        StartControlItemSelectUI(content.ActivateItem);
     }
 
     private void EndRandomBox()
@@ -122,6 +130,8 @@ public class RandomBoxManager : MonoBehaviour
         //Remove all Listeners
         OnAcceptRandomBox.RemoveAllListeners();
         OnRefuseRandomBox.RemoveAllListeners();
+
+        FinishSelectItem();
     }
 
     #endregion Turn on and off Setting
@@ -132,14 +142,96 @@ public class RandomBoxManager : MonoBehaviour
         if (controlItems.Count == maxControlItemNum) return;
 
         controlItems.Add(item);
+
+        UpdateContorlItemUI();
     }
 
     void UpdateContorlItemUI()
     {
+        if(controlItemUIs.Count < controlItems.Count)
+        {
+            int count = controlItems.Count - controlItemUIs.Count;
+            for (int i=0; i< count; i++) {
+                controlItemUIs.Add(Instantiate(controlItemUIPrefab,controlItemUIPrefab.transform.parent).GetComponent<RectTransform>());
+            }
+        }
+        Vector2 dir = controlUIOffset.anchoredPosition - controlItemUIPrefab.anchoredPosition;
+        for (int i=0; i < controlItems.Count; i++)
+        {
+            controlItemUIs[i].anchoredPosition = controlItemUIPrefab.anchoredPosition + i * dir;
 
+            Image image = controlItemUIs[i].GetComponent<Image>();
+
+            image.enabled = true;
+            image.sprite = controlItems[i].ItemImage;
+        }
+
+        for(int i= controlItems.Count;i< controlItemUIs.Count; i++)
+        {
+            controlItemUIs[i].GetComponent<Image>().enabled = false;
+        }
     }
 
+    void StartControlItemSelectUI(bool activeButton = true)
+    {
+        controlItemUIPrefab.parent.gameObject.SetActive(false);//Turn off the default UI
+        if (!activeButton) return;
+        itemButtonPrefab.transform.parent.gameObject.SetActive(true);//Turn on the itemButton UI
+
+        if (itemButtons.Count < controlItems.Count)
+        {
+            int count = controlItems.Count - itemButtons.Count;
+            for (int i = 0; i < count; i++)
+            {
+                itemButtons.Add(Instantiate(itemButtonPrefab, itemButtonPrefab.transform.parent).GetComponent<RectTransform>());
+            }
+        }
+        Debug.Log(itemButtons.Count + " and " + controlItems.Count);
+
+        Vector2 dir = itemButtonOffset.anchoredPosition - itemButtonPrefab.anchoredPosition;
+
+        Vector2 startPos = itemButtonPrefab.anchoredPosition - dir * (controlItems.Count - 1) / 2f;
+
+        for(int i=0; i<controlItems.Count; i++)
+        {
+            Debug.Log(i);
+            itemButtons[i].anchoredPosition = startPos + dir * i;
+            itemButtons[i].gameObject.SetActive(true);
+
+            itemButtons[i].gameObject.GetComponent<Image>().sprite = controlItems[i].ItemImage;
+
+            Button button = itemButtons[i].gameObject.GetComponent<Button>();
+            button.interactable = true;
+
+            button.onClick.RemoveAllListeners();
+
+            button.onClick.AddListener(controlItems[i].ActivateItem);
+            button.onClick.AddListener(() => button.interactable = false);
+        }
+        for(int i= controlItems.Count; i< itemButtons.Count; i++)
+        {
+            itemButtons[i].gameObject.SetActive(true);
+        }
+    }
     
+    void FinishSelectItem()
+    {
+        controlItemUIPrefab.parent.gameObject.SetActive(true);//Turn on the default UI
+        
+        if (itemButtonPrefab.transform.parent.gameObject.activeSelf == false) return;
+        itemButtonPrefab.transform.parent.gameObject.SetActive(false);//Turn off the itemButton UI
+
+        for(int i= controlItems.Count - 1; i >= 0; i--)//Remove the used Item
+        {
+            if (itemButtons[i].GetComponent<Button>().interactable == false)
+            {
+                controlItems.RemoveAt(i);
+            }
+        }
+
+        UpdateContorlItemUI();
+    }
+
     #endregion Control Item Setting
 
 

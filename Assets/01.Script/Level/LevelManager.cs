@@ -4,6 +4,10 @@ using UnityEngine;
 
 public class LevelManager : MonoBehaviour
 {
+    //Making it to SingleTon
+    private static LevelManager instance;
+    public static LevelManager Instance { get { return instance; } }
+
     [SerializeField] List<LevelContent> levels;
 
     int currentLevel = 0;
@@ -15,8 +19,13 @@ public class LevelManager : MonoBehaviour
     [Space(10f)]
     [SerializeField] LevelDoorContent levelDoor;
 
+    List<GameObject> additionalObj = new List<GameObject>();
+
     private void Awake()
     {
+        if (instance == null) instance = this;
+        else Destroy(this.gameObject);
+
         if (levels.Count == 0)//If there is no levels, just destroy
         {
             Destroy(gameObject);
@@ -53,6 +62,14 @@ public class LevelManager : MonoBehaviour
         currentLevel++;
 
         levels[currentLevel].StartLevel(this);
+
+        int count = additionalObj.Count;
+        for (int i=0; i < count; i++)
+        {
+            Destroy(additionalObj[0]);
+        }
+
+        additionalObj.Clear();
     }
 
     public void OpenLevelDoor()
@@ -62,5 +79,10 @@ public class LevelManager : MonoBehaviour
         levelDoor.OpenDoor();
 
         
+    }
+
+    public void AddAditionalObj(GameObject obj)
+    {
+        additionalObj.Add(obj);
     }
 }
