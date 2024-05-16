@@ -168,6 +168,11 @@ namespace Entities
 
         protected virtual BTNode SetUpBT() => null;
 
+        public override void Shoot()
+        {
+            throw new System.NotImplementedException();
+        }
+
         #endregion BT Setting
 
     }

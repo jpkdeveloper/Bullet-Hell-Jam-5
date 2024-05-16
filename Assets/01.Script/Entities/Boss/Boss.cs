@@ -15,9 +15,11 @@ namespace Entities
         [SerializeField, Header("Health UI")] HealthBar healthBar;
         [SerializeField] private RotationConstraint healthBarRotConstraint;
 
-        [field: Header("Additional Abilities")]
-        [field: SerializeField] public List<AbilityPrimarySO> AdditionalAbilitiesSOList { get; private set; }
-        public HashSet<AbilityPrimary> AdditionalAbilities { get; private set; } = new();
+        [field: Header("Boss Abilities")]
+        [field: SerializeField] public List<AbilityPrimarySO> DefaultAbilitiesSOList { get; private set; }
+        private HashSet<AbilityPrimary> additionalAbilities = new(10);
+
+        private Dictionary<AbilityPrimarySO, AbilityPrimary> bossAbilityMap = new();
 
         [Header("Scene Debug")]
         public BossSO BossSOTest;
@@ -101,17 +103,9 @@ namespace Entities
                 AssignBoss(BossSOTest);
             }
 
-            foreach (AbilityPrimarySO abilityPrimarySO in AdditionalAbilitiesSOList)
+            foreach (AbilityPrimarySO abilityPrimarySO in DefaultAbilitiesSOList)
             {
-                foreach (AbilityPrimary currentAbility in AdditionalAbilities)
-                {
-                    if (abilityPrimarySO == currentAbility.AbilitySO)
-                    {
-                        continue;
-                    }
-
-                    else AdditionalAbilities.Add(new(abilityPrimarySO, this));
-                }
+                InsertEnemyAbility(abilityPrimarySO);
             }
 
         }
@@ -141,14 +135,16 @@ namespace Entities
         public void InsertEnemyAbility(AbilityPrimarySO abilityPrimarySO)
         {
 
-            foreach (AbilityPrimary currentAbility in AdditionalAbilities)
+            foreach (AbilityPrimary currentAbility in additionalAbilities)
             {
                 if (abilityPrimarySO == currentAbility.AbilitySO)
                 {
                     continue;
                 }
 
-                else AdditionalAbilities.Add(new(abilityPrimarySO, this));
+                AbilityPrimary ability = new(abilityPrimarySO, this);
+                additionalAbilities.Add(ability);
+                bossAbilityMap.Add(abilityPrimarySO, ability);
             }
         }
 
@@ -159,6 +155,19 @@ namespace Entities
             if (BossSOTest != null)
             {
                 Destroy(gameObject);
+            }
+        }
+
+        public override void Shoot()
+        {
+            throw new System.NotImplementedException();
+        }
+
+        public void UseBossAbility(AbilityPrimarySO abilitySO, Vector3 pos)
+        {
+            if(bossAbilityMap.ContainsKey(abilitySO))
+            {
+                bossAbilityMap[abilitySO].Cast(pos);
             }
         }
     }

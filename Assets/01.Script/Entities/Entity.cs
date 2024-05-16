@@ -59,6 +59,8 @@ namespace Entities
         protected abstract void SetMaxHealth(int maxHealth);
         protected abstract void SetMovementSpeed(int movementSpeed);
         public abstract void UpdateEntityStats();
+
+        public abstract void Shoot();
         protected virtual void AssignEntity(T entitySO)
         {
             EntitySO = entitySO;
@@ -71,6 +73,7 @@ namespace Entities
             UpdateEntityStats();
             CurrentHealth = _maxHealth;
         }
+
         #region Destroy Setting
         [HideInInspector] public UnityEvent OnEntityDestroyed;
         

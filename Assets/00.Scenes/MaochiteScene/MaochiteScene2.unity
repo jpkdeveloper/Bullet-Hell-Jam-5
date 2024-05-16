@@ -1256,7 +1256,9 @@ MonoBehaviour:
   afterEndDescriveUI: {fileID: 398562282}
   maxControlItemNum: 4
   controlItemUIPrefab: {fileID: 0}
-  controlUIOffset: {x: 0, y: 0}
+  controlUIOffset: {fileID: 0}
+  itemButtonPrefab: {fileID: 0}
+  itemButtonOffset: {fileID: 0}
   OnAcceptRandomBox:
     m_PersistentCalls:
       m_Calls: []
@@ -1443,6 +1445,8 @@ MonoBehaviour:
       m_Calls: []
   healthBar: {fileID: 0}
   healthBarRotConstraint: {fileID: 0}
+  contentItems: {fileID: 0}
+  itemDropPercentage: 30
   EnemySOTest: {fileID: 0}
 --- !u!64 &581419134
 MeshCollider:
@@ -2443,6 +2447,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   defaultPercentage: 0
+  activateItemWhenSelecting: 1
   describeUI: Chance to Survive next door
   winPos: {fileID: 1253144942}
   losePos: {fileID: 1681326092}
@@ -3781,6 +3786,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 70ece70441590d144a4c42f06b03d0d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <AvailableBosses>k__BackingField: []
   <BossNodeLocations>k__BackingField:
     <Node_1>k__BackingField: {fileID: 1210116410}
     <Node_2>k__BackingField: {fileID: 1538035892}
@@ -3791,6 +3797,8 @@ MonoBehaviour:
     <Node_7>k__BackingField: {fileID: 275980006}
     <Node_8>k__BackingField: {fileID: 1761554322}
     <Node_9>k__BackingField: {fileID: 824655229}
+  <TestBossSO>k__BackingField: {fileID: 11400000, guid: e27066dfe7f611a40a2584569674b6c4,
+    type: 2}
 --- !u!1 &1293487576
 GameObject:
   m_ObjectHideFlags: 0
@@ -5385,6 +5393,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   defaultPercentage: 50
+  activateItemWhenSelecting: 1
   describeUI: Chance tp get Test Buff
   Reword: {fileID: 2920553244276289321, guid: cb0c3fa99027d954ca3e22099828a3d0, type: 3}
   RewordPos: {fileID: 628801125}

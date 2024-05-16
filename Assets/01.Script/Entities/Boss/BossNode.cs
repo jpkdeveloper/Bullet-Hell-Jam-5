@@ -38,12 +38,13 @@ namespace Entities
             if (IsActive) { return; }
 
             BossNodeData = bossNodeData;
-
         }
 
         public void DeactiveBossNode()
         {
             IsActive = false;
+            BossNodeData = null;
+            BossManager.Instance.ChangeBossNode();
         }
 
         public void ExecuteBossNodeData()
@@ -68,10 +69,11 @@ namespace Entities
             IsActive = true;
         }
 
-        private void ExecuteSequenceAbility(CurrentSequenceData sequenceData)
+        private void ExecuteSequenceAbility(CurrentSequenceData sequenceData, Vector3 pos)
         {
-            //CurrentBoss.
+            CurrentBoss.UseBossAbility(sequenceData.Sequence.AbilityPrimarySO, pos);
         }
+
 
         public void Update()
         {
@@ -92,7 +94,10 @@ namespace Entities
                 if(currentSequenceData.CooldownTimeRemaining <= 0
                     && currentSequenceData.IsActive)
                 {
-                    ExecuteSequenceAbility(currentSequenceData);
+                    Vector3 targetPos =
+                        BossManager.Instance.GetBossTargetPosition(currentSequenceData.Sequence.BossTargeting);
+
+                    ExecuteSequenceAbility(currentSequenceData, targetPos);
 
                     if(currentSequenceData.Sequence.HasLoop)
                     {
