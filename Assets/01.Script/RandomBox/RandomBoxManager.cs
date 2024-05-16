@@ -13,13 +13,22 @@ public class RandomBoxManager : MonoBehaviour
     [SerializeField] GameObject randomBoxUI;
 
     [SerializeField] TMP_Text percentageUI;
-    float WinPercentage;
+    float successPercentage;
+    public float SuccessPercentage { get => successPercentage; }
 
     [SerializeField] TMP_Text describeUI;
 
     [Space(10f)]
     [SerializeField] GameObject acceptUI;
     [SerializeField] TMP_Text afterEndDescriveUI;
+
+    [Header("Control Item Setting")]
+    [SerializeField] int maxControlItemNum = 4;
+    List<ControlItem> controlItems = new List<ControlItem>();
+
+    [SerializeField] RectTransform controlItemUIPrefab;
+    [SerializeField] Vector2 controlUIOffset;
+    List<RectTransform> controlItemItemUIs = new List<RectTransform>();
 
     public UnityEvent<bool> OnAcceptRandomBox;
     public UnityEvent OnRefuseRandomBox;
@@ -41,6 +50,8 @@ public class RandomBoxManager : MonoBehaviour
     {
         randomBoxUI.SetActive(false);
         acceptUI.SetActive(false);
+
+        controlItems = new List<ControlItem>();
     }
 
     // Update is called once per frame
@@ -59,7 +70,7 @@ public class RandomBoxManager : MonoBehaviour
     public void Accept()
     {
         //Calculate is Upgrade
-        bool isWin = Random.Range(0f, 100f) < WinPercentage;
+        bool isWin = Random.Range(0f, 100f) < successPercentage;
 
         OnAcceptRandomBox.Invoke(isWin);
 
@@ -89,7 +100,7 @@ public class RandomBoxManager : MonoBehaviour
 
         Time.timeScale = 0f;//Stop Time
 
-        Change2WinPercentage(content.DefaultPercentage);
+        ChangeToSuccessPercentage(content.DefaultPercentage);
 
         ChangeDescribeUI(content.DescribeUI);
 
@@ -114,9 +125,27 @@ public class RandomBoxManager : MonoBehaviour
     }
 
     #endregion Turn on and off Setting
-    public void Change2WinPercentage(float value)
+
+    #region Control Item Setting
+    public void AddControlItem(ControlItem item)
     {
-        WinPercentage = value;
+        if (controlItems.Count == maxControlItemNum) return;
+
+        controlItems.Add(item);
+    }
+
+    void UpdateContorlItemUI()
+    {
+
+    }
+
+    
+    #endregion Control Item Setting
+
+
+    public void ChangeToSuccessPercentage(float value)
+    {
+        successPercentage = value;
         percentageUI.text = value.ToString() + "%";
     }
 
