@@ -333,6 +333,7 @@ namespace Entities
             dir.Normalize();
 
             Quaternion angle = Quaternion.LookRotation(dir);
+            // TODO: Return NodeState.RUNNING until rotation is complete
             self.rotation = Quaternion.Slerp(self.rotation, angle, rotateSpeed * Time.deltaTime);
 
             return NodeState.SUCCESS;
