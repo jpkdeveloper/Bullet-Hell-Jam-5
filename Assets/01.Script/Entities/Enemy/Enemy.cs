@@ -1,3 +1,4 @@
+using Abilities;
 using BehaviorTree;
 using Modifications;
 using System.Collections;
@@ -5,6 +6,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Animations;
+using Weapons;
 
 namespace Entities
 {

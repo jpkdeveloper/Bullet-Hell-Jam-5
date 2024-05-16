@@ -93,6 +93,7 @@ namespace Modifications
             [StatModType.AbilitySize] = new(),
         };
 
+
         [field: Header("Player Settings")]
         [field: SerializeField] public StatValueConstraints PlayerStatConstraints { get; private set; }
         [field: SerializeField] public EntityModValues PlayerModifierValues { get; private set; }
@@ -183,7 +184,8 @@ namespace Modifications
                 modValues = PlayerModifierValues;
                 constraints = PlayerStatConstraints;
             }
-            else // entitySO is EnemySO
+
+            else // entitySO is EnemySO or BossSO
             {
                 modDict = currentEnemyModifiers;
                 modValues = EnemyModifierValues;
