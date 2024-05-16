@@ -13,15 +13,16 @@ MonoBehaviour:
   m_Name: BasicShot1
   m_EditorClassIdentifier: 
   <HitMask>k__BackingField: 16
-  <ColliderMask>k__BackingField: 0
-  <ModifiableStats>k__BackingField: 0
+  <ColliderMask>k__BackingField: 4
   <AttributeData>k__BackingField:
     <Duration>k__BackingField: 4
+    <Damage>k__BackingField: 1
+    <Cooldown>k__BackingField: 1
   <VFXData>k__BackingField:
     <ParticlePrimary>k__BackingField: {fileID: 11400000, guid: aa83cfdbaff25894f987cfd2240148d6,
       type: 2}
-    <ParticleCast>k__BackingField: {fileID: 0}
-    <ParticleHit>k__BackingField: {fileID: 0}
+    <ParticleHit>k__BackingField: {fileID: 11400000, guid: ca0709c0c397cfb42a9534b41dd93347,
+      type: 2}
   <CompositionData>k__BackingField:
     relativeStartLocation: 0
     <LocalCoordinates>k__BackingField: 1

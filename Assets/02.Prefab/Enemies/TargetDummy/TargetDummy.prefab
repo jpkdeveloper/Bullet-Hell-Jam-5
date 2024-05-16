@@ -136,8 +136,12 @@ MonoBehaviour:
   _currentHealth: 0
   _maxHealth: 0
   _maxMovementSpeed: 0
+  OnEntityDestroyed:
+    m_PersistentCalls:
+      m_Calls: []
   healthBar: {fileID: 9186627229977942930}
   healthBarRotConstraint: {fileID: 8714388748048691902}
+  isPooled: 1
 --- !u!136 &6691961592677206407
 CapsuleCollider:
   m_ObjectHideFlags: 0

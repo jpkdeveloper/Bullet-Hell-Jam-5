@@ -5,6 +5,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using static UnityEngine.Rendering.DebugUI;
 
 namespace Modifications
 {
@@ -21,7 +22,7 @@ namespace Modifications
     [Serializable]
     public class StatModifier 
     {
-        //Stat mods are represented as integers which are then modified by EntityUpgradeValues for a final value
+        //Stat mods are represented as integers which are then modified by EntitymodValues for a final value
 
         [field: SerializeField] public EntityType EntityType { get; private set; }
         [field: SerializeField] public StatModType StatModType { get; private set; }
@@ -32,12 +33,36 @@ namespace Modifications
     public class EntityModifications : StaticInstance<EntityModifications>
     {
         [Serializable]
-        public class EntityUpgradeValues
+        public class StatValueConstraints
+        {
+            [field: InfoBox("Min/Max Global Constraint Values", EInfoBoxType.Normal), Space]
+            [field: SerializeField, MinMaxSlider(1, 10000)]
+            public Vector2Int Health { get; private set; } = new(1,1);
+
+            [field: SerializeField, MinMaxSlider(1, 20)]
+            public Vector2Int MovementSpeed { get; private set; } = new(1, 1);
+
+            [field: SerializeField, MinMaxSlider(1, 20)]
+            public Vector2Int Damage { get; private set; } = new(1, 1);
+
+            [field: SerializeField, MinMaxSlider(0.1f, 120)]
+            public Vector2 Cooldown { get; private set; } = new(1, 1);
+
+            [field: SerializeField, MinMaxSlider(1, 20)]
+            public Vector2 AbilitySpeed { get; private set; } = new(1, 1);
+
+            [field: SerializeField, MinMaxSlider(0.25f, 10)]
+            public Vector2 AbilitySize { get; private set; } = new(1, 1);
+        }
+
+        [Serializable]
+        public class EntityModValues
         {
             //These values represent the increase PER upgrade for every upgrade a player or enemy may have received
 
-            [field: SerializeField, InfoBox("Values Per StatModifier", EInfoBoxType.Normal), Header("Flat Increased Values"), Range(1, 100)] 
-            public int Health{ get; private set; } = 1;
+            [field: InfoBox("Values Per StatModifier", EInfoBoxType.Normal)] 
+            [field: SerializeField, Header("Flat Increased Values"), Range(1, 100), ]
+            public int Health { get; private set; } = 1;
             [field: SerializeField, Range(1, 100)] public int MovementSpeed { get; private set; } = 1;
             [field: SerializeField, Range(1, 100)] public int Damage { get; private set; } = 1;
 
@@ -68,9 +93,14 @@ namespace Modifications
             [StatModType.AbilitySize] = new(),
         };
 
+        [field: Header("Player Settings")]
+        [field: SerializeField] public StatValueConstraints PlayerStatConstraints { get; private set; }
+        [field: SerializeField] public EntityModValues PlayerModifierValues { get; private set; }
 
-        [field: SerializeField] private EntityUpgradeValues playerModifierValues;
-        [field: SerializeField, Space] private EntityUpgradeValues enemyModifierValues;
+        [field: Header("Enemy Settings")]
+        [field: SerializeField] public StatValueConstraints EnemyStatConstraints { get; private set; }
+        [field: SerializeField] public EntityModValues EnemyModifierValues { get; private set; }
+
 
         [field: SerializeField, Header("Debug")] private StatModifier StatModifierToAdd;
 
@@ -134,121 +164,132 @@ namespace Modifications
             }
         }
 
+        private struct RelativeEntityData
+        {
+            public Dictionary<StatModType, HashSet<StatModifier>> Modifiers;
+            public EntityModValues ModValues;
+            public StatValueConstraints Constraints;
+        }
+
+        private RelativeEntityData GetRelativeEntityData(EntitySO entitySO)
+        {
+            Dictionary<StatModType, HashSet<StatModifier>> modDict;
+            EntityModValues modValues;
+            StatValueConstraints constraints;
+
+            if (entitySO is PlayerSO)
+            {
+                modDict = currentPlayerModifiers;
+                modValues = PlayerModifierValues;
+                constraints = PlayerStatConstraints;
+            }
+            else // entitySO is EnemySO
+            {
+                modDict = currentEnemyModifiers;
+                modValues = EnemyModifierValues;
+                constraints = EnemyStatConstraints;
+            }
+
+            return new RelativeEntityData
+            {
+                Modifiers = modDict,
+                ModValues = modValues,
+                Constraints = constraints
+            };
+        }
+
         public int GetHealthModified(EntitySO entitySO)
         {
-            var upgradeDict = RelativeEntityModifiers(entitySO);
-            var upgradeValues = RelativeModifierValues(entitySO);
+            var relativeData = GetRelativeEntityData(entitySO);
 
             int upgrades = 0;
-
-            foreach(StatModifier statModifier in upgradeDict[StatModType.Health])
+            foreach (StatModifier statModifier in relativeData.Modifiers[StatModType.Health])
             {
                 upgrades += statModifier.Value;
             }
 
-            return (upgrades * upgradeValues.Health) + entitySO.DefaultHealth;
+            int modifiedValue = (upgrades * relativeData.ModValues.Health) + entitySO.DefaultHealth;
+            return ClampValue(modifiedValue, relativeData.Constraints.Health.x, relativeData.Constraints.Health.y);
         }
 
         public int GetMovementModified(EntitySO entitySO)
         {
-            var upgradeDict = RelativeEntityModifiers(entitySO);
-            var upgradeValues = RelativeModifierValues(entitySO);
+            var relativeData = GetRelativeEntityData(entitySO);
 
             int upgrades = 0;
-
-            foreach (StatModifier statModifier in upgradeDict[StatModType.MovementSpeed])
+            foreach (StatModifier statModifier in relativeData.Modifiers[StatModType.MovementSpeed])
             {
                 upgrades += statModifier.Value;
             }
 
-            return (upgrades * upgradeValues.MovementSpeed) + entitySO.DefaultMovementSpeed;
+            int modifiedValue = (upgrades * relativeData.ModValues.MovementSpeed) + entitySO.DefaultMovementSpeed;
+            return ClampValue(modifiedValue, relativeData.Constraints.MovementSpeed.x, relativeData.Constraints.MovementSpeed.y);
         }
 
         public int GetDamageModified(EntitySO entitySO, AbilitySO abilitySO)
         {
-            var upgradeDict = RelativeEntityModifiers(entitySO);
-            var upgradeValues = RelativeModifierValues(entitySO);
+            var relativeData = GetRelativeEntityData(entitySO);
 
             int upgrades = 0;
-
-            foreach (StatModifier statModifier in upgradeDict[StatModType.Damage])
+            foreach (StatModifier statModifier in relativeData.Modifiers[StatModType.Damage])
             {
                 upgrades += statModifier.Value;
             }
 
-            return (upgrades * upgradeValues.Damage) + abilitySO.AttributeData.Damage;
+            int modifiedValue = (upgrades * relativeData.ModValues.Damage) + abilitySO.AttributeData.Damage;
+            return ClampValue(modifiedValue, relativeData.Constraints.Damage.x, relativeData.Constraints.Damage.y);
         }
 
         public float GetCooldownModified(EntitySO entitySO, AbilitySO abilitySO)
         {
-            var upgradeDict = RelativeEntityModifiers(entitySO);
-            var upgradeValues = RelativeModifierValues(entitySO);
+            var relativeData = GetRelativeEntityData(entitySO);
 
             int upgrades = 0;
-
-            foreach (StatModifier statModifier in upgradeDict[StatModType.CooldownReduction])
+            foreach (StatModifier statModifier in relativeData.Modifiers[StatModType.CooldownReduction])
             {
                 upgrades += statModifier.Value;
             }
 
-            return (1 - (upgrades * (upgradeValues.CooldownReduction / 100))) * abilitySO.AttributeData.Cooldown;
+            float modifiedValue = (1 - (upgrades * (relativeData.ModValues.CooldownReduction / 100))) * abilitySO.AttributeData.Cooldown;
+            return modifiedValue;
         }
 
         public float GetAbilitySpeedModified(EntitySO entitySO, AbilitySO abilitySO)
         {
-            var upgradeDict = RelativeEntityModifiers(entitySO);
-            var upgradeValues = RelativeModifierValues(entitySO);
+            var relativeData = GetRelativeEntityData(entitySO);
 
             int upgrades = 0;
-
-            foreach (StatModifier statModifier in upgradeDict[StatModType.AbilitySpeed])
+            foreach (StatModifier statModifier in relativeData.Modifiers[StatModType.AbilitySpeed])
             {
                 upgrades += statModifier.Value;
             }
 
-            return abilitySO.MovementData.BaseSpeed * (1 + (upgrades * upgradeValues.AbilitySpeed / 100));
+            float modifiedValue = abilitySO.MovementData.BaseSpeed * (1 + (upgrades * relativeData.ModValues.AbilitySpeed / 100));
+            return ClampValue(modifiedValue, relativeData.Constraints.AbilitySpeed.x, relativeData.Constraints.AbilitySpeed.y);
         }
 
         public float GetAbilitySizeModified(EntitySO entitySO, AbilitySO abilitySO)
         {
-            var upgradeDict = RelativeEntityModifiers(entitySO);
-            var upgradeValues = RelativeModifierValues(entitySO);
+            var relativeData = GetRelativeEntityData(entitySO);
 
             int upgrades = 0;
-
-            foreach (StatModifier statModifier in upgradeDict[StatModType.AbilitySize])
+            foreach (StatModifier statModifier in relativeData.Modifiers[StatModType.AbilitySize])
             {
                 upgrades += statModifier.Value;
             }
 
-            return abilitySO.SizeData.BaseSize * (1 + (upgrades * upgradeValues.AbilitySize / 100));
+            float modifiedValue = abilitySO.SizeData.BaseSize * (1 + (upgrades * relativeData.ModValues.AbilitySize / 100));
+            return ClampValue(modifiedValue, relativeData.Constraints.AbilitySize.x, relativeData.Constraints.AbilitySize.y);
         }
 
-
-        private Dictionary<StatModType, HashSet<StatModifier>> RelativeEntityModifiers(EntitySO entitySO)
+        private int ClampValue(int value, int min, int max)
         {
-            if (entitySO is PlayerSO)
-            {
-                return currentPlayerModifiers;
-            }
-
-            else //entitySO is EnemySO
-            {
-                return currentEnemyModifiers;
-            }
+            return value < min ? min : (value > max ? max : value);
         }
 
-        private EntityUpgradeValues RelativeModifierValues(EntitySO entitySO)
+        private float ClampValue(float value, float min, float max)
         {
-            if (entitySO is PlayerSO)
-            {
-                return playerModifierValues;
-            }
-
-            else //entitySO is EnemySO
-            {
-                return enemyModifierValues;
-            }
+            return value < min ? min : (value > max ? max : value);
         }
     }
 

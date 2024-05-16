@@ -21,8 +21,8 @@ MonoBehaviour:
   <VFXData>k__BackingField:
     <ParticlePrimary>k__BackingField: {fileID: 11400000, guid: d8906ff15088ea14b96c716eb1533ffd,
       type: 2}
-    <ParticleCast>k__BackingField: {fileID: 0}
-    <ParticleHit>k__BackingField: {fileID: 0}
+    <ParticleHit>k__BackingField: {fileID: 11400000, guid: fa02773a36c55f7418276b5a2e5246b0,
+      type: 2}
   <CompositionData>k__BackingField:
     relativeStartLocation: 0
     <LocalCoordinates>k__BackingField: 1

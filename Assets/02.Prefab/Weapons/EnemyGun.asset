@@ -9,8 +9,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9c63125062cb4bb4da235f2ddc09ab22, type: 3}
-  m_Name: Shot1ParticleSO
+  m_Script: {fileID: 11500000, guid: 2efe02ac9d567904cb8fb513964f49b3, type: 3}
+  m_Name: EnemyGun
   m_EditorClassIdentifier: 
-  <ParticleSystemPrefab>k__BackingField: {fileID: 8537537692348187239, guid: a2a72f8e6b92dda48bcbedb4a71983de,
-    type: 3}
+  <WeaponModel>k__BackingField: {fileID: 0}
+  <AbilitySO>k__BackingField: {fileID: 11400000, guid: db512150955ca8943ac63b13acdb3a9f,
+    type: 2}

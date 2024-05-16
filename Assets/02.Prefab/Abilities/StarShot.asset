@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b45b5fc07a32f5542949710254eafd95, type: 3}
   m_Name: StarShot
   m_EditorClassIdentifier: 
-  <HitMask>k__BackingField: 0
+  <HitMask>k__BackingField: 16
   <ColliderMask>k__BackingField: 20
   <AttributeData>k__BackingField:
     <Duration>k__BackingField: 12
@@ -21,8 +21,8 @@ MonoBehaviour:
   <VFXData>k__BackingField:
     <ParticlePrimary>k__BackingField: {fileID: 11400000, guid: 7e6fc96146072214f9b04912727fd8a4,
       type: 2}
-    <ParticleCast>k__BackingField: {fileID: 0}
-    <ParticleHit>k__BackingField: {fileID: 0}
+    <ParticleHit>k__BackingField: {fileID: 11400000, guid: 11b08bf31f793ac438f774e926d51dc9,
+      type: 2}
   <CompositionData>k__BackingField:
     relativeStartLocation: 0
     <LocalCoordinates>k__BackingField: 1

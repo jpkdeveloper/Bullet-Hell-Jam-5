@@ -10,7 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9c63125062cb4bb4da235f2ddc09ab22, type: 3}
-  m_Name: Shot3ParticleSO
+  m_Name: StarShotParticleSO
   m_EditorClassIdentifier: 
-  <ParticleSystemPrefab>k__BackingField: {fileID: 8537537692348187239, guid: 2f766ddaf308d4244a3d493b1196a94e,
+  <ParticleSystemPrefab>k__BackingField: {fileID: 8537537692348187239, guid: 73d2552e69a0b3a459cd37e15ec17144,
     type: 3}
+  <SizeModifier>k__BackingField: 1
+  <ClearPrimaryParticles>k__BackingField: 1
+  <ClearSecondaryParticles>k__BackingField: 1
+  <LingerTime>k__BackingField: 1

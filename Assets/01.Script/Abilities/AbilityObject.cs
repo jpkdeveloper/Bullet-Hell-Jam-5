@@ -239,29 +239,7 @@ namespace Abilities
                 primaryParticles.ChangeParticalSize(currentSize);
                 primaryParticles.Activate();
             }
-
-            //else primaryVFXEvent = null;
-
-            //VFXAsset = abilitySO.VFXData.VFXCast.VFXAsset;
-
-            //if (VFXAsset != null && VFXManager.Instance.TryGetVFXController(VFXAsset, out controller))
-            //{
-            //    castVFXEvent = controller.AddVFXAbilityEvent(this);
-            //}
-
-            //else castVFXEvent = null;
-
-            //VFXAsset = abilitySO.VFXData.VFXHit.VFXAsset;
-
-            //if (VFXAsset != null && VFXManager.Instance.TryGetVFXController(VFXAsset, out controller))
-            //{
-            //    hitVFXEvent = controller.AddVFXAbilityEvent(this);
-            //}
-
-            //else hitVFXEvent = null;
         }
-
-
 
         private void FixedUpdate()
         {
@@ -502,6 +480,7 @@ namespace Abilities
                         //Enemy was hit; add to dictionary
                         previousTargetHits[target.TargetID] = Time.time;
                         EntityHitEvent(target);
+                        //VFXHitEvent();
 
                         //TriggerAbilityOnHit(target);
                         //TriggerEffectOnHit(target);
@@ -511,7 +490,10 @@ namespace Abilities
                 //If collider is also part of the collisional mask, we flag it and return
                 if (LayerUtility.CheckMaskOverlap(collisionMask, colliderMask))
                 {
+                    VFXHitEvent();
+
                     returnAbilityToPool = true;
+
                     return;
                 }
 
@@ -533,6 +515,7 @@ namespace Abilities
             //Collider is part of the collisional mask, we flag it and return
             else if (LayerUtility.CheckMaskOverlap(collisionMask, colliderMask))
             {
+                VFXHitEvent();
                 returnAbilityToPool = true;
                 return;
             }
@@ -656,6 +639,18 @@ namespace Abilities
             //Debug.Log("Hit entity "+entity + " " + abilitySO.AttributeData.Damage);
 
             entity.CurrentHealth -= abilitySO.AttributeData.Damage;
+
+        }
+
+        void VFXHitEvent()
+        {
+            if (abilitySO.VFXData.ParticleHit != null)
+            {
+                hitParticles = ParticleManager.Instance.RequestParticleSystem(abilitySO.VFXData.ParticleHit);
+                hitParticles.SetOrientation(transform.position + -transform.forward * 0.5f, Quaternion.identity);
+                hitParticles.ChangeParticalSize(currentSize);
+                hitParticles.Activate();
+            }
         }
 
         //HashSet<Guid> TriggerExclusions(PrimaryAbilitySO castableAbility)

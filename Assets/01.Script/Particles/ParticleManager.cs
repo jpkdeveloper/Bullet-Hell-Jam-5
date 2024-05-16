@@ -1,48 +1,66 @@
 using Abilities;
+using NaughtyAttributes;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
+using static UnityEditor.PlayerSettings;
 using static UnityEngine.ParticleSystem;
+using static UnityEngine.Rendering.DebugUI.Table;
 
 namespace Particles
 {
-    public class ParticleWrapper
+    public class ParticleWrapper : MonoBehaviour
     {
-        public ParticleSystem ParticleSystem { get; private set; }
+        public ParticleManager Manager { get; private set; }
         public ParticleSO ParticleSO { get; private set; }
+        public ParticleSystem ParticleSystem { get; private set; }
         private Particle[] particles;
+        public bool IsActive { get; private set; } = false;
+        public bool IsReturning { get; private set; } = false;
 
-        public ParticleWrapper(ParticleSO particleSO)
+        public void Assign(ParticleSystem particleSystem, ParticleSO particleSO, ParticleManager manager)
         {
+            Manager = manager;
+            ParticleSystem = particleSystem;
             ParticleSO = particleSO;
 
-            ParticleSystem = UnityEngine.Object.Instantiate(particleSO.ParticleSystemPrefab);
-            Transform parent = ParticleManager.Instance.transform;
-            AttachParticleSystem(parent);
+            ParticleSystem.Stop();
+            gameObject.SetActive(false);
+            AttachParticleSystem(manager.transform);
         }
 
         public void Activate()
         {
-            ParticleSystem.gameObject.SetActive(true);
-            ParticleSystem.Play();
-        }
-
-        public void Deactivate()
-        {
-            ParticleSystem.gameObject.SetActive(false);
-            ParticleSystem.Stop();
+            if (IsActive == false)
+            {
+                gameObject.SetActive(true);
+                IsActive = true;
+                ParticleSystem.Play();
+            }
         }
 
         public void AttachParticleSystem(Transform parent)
         {
-            ParticleSystem.transform.parent = parent;
-            ParticleSystem.transform.SetPositionAndRotation(Vector3.zero, Quaternion.identity);
-            ParticleSystem.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
+            transform.SetParent(parent);
+            transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
+        }
+
+        public void SetOrientation(Vector3 pos, Quaternion rot)
+        {
+           transform.SetPositionAndRotation(pos, rot);
         }
 
         public void ChangeParticalSize(float size)
         {
+            size *= ParticleSO.SizeModifier;
+
+            if (size < 0)
+            {
+                size = 0;
+            }
+
             var mainModule = ParticleSystem.main;
             mainModule.startSize = size;
 
@@ -59,9 +77,64 @@ namespace Particles
             ParticleSystem.SetParticles(particles, numParticlesAlive);
         }
 
+        public void OnParticleSystemStopped()
+        {
+            ReturnParticles();
+        }
+
         public void ReturnParticles()
         {
-            ParticleManager.Instance.ReturnParticleSystemToPool(this);
+            if (IsActive && !IsReturning)
+            {
+                StartCoroutine(ReturnCoroutine());
+            }
+        }
+
+        private IEnumerator ReturnCoroutine()
+        {
+            IsReturning = true;
+
+            Vector3 pos = transform.position;
+            AttachParticleSystem(Manager.transform);
+            SetOrientation(pos, transform.rotation);
+
+            LingerParticles();
+
+            yield return new WaitForSeconds(ParticleSO.LingerTime);
+
+            AttachParticleSystem(Manager.transform);
+
+            gameObject.SetActive(false);
+
+            IsActive = false;
+            IsReturning = false;
+
+            Manager.ReturnParticleSystemToPool(this);
+        }
+
+        private void LingerParticles()
+        {
+            ParticleSystem.Stop(true);
+
+            if (ParticleSO.ClearPrimaryParticles)
+            {
+                if (ParticleSO.ClearSecondaryParticles)
+                {
+                    ParticleSystem.Clear(true);
+                }
+
+                else ParticleSystem.Clear(false);
+            }
+
+            else if (ParticleSO.ClearSecondaryParticles)
+            {
+                var systems = GetComponentsInChildren<ParticleSystem>();
+
+                for (int i = 1; i < systems.Length; i++)
+                {
+                    systems[i].Clear();
+                }
+            }
         }
     }
 
@@ -69,18 +142,20 @@ namespace Particles
     public class ParticleManager : StaticInstance<ParticleManager>
     {
 
-        [field: SerializeField] public List<ParticleSO> ParticleSystemData { get; private set; }
+        [field: SerializeField] public List<ParticleSO> ParticleSystemPreloadData { get; private set; }
 
         [SerializeField, Header("Pool")] int initalPoolSize = 500;
         [SerializeField] int poolExtension = 25;
-        [SerializeField] float returnDelay = 2;
+
+        [SerializeField, Header("Debug")] private ParticleSO testParticleSO;
+        [SerializeField] private Vector3 testSpawnLocation;
 
         private Dictionary<ParticleSO, Queue<ParticleWrapper>> particleSystemPools = new();
 
 
         private void Start()
         {
-            foreach (ParticleSO p in ParticleSystemData)
+            foreach (ParticleSO p in ParticleSystemPreloadData)
             {
                 CreateNewParticlePool(p);
             }
@@ -89,7 +164,7 @@ namespace Particles
         private void CreateNewParticlePool(ParticleSO particleSO)
         {
             particleSystemPools.Add(particleSO, new());
-            ExtendParticlePool(particleSO, 1000);
+            ExtendParticlePool(particleSO, poolExtension);
         }
 
         private void ExtendParticlePool(ParticleSO particleSO, int amount)
@@ -97,9 +172,17 @@ namespace Particles
 
             for (int i = 0; i < amount; i++)
             {
-                var particleWrapper = new ParticleWrapper(particleSO);
-                particleWrapper.Deactivate();
-                particleSystemPools[particleSO].Enqueue(particleWrapper);
+
+                var particleSystem = Instantiate(
+                    particleSO.ParticleSystemPrefab,
+                    Vector3.zero,
+                    Quaternion.identity,
+                    transform);
+
+                ParticleWrapper wrapper = particleSystem.AddComponent<ParticleWrapper>();
+                wrapper.Assign(particleSystem, particleSO, this);
+
+                particleSystemPools[particleSO].Enqueue(wrapper);
             }
         }
 
@@ -126,16 +209,17 @@ namespace Particles
                 return;
             }
 
-            StartCoroutine(ReturnDelay());
-            particleWrapper.AttachParticleSystem(transform);
-            particleWrapper.Deactivate();
-
             particleSystemPools[particleWrapper.ParticleSO].Enqueue(particleWrapper);
         }
 
-        public IEnumerator ReturnDelay()
+
+        [Button(enabledMode: EButtonEnableMode.Playmode)]
+        private void SpawnTestParticles()
         {
-            yield return new WaitForSeconds(returnDelay);
+            var wrapper = RequestParticleSystem(testParticleSO);
+            wrapper.AttachParticleSystem(null);
+            wrapper.SetOrientation(testSpawnLocation, Quaternion.identity);
+            wrapper.Activate();
         }
     }
 }

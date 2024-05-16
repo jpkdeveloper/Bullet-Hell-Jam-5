@@ -82,6 +82,7 @@ MonoBehaviour:
       m_Calls: []
   healthBar: {fileID: 2211119822073991776}
   healthBarRotConstraint: {fileID: 5545294186531788888}
+  isPooled: 1
   attackDelay: 2
   delayAfterAttack: 1
 --- !u!195 &4693530530153024154

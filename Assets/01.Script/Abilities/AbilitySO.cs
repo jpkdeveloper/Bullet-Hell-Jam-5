@@ -91,7 +91,7 @@ namespace Abilities
         public class VFX
         {
             [field: SerializeField] public ParticleSO ParticlePrimary { get; private set; }
-            [field: SerializeField] public ParticleSO ParticleCast { get; private set; }
+            //[field: SerializeField] public ParticleSO ParticleCast { get; private set; }
             [field: SerializeField] public ParticleSO ParticleHit { get; private set; }
         }
 

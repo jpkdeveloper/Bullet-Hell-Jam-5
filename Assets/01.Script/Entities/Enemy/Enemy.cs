@@ -21,6 +21,9 @@ namespace Entities
 
         protected BTNode root;//Root Node
 
+        [Header("Scene Debug")]
+        public EnemySO EnemySOTest;
+
         public override int CurrentHealth
         {
             set
@@ -95,11 +98,19 @@ namespace Entities
             healthBarRotConstraint.AddSource(source);
             healthBarRotConstraint.constraintActive = true;
 
+            if (EnemySOTest != null)
+            {
+                AssignEnemy(EnemySOTest);
+            }
+
             root = SetUpBT();//Set Up the Behavior Tree Node
+
         }
 
         private void Update()
         {
+            if(!IsActive) return;
+
             UpdateBT();
         }
 
@@ -123,7 +134,12 @@ namespace Entities
         {
             base.DestroyEntity();
 
-            EnemyManager.Instance.ReturnEnemyToPool(this);
+            if(EnemySOTest != null)
+            {
+                Destroy(gameObject);
+            }
+
+            else EnemyManager.Instance.ReturnEnemyToPool(this);
         }
 
         #region BT Setting

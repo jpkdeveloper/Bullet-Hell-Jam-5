@@ -41,7 +41,7 @@ public class EnemyManager : StaticInstance<EnemyManager>
         for (int i = 0; i < amount; i++)
         {
             Enemy enemy = Instantiate(enemySO.EnemyPrefab, Vector3.zero, Quaternion.identity, transform);
-
+            enemy.EnemySOTest = null;
             enemy.gameObject.SetActive(false);
             enemySystemPools[enemySO].Enqueue(enemy);
         }
@@ -59,6 +59,7 @@ public class EnemyManager : StaticInstance<EnemyManager>
             ExtendEnemyPool(enemySO, poolExtension);
             enemy = enemySystemPools[enemySO].Dequeue();
         }
+
 
         enemy.transform.SetPositionAndRotation(pos, rot);
         enemy.AssignEnemy(enemySO);
