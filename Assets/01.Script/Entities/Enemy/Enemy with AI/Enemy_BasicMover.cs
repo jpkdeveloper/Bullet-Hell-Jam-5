@@ -41,6 +41,9 @@ public class AttackDelay : BTNode
 
 public class AttackAndWait : BTNode
 {
+    Enemy selfEnemy;
+    Transform selfTransform;
+
     WeaponPrimary weapon;
     Transform target;
 
@@ -48,9 +51,13 @@ public class AttackAndWait : BTNode
 
     float _time = 0f;
 
-    public AttackAndWait(WeaponPrimary weapon,Transform target,float delayAfterAttack)
+    public AttackAndWait(Enemy self,Transform target,float delayAfterAttack)
     {
-        this.weapon = weapon;
+        selfEnemy = self;
+
+        this.selfTransform = self.transform;
+
+        this.weapon = self.WeaponPrimary;
         this.target = target;
 
         this.delayAfterAttack = delayAfterAttack;
@@ -70,6 +77,17 @@ public class AttackAndWait : BTNode
             return NodeState.SUCCESS;
         }
 
+        /*
+        //Rotate towards target
+        Vector3 dir = target.position - selfTransform.position;
+        dir.y = 0;
+        dir.Normalize();
+
+        Quaternion angle = Quaternion.LookRotation(dir);
+
+        selfTransform.rotation = Quaternion.Slerp(selfTransform.rotation, angle, 10f * Time.deltaTime);
+        */
+
         return NodeState.RUNNING;
     }
 
@@ -84,10 +102,18 @@ public class FollowTarget : BTNode
     Transform target;
     NavMeshAgent nmAgent;
 
-    public FollowTarget(Transform target, NavMeshAgent nmAgent)
+    float moveSpeed;
+
+    public FollowTarget(Enemy self,Transform target)
     {
         this.target = target;
-        this.nmAgent = nmAgent;
+        this.nmAgent = self.gameObject.GetComponent<NavMeshAgent>();
+
+        //TO DO
+        //Currently there are no speed in enemy so now I'm using default speed
+        this.moveSpeed = self.EnemySO.DefaultMovementSpeed;
+
+        this.nmAgent.speed = moveSpeed;
     }
 
     public override NodeState Eveluate()
@@ -95,6 +121,40 @@ public class FollowTarget : BTNode
         if(nmAgent) nmAgent.SetDestination(target.position);
 
         return NodeState.RUNNING;
+    }
+}
+
+public class RotateToTarget : BTNode
+{
+    Enemy selfEnemy;
+    Transform selfTransform;
+
+    Transform target;
+
+    float rotateSpeed;
+
+    public RotateToTarget(Enemy self,Transform target,float rotateSpeed)
+    {
+        this.selfEnemy = self;
+        this.selfTransform = self.transform;
+
+        this.target = target;
+
+        this.rotateSpeed = rotateSpeed;
+    }
+
+    public override NodeState Eveluate()
+    {
+        //Rotate towards target
+        Vector3 dir = target.position - selfTransform.position;
+        dir.y = 0;
+        dir.Normalize();
+
+        Quaternion angle = Quaternion.LookRotation(dir);
+
+        selfTransform.rotation = Quaternion.Slerp(selfTransform.rotation, angle, 10f * Time.deltaTime);
+
+        return NodeState.SUCCESS;
     }
 }
 
@@ -120,9 +180,10 @@ public class Enemy_BasicMover : Enemy
             new BTSequence(new List<BTNode>
             {
                 new AttackDelay(attackDelay),
-                new AttackAndWait(WeaponPrimary,target,delayAfterAttack)
+                new RotateToTarget(this,target,10f),
+                new AttackAndWait(this,target,delayAfterAttack)
             }),
-            new FollowTarget(target,nmAgent)
+            new FollowTarget(this,target)
         });
 
         _root.RegisterMachine(this);
