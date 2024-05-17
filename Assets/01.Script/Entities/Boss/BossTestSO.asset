@@ -16,35 +16,31 @@ MonoBehaviour:
   <DefaultMovementSpeed>k__BackingField: 1
   <BossPrefab>k__BackingField: {fileID: -1009966919071991279, guid: ca22c52cc35be7d42bc545003884b186,
     type: 3}
-  <Node_1>k__BackingField:
-    <TotalDuration>k__BackingField: 0
-    <AbilitySequences>k__BackingField: []
-  <Node_2>k__BackingField:
-    <TotalDuration>k__BackingField: 0
-    <AbilitySequences>k__BackingField: []
-  <Node_3>k__BackingField:
-    <TotalDuration>k__BackingField: 0
-    <AbilitySequences>k__BackingField: []
-  <Node_4>k__BackingField:
-    <TotalDuration>k__BackingField: 0
-    <AbilitySequences>k__BackingField: []
-  <Node_5>k__BackingField:
-    <TotalDuration>k__BackingField: 0
-    <AbilitySequences>k__BackingField:
-    - <AbilityPrimarySO>k__BackingField: {fileID: 0}
-      <BossTargeting>k__BackingField: 0
-      <StartDelay>k__BackingField: 0
-      <HasLoop>k__BackingField: 0
-      <LoopDelay>k__BackingField: 0.1
-  <Node_6>k__BackingField:
-    <TotalDuration>k__BackingField: 0
-    <AbilitySequences>k__BackingField: []
-  <Node_7>k__BackingField:
-    <TotalDuration>k__BackingField: 0
-    <AbilitySequences>k__BackingField: []
-  <Node_8>k__BackingField:
-    <TotalDuration>k__BackingField: 0
-    <AbilitySequences>k__BackingField: []
-  <Node_9>k__BackingField:
-    <TotalDuration>k__BackingField: 0
-    <AbilitySequences>k__BackingField: []
+  <NodeDataArray>k__BackingField:
+  - {fileID: 11400000, guid: 46d73115723a8c140b43d994447e3e26, type: 2}
+  - {fileID: 11400000, guid: 46d73115723a8c140b43d994447e3e26, type: 2}
+  - {fileID: 11400000, guid: 46d73115723a8c140b43d994447e3e26, type: 2}
+  - {fileID: 11400000, guid: 46d73115723a8c140b43d994447e3e26, type: 2}
+  - {fileID: 11400000, guid: 46d73115723a8c140b43d994447e3e26, type: 2}
+  - {fileID: 11400000, guid: 46d73115723a8c140b43d994447e3e26, type: 2}
+  - {fileID: 11400000, guid: 46d73115723a8c140b43d994447e3e26, type: 2}
+  - {fileID: 11400000, guid: 46d73115723a8c140b43d994447e3e26, type: 2}
+  - {fileID: 11400000, guid: 46d73115723a8c140b43d994447e3e26, type: 2}
+  <Node_1>k__BackingField: {fileID: 11400000, guid: 46d73115723a8c140b43d994447e3e26,
+    type: 2}
+  <Node_2>k__BackingField: {fileID: 11400000, guid: 46d73115723a8c140b43d994447e3e26,
+    type: 2}
+  <Node_3>k__BackingField: {fileID: 11400000, guid: 46d73115723a8c140b43d994447e3e26,
+    type: 2}
+  <Node_4>k__BackingField: {fileID: 11400000, guid: 46d73115723a8c140b43d994447e3e26,
+    type: 2}
+  <Node_5>k__BackingField: {fileID: 11400000, guid: 46d73115723a8c140b43d994447e3e26,
+    type: 2}
+  <Node_6>k__BackingField: {fileID: 11400000, guid: 46d73115723a8c140b43d994447e3e26,
+    type: 2}
+  <Node_7>k__BackingField: {fileID: 11400000, guid: 46d73115723a8c140b43d994447e3e26,
+    type: 2}
+  <Node_8>k__BackingField: {fileID: 11400000, guid: 46d73115723a8c140b43d994447e3e26,
+    type: 2}
+  <Node_9>k__BackingField: {fileID: 11400000, guid: 46d73115723a8c140b43d994447e3e26,
+    type: 2}

@@ -18,8 +18,6 @@ namespace Entities
 
         [field: Header("Boss Abilities")]
         [field: SerializeField] public List<AbilityPrimarySO> DefaultAbilitiesSOList { get; private set; }
-        private HashSet<AbilityPrimary> additionalAbilities = new(10);
-
         private Dictionary<AbilityPrimarySO, AbilityPrimary> bossAbilityMap = new();
 
         [Header("Scene Debug")]
@@ -145,17 +143,16 @@ namespace Entities
         public void InsertEnemyAbility(AbilityPrimarySO abilityPrimarySO)
         {
 
-            foreach (AbilityPrimary currentAbility in additionalAbilities)
+            foreach (var currentAbility in bossAbilityMap)
             {
-                if (abilityPrimarySO == currentAbility.AbilitySO)
+                if (abilityPrimarySO == currentAbility.Key)
                 {
-                    continue;
+                    return;
                 }
-
-                AbilityPrimary ability = new(abilityPrimarySO, this);
-                additionalAbilities.Add(ability);
-                bossAbilityMap.Add(abilityPrimarySO, ability);
             }
+
+            AbilityPrimary ability = new(abilityPrimarySO, this);
+            bossAbilityMap.Add(abilityPrimarySO, ability);
         }
 
         protected override void DestroyEntity()
@@ -252,8 +249,8 @@ namespace Entities
                 }
             }
 
-            currentNodeIdx = (currentNodeIdx + 1) % BossManager.Instance.Nodes.Count;
-            BossNode currentNode = BossManager.Instance.Nodes[currentNodeIdx];
+            currentNodeIdx = (currentNodeIdx + 1) % BossManager.Instance.NodeLocations.Length;
+            BossNode currentNode = BossManager.Instance.NodeLocations[currentNodeIdx];
             SetData("CurrentBossNode", currentNode);
 
             NavMesh.SamplePosition(currentNode.transform.position, out NavMeshHit navHit, 1f, nmAreaMask);
@@ -274,6 +271,7 @@ namespace Entities
 
     public class UseBossNodeAbilitySequence : BTNode
     {
+
         private bool running;
 
         public UseBossNodeAbilitySequence()
@@ -304,7 +302,7 @@ namespace Entities
             else
             {
                 Debug.Log("Starting ability sequence");
-                bossNode.ExecuteBossNodeData();
+                bossNode.ExecuteBossNodeSequence();
                 running = true;
             }
 

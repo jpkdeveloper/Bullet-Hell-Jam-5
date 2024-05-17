@@ -1,57 +1,23 @@
+using Abilities;
 using NaughtyAttributes;
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using UnityEditor.Experimental.GraphView;
 using UnityEngine;
-using static UnityEditor.PlayerSettings;
-using static UnityEngine.EventSystems.EventTrigger;
-using static UnityEngine.Rendering.DebugUI.Table;
 
 namespace Entities
 {
 
     public class BossManager : StaticInstance<BossManager>
     {
-        [Serializable]
-        public struct BossNodes
-        {
-            [field: SerializeField] public BossNode Node_1 { get; private set; }
-            [field: SerializeField] public BossNode Node_2 { get; private set; }
-            [field: SerializeField] public BossNode Node_3 { get; private set; }
-            [field: SerializeField] public BossNode Node_4 { get; private set; }
-            [field: SerializeField] public BossNode Node_5 { get; private set; }
-            [field: SerializeField] public BossNode Node_6 { get; private set; }
-            [field: SerializeField] public BossNode Node_7 { get; private set; }
-            [field: SerializeField] public BossNode Node_8 { get; private set; }
-            [field: SerializeField] public BossNode Node_9 { get; private set; }
-        }
+        private const int NUM_NODES = 9;
 
         [field: SerializeField] public List<Boss> AvailableBosses { get; private set; }
-        [field: SerializeField] public BossNodes BossNodeLocations { get; private set; }
-        public Dictionary<BossTargeting, Vector3> TargetLocations;
+        [field: SerializeField] public BossNode[] NodeLocations { get; private set; }
         public Boss CurrentBoss { get; private set; }
         private bool IsActive = false;
-        public List<BossNode> Nodes { get; private set; }
-
         [field: Header("Test/Debug")]
         [field: SerializeField] public BossSO TestBossSO { get; private set; }
-
-        private void Start()
-        {
-            Nodes = new List<BossNode>
-            {
-                BossNodeLocations.Node_1,
-                BossNodeLocations.Node_2,
-                BossNodeLocations.Node_3,
-                BossNodeLocations.Node_4,
-                BossNodeLocations.Node_5,
-                BossNodeLocations.Node_6,
-                BossNodeLocations.Node_7,
-                BossNodeLocations.Node_8,
-                BossNodeLocations.Node_9,
-            };
-        }
 
         public bool ActivateBoss(Boss boss)
         {
@@ -60,28 +26,15 @@ namespace Entities
             CurrentBoss = boss;
             BossSO bossSO = boss.BossSO;
 
+            for (int i = 0; i < NUM_NODES; i++)
+            {
+                NodeLocations[i].InsertBossNodeData(bossSO.NodeDataArray[i]);
+            }
 
-            //It's a little crude but lessens the need to error check editor mistakes!
-
-            InsertNewBossAbilities(bossSO.Node_1);
-            InsertNewBossAbilities(bossSO.Node_2);
-            InsertNewBossAbilities(bossSO.Node_3);
-            InsertNewBossAbilities(bossSO.Node_4);
-            InsertNewBossAbilities(bossSO.Node_5);
-            InsertNewBossAbilities(bossSO.Node_6);
-            InsertNewBossAbilities(bossSO.Node_7);
-            InsertNewBossAbilities(bossSO.Node_8);
-            InsertNewBossAbilities(bossSO.Node_9);
-
-            BossNodeLocations.Node_1.InsertBossNodeData(bossSO.Node_1);
-            BossNodeLocations.Node_2.InsertBossNodeData(bossSO.Node_2);
-            BossNodeLocations.Node_3.InsertBossNodeData(bossSO.Node_3);
-            BossNodeLocations.Node_4.InsertBossNodeData(bossSO.Node_4);
-            BossNodeLocations.Node_5.InsertBossNodeData(bossSO.Node_5);
-            BossNodeLocations.Node_6.InsertBossNodeData(bossSO.Node_6);
-            BossNodeLocations.Node_7.InsertBossNodeData(bossSO.Node_7);
-            BossNodeLocations.Node_8.InsertBossNodeData(bossSO.Node_8);
-            BossNodeLocations.Node_9.InsertBossNodeData(bossSO.Node_9);
+            foreach (BossNode node in NodeLocations)
+            {
+                InsertNewBossAbilities(node.BossNodeSO);
+            }
 
             boss.gameObject.SetActive(true);
             IsActive = true;
@@ -107,7 +60,16 @@ namespace Entities
             return true;
         }
 
-        private void InsertNewBossAbilities(BossNodeData bossNodeData)
+        public bool ExecuteAbilitySequence(AbilityPrimarySO abilitySO, Vector3 pos)
+        {
+            if (!IsActive || CurrentBoss == null) return false;
+
+            CurrentBoss.UseBossAbility(abilitySO, pos);
+
+            return true;
+        }
+
+        private void InsertNewBossAbilities(BossNodeSO bossNodeData)
         {
             foreach (AbilitySequence abilitySequence in bossNodeData.AbilitySequences)
             {
@@ -124,9 +86,9 @@ namespace Entities
                 pos = PlayerManager.Instance.Player.transform.position;
             }
 
-            else
+            else //BossTargeting.Center
             {
-                pos = Instance.TargetLocations[targeting];
+                pos = Vector3.zero;
             }
 
             return pos;
@@ -140,19 +102,16 @@ namespace Entities
             {
                 boss.gameObject.SetActive(false);
             }
+        }
 
-            TargetLocations = new()
+        private void OnValidate()
+        {
+            NodeLocations = GetComponentsInChildren<BossNode>();
+
+            if(NodeLocations.Length != NUM_NODES)
             {
-                [BossTargeting.Node1] = BossNodeLocations.Node_1.transform.position,
-                [BossTargeting.Node2] = BossNodeLocations.Node_2.transform.position,
-                [BossTargeting.Node3] = BossNodeLocations.Node_3.transform.position,
-                [BossTargeting.Node4] = BossNodeLocations.Node_4.transform.position,
-                [BossTargeting.Node5] = BossNodeLocations.Node_5.transform.position,
-                [BossTargeting.Node6] = BossNodeLocations.Node_6.transform.position,
-                [BossTargeting.Node7] = BossNodeLocations.Node_7.transform.position,
-                [BossTargeting.Node8] = BossNodeLocations.Node_8.transform.position,
-                [BossTargeting.Node9] = BossNodeLocations.Node_9.transform.position,
-            };
+                Debug.LogWarning("Incorrect amount of BossNodes on BossManager");
+            }
         }
 
         [Button(enabledMode: EButtonEnableMode.Playmode)]

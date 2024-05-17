@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b45b5fc07a32f5542949710254eafd95, type: 3}
-  m_Name: BasicShot1
+  m_Name: EnemyShot1
   m_EditorClassIdentifier: 
-  <HitMask>k__BackingField: 16
+  <HitMask>k__BackingField: 8
   <ColliderMask>k__BackingField: 4
   <AttributeData>k__BackingField:
     <Duration>k__BackingField: 4

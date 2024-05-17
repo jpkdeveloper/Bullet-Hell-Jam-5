@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b45b5fc07a32f5542949710254eafd95, type: 3}
   m_Name: StarShot
   m_EditorClassIdentifier: 
-  <HitMask>k__BackingField: 16
-  <ColliderMask>k__BackingField: 20
+  <HitMask>k__BackingField: 4
+  <ColliderMask>k__BackingField: 0
   <AttributeData>k__BackingField:
-    <Duration>k__BackingField: 12
+    <Duration>k__BackingField: 60
     <Damage>k__BackingField: 1
     <Cooldown>k__BackingField: 1
   <VFXData>k__BackingField:
@@ -110,9 +110,9 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
   <CapacityData>k__BackingField:
-    <AbilityAmount>k__BackingField: 4
-    <SpreadAngle>k__BackingField: 88
-    <MaximumSpreadAngle>k__BackingField: 88
+    <AbilityAmount>k__BackingField: 8
+    <SpreadAngle>k__BackingField: 175
+    <MaximumSpreadAngle>k__BackingField: 174
   <SizeData>k__BackingField:
     baseSize: 1
     sizeCurveMultiplier:
@@ -216,12 +216,12 @@ MonoBehaviour:
     <EntityHitType>k__BackingField: 0
     entityHitCooldown: 0.25
     <HitResponseType>k__BackingField: 2
-    maxHits: 2
+    maxHits: 4
     hitResponseYRotOnly: 1
     chainRange: 1
     chainFallback: 0
   <MovementData>k__BackingField:
-    baseSpeed: 12
+    baseSpeed: 8
     speedMultiplier:
       serializedVersion: 2
       m_Curve:
@@ -247,7 +247,7 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
     homingData:
-      <Enabled>k__BackingField: 1
+      <Enabled>k__BackingField: 0
       rotationSpeed: 164
       rotationSpeedMultiplier:
         serializedVersion: 2

@@ -24,8 +24,7 @@ namespace Entities
             }
         }
 
-        public Boss CurrentBoss { get; set; }
-        public BossNodeData BossNodeData { get; private set; }
+        public BossNodeSO BossNodeSO { get; private set; }
         public bool IsActive { get; private set; } = false;
 
         private float bossNodeDuration = 0f;
@@ -33,29 +32,28 @@ namespace Entities
 
         private List<CurrentSequenceData> currentSequences = new(10);
 
-        public void InsertBossNodeData(BossNodeData bossNodeData)
+        public void InsertBossNodeData(BossNodeSO bossNodeSO)
         {
             if (IsActive) { return; }
 
-            BossNodeData = bossNodeData;
+            BossNodeSO = bossNodeSO;
         }
 
         public void DeactiveBossNode()
         {
             IsActive = false;
-            BossNodeData = null;
             BossManager.Instance.ChangeBossNode();
         }
 
-        public void ExecuteBossNodeData()
+        public void ExecuteBossNodeSequence()
         {
-            if (IsActive || BossNodeData == null) { return; }
+            if (IsActive || BossNodeSO == null) { return; }
             currentSequences.Clear();
 
-            bossNodeDuration = BossNodeData.TotalDuration;
+            bossNodeDuration = BossNodeSO.TotalDuration;
             bossNodeTimeElapsed = 0;
 
-            foreach (AbilitySequence abilitySequence in BossNodeData.AbilitySequences)
+            foreach (AbilitySequence abilitySequence in BossNodeSO.AbilitySequences)
             {
                 CurrentSequenceData currentSequenceData = new(abilitySequence)
                 {
@@ -74,9 +72,9 @@ namespace Entities
             return bossNodeTimeElapsed >= bossNodeDuration;
         }
 
-        private void ExecuteSequenceAbility(CurrentSequenceData sequenceData, Vector3 pos)
+        private void AbilitySequenceCallback(CurrentSequenceData sequenceData, Vector3 pos)
         {
-            CurrentBoss.UseBossAbility(sequenceData.Sequence.AbilityPrimarySO, pos);
+            BossManager.Instance.ExecuteAbilitySequence(sequenceData.Sequence.AbilityPrimarySO, pos);
         }
 
 
@@ -102,7 +100,7 @@ namespace Entities
                     Vector3 targetPos =
                         BossManager.Instance.GetBossTargetPosition(currentSequenceData.Sequence.BossTargeting);
 
-                    ExecuteSequenceAbility(currentSequenceData, targetPos);
+                    AbilitySequenceCallback(currentSequenceData, targetPos);
 
                     if(currentSequenceData.Sequence.HasLoop)
                     {
