@@ -231,7 +231,7 @@ GameObject:
   - component: {fileID: 6950198760078787306}
   m_Layer: 0
   m_Name: ChoiceEventManager
-  m_TagString: Untagged
+  m_TagString: StatChoiceManager
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -264,7 +264,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   choiceEvents:
-  - {fileID: 0}
+  - {fileID: 11400000, guid: b088841d6789f9b458dc7f08b06b93b4, type: 2}
+  - {fileID: 11400000, guid: 600545c30c0f360498dd97cb1c17cc04, type: 2}
 --- !u!1 &2303816915774818043
 GameObject:
   m_ObjectHideFlags: 0

@@ -215,8 +215,8 @@ GameObject:
   - component: {fileID: 4924013388121192458}
   - component: {fileID: 6198376090274721130}
   m_Layer: 0
-  m_Name: Player (1)
-  m_TagString: Untagged
+  m_Name: Player
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -250,11 +250,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c977720eda506348918308e5435ad1d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  TestSO: {fileID: 11400000, guid: da052c53365d39649aae6b05b5bcdff8, type: 2}
-  _maxHealth: 1
+  <WeaponPrimarySO>k__BackingField: {fileID: 11400000, guid: a1aad5108eb4a4845b431c7d88129e08,
+    type: 2}
   _currentHealth: 1
-  maxMovementSpeed: 1
-  _currentMovement: 1
+  _maxHealth: 1
+  _maxMovementSpeed: 0
+  OnEntityDestroyed:
+    m_PersistentCalls:
+      m_Calls: []
+  playerSO: {fileID: 11400000, guid: da052c53365d39649aae6b05b5bcdff8, type: 2}
   rigidBody: {fileID: 4924013388121192458}
   model: {fileID: 7698466709345837716}
   headAim: {fileID: 7698466709345837716}
@@ -263,10 +267,9 @@ MonoBehaviour:
   speed: 5
   turnSpeed: 360
   dirToMouse: {x: 0, y: 0, z: 0}
-  abilitySO: {fileID: 0}
   groundMask:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
 --- !u!54 &4924013388121192458
 Rigidbody:
   m_ObjectHideFlags: 0
