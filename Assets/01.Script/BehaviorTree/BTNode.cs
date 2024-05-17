@@ -26,7 +26,7 @@ namespace BehaviorTree
             this.children = children;
         }
 
-        public void RegisterMachine(IBTMachine machine)
+        public virtual void RegisterMachine(IBTMachine machine)
         {
             this.machine = machine;
             foreach(BTNode chilld in children)

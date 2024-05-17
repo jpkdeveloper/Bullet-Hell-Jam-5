@@ -31,7 +31,7 @@ public class RandomBoxManager : MonoBehaviour
     [SerializeField] RectTransform controlUIOffset;
     List<RectTransform> controlItemUIs = new List<RectTransform>();
 
-    [Space(5f)]
+    [Space(10f)]
     [SerializeField] RectTransform itemButtonPrefab;
     [SerializeField] RectTransform itemButtonOffset;
     List<RectTransform> itemButtons = new List<RectTransform>();
@@ -186,7 +186,7 @@ public class RandomBoxManager : MonoBehaviour
                 itemButtons.Add(Instantiate(itemButtonPrefab, itemButtonPrefab.transform.parent).GetComponent<RectTransform>());
             }
         }
-        Debug.Log(itemButtons.Count + " and " + controlItems.Count);
+        //Debug.Log(itemButtons.Count + " and " + controlItems.Count);
 
         Vector2 dir = itemButtonOffset.anchoredPosition - itemButtonPrefab.anchoredPosition;
 
@@ -194,7 +194,6 @@ public class RandomBoxManager : MonoBehaviour
 
         for(int i=0; i<controlItems.Count; i++)
         {
-            Debug.Log(i);
             itemButtons[i].anchoredPosition = startPos + dir * i;
             itemButtons[i].gameObject.SetActive(true);
 
@@ -210,7 +209,7 @@ public class RandomBoxManager : MonoBehaviour
         }
         for(int i= controlItems.Count; i< itemButtons.Count; i++)
         {
-            itemButtons[i].gameObject.SetActive(true);
+            itemButtons[i].gameObject.SetActive(false);
         }
     }
     

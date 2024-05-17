@@ -538,7 +538,7 @@ GameObject:
   - component: {fileID: 1937303611368859167}
   - component: {fileID: 3624714152141569276}
   - component: {fileID: 1966510056535041597}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Building
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -4,6 +4,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.UIElements;
 using Weapons;
 
 #region BT Node for BasicMover Enemy
@@ -16,6 +17,14 @@ public class AttackDelay : BTNode
     public AttackDelay(float delayTime)
     {
         this.delayTime = delayTime;
+    }
+
+    public override void RegisterMachine(IBTMachine machine)
+    {
+        base.RegisterMachine(machine);
+
+        //Set a defalt random delay Time when started
+        SetData(delayDataKey, Random.Range(0f, this.delayTime));
     }
 
     public override NodeState Eveluate()
@@ -67,7 +76,15 @@ public class AttackAndWait : BTNode
 
     public override NodeState Eveluate()
     {
-        if (_time == 0f) Attack();
+        if (_time == 0f)
+        {
+            Attack();
+            
+            //StopNavMesh
+            NavMeshAgent nav = selfEnemy.GameObject.GetComponent<NavMeshAgent>();
+            nav.isStopped = true;
+            nav.velocity = Vector3.zero;
+        }
 
         _time += Time.deltaTime;
 
@@ -118,7 +135,11 @@ public class FollowTarget : BTNode
 
     public override NodeState Eveluate()
     {
-        if(nmAgent) nmAgent.SetDestination(target.position);
+        if (nmAgent)
+        {
+            nmAgent.isStopped = false;
+            nmAgent.SetDestination(target.position);
+        }
 
         return NodeState.RUNNING;
     }
@@ -172,6 +193,7 @@ public class Enemy_BasicMover : Enemy
 
     protected override BTNode SetUpBT()
     {
+
         nmAgent = GetComponent<NavMeshAgent>();
         target = GameObject.FindWithTag("Player").transform;
 

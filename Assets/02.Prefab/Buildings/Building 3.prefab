@@ -2008,7 +2008,7 @@ GameObject:
   - component: {fileID: 1432529884477757034}
   - component: {fileID: 7464199828265974115}
   - component: {fileID: 8799170665666976189}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Building
   m_TagString: Untagged
   m_Icon: {fileID: 0}

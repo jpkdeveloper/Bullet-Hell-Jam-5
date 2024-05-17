@@ -21,6 +21,10 @@ public class LevelManager : MonoBehaviour
 
     List<GameObject> additionalObj = new List<GameObject>();
 
+
+    [Space(10f)]
+    [SerializeField] List<GameObject> RewardObjs = new List<GameObject>();
+
     private void Awake()
     {
         if (instance == null) instance = this;
@@ -41,16 +45,11 @@ public class LevelManager : MonoBehaviour
 
     }
 
-    // Start is called before the first frame update
-    void Start()
+    public void CreateReward(Vector3 pos)
     {
-        
-    }
+        pos.y = 0;
 
-    // Update is called once per frame
-    void Update()
-    {
-        
+        Instantiate(RewardObjs[Random.Range(0, RewardObjs.Count)], pos, Quaternion.identity);
     }
 
     public void StartNextLevel()
@@ -66,7 +65,7 @@ public class LevelManager : MonoBehaviour
         int count = additionalObj.Count;
         for (int i=0; i < count; i++)
         {
-            Destroy(additionalObj[0]);
+            Destroy(additionalObj[i]);
         }
 
         additionalObj.Clear();

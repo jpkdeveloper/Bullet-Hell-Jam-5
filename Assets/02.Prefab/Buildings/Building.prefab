@@ -10152,7 +10152,7 @@ GameObject:
   - component: {fileID: 6435734765997458553}
   - component: {fileID: 48977888528179197}
   - component: {fileID: 4129673874119007140}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Building
   m_TagString: Untagged
   m_Icon: {fileID: 0}

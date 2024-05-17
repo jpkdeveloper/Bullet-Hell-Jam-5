@@ -22,7 +22,7 @@ public class LevelDoorContent : RandomBoxContent//Level door is part of random b
 
         player = GameObject.FindWithTag("Player").transform;
 
-        Debug.Log(LevelManager);
+        //Debug.Log(LevelManager);
 
         //if (isUsed) CloseDoor();
         //else OpenDoor();

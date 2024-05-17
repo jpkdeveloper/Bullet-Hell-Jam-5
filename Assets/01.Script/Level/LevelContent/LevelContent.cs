@@ -8,6 +8,10 @@ public class LevelContent : MonoBehaviour//Each level content
     [SerializeField] Transform levelObjects;
 
     [SerializeField] List<Transform> levelWaveObjects;
+
+    [Space(10f)]
+    [SerializeField] Transform rewardPos;
+    public Transform RewardPos { get => rewardPos; }
     
     int currentWave = 0;//CurrentWave
     int currentEnemyNum;
@@ -38,6 +42,22 @@ public class LevelContent : MonoBehaviour//Each level content
 
         currentWave = 0;
         StartCurrentWave();
+    }
+
+    void ClearLevel()//When waves are finished
+    {
+        if(RewardPos) levelManager.CreateReward(rewardPos.position);
+
+        levelManager.OpenLevelDoor();//Open the next level door
+
+        this.enabled = false;//Turn off level content script
+    }
+
+    public void EndLevel()//When going to next level
+    {
+        levelObjects.gameObject.SetActive(false);
+
+        this.gameObject.SetActive(false);
     }
 
     #region Wave Setting
@@ -85,18 +105,5 @@ public class LevelContent : MonoBehaviour//Each level content
     }
 
     #endregion Wave Setting
-
-    void ClearLevel()//When waves are finished
-    {
-        levelManager.OpenLevelDoor();//Open the next level door
-
-        this.enabled = false;//Turn off level content script
-    }
-
-    public void EndLevel()//When going to next level
-    {
-        levelObjects.gameObject.SetActive(false);
-
-        this.gameObject.SetActive(false);
-    }
+    
 }
