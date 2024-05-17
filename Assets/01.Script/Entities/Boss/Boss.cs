@@ -165,11 +165,12 @@ namespace Entities
             }
         }
 
-        public override void Shoot()
+        public override void Shoot(Vector3 pos)
         {
             throw new System.NotImplementedException();
         }
 
+        //Since bosses have a bunch more abilities, they need a specific shoot method for it
         public void UseBossAbility(AbilityPrimarySO abilitySO, Vector3 pos)
         {
             if(bossAbilityMap.ContainsKey(abilitySO))
@@ -204,6 +205,7 @@ namespace Entities
 
             return _root;
         }
+
     }
 
     #region BT Node for Boss

@@ -106,6 +106,8 @@ namespace Abilities
 
         private Collider currentHitTarget = null;
 
+        public Quaternion PreviousRotation { get; private set; }
+
         // Properties
         public float CurrentUpdateSize => currentSize;
         public float CurrentUpdateSpeed => currentSpeed;
@@ -275,6 +277,8 @@ namespace Abilities
 
         void UpdateMovement()
         {
+            PreviousRotation = transform.rotation;
+
             if (currentHitTarget != null)
             {
                 rb.MoveRotation(hitRotation);
@@ -726,7 +730,7 @@ namespace Abilities
         void ExpireAbility()
         {
             //TriggerAbilityOnExpiration();
-            primaryParticles.ReturnParticles();
+            primaryParticles.ReturnParticles(PreviousRotation);
             AbilityInitializer.Instance.ReturnAbilityToPool(this);
         }
 

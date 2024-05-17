@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9c63125062cb4bb4da235f2ddc09ab22, type: 3}
-  m_Name: ShotHit2ParticleSO
+  m_Name: PlayerBounceShotParticleSO
   m_EditorClassIdentifier: 
-  <ParticleSystemPrefab>k__BackingField: {fileID: 8537537692348187239, guid: ac8a55f90d28bc14eb6c5ea06e958882,
+  <ParticleSystemPrefab>k__BackingField: {fileID: 8537537692348187239, guid: a019cc3f6d80d6e438167db576523eaa,
     type: 3}
-  <SizeModifier>k__BackingField: 0.4
+  <SizeModifier>k__BackingField: 1
   <ClearPrimaryParticles>k__BackingField: 0
   <ClearSecondaryParticles>k__BackingField: 0
-  <LingerTime>k__BackingField: 1
+  <LingerTime>k__BackingField: 0

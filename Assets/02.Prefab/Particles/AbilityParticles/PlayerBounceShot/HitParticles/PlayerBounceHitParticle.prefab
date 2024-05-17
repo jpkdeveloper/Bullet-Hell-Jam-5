@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 8537537692348187239}
   - component: {fileID: 6894535734198210181}
   m_Layer: 29
-  m_Name: ShotHit2
+  m_Name: PlayerBounceHitParticle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4839,7 +4839,7 @@ ParticleSystemRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 643715bdc50db594fb7a2fa24397012e, type: 2}
+  - {fileID: 2100000, guid: ad9097b35b56b7a47a64e25f7b6f7e4a, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
