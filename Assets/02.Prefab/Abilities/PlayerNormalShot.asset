@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b45b5fc07a32f5542949710254eafd95, type: 3}
-  m_Name: BasicShot2
+  m_Name: PlayerNormalShot
   m_EditorClassIdentifier: 
   <HitMask>k__BackingField: 16
   <ColliderMask>k__BackingField: 22
@@ -179,13 +179,13 @@ MonoBehaviour:
   <HitData>k__BackingField:
     <EntityHitType>k__BackingField: 0
     entityHitCooldown: 0.25
-    <HitResponseType>k__BackingField: 2
+    <HitResponseType>k__BackingField: 0
     maxHits: 3
     hitResponseYRotOnly: 1
     chainRange: 1
     chainFallback: 0
   <MovementData>k__BackingField:
-    baseSpeed: 13
+    baseSpeed: 15
     speedMultiplier:
       serializedVersion: 2
       m_Curve:

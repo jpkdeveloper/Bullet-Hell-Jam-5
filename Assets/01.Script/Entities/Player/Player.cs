@@ -115,7 +115,12 @@ namespace Entities
 
             if (Input.GetMouseButton(0))
             {
-                Shoot();
+                var ray = mainCamera.ScreenPointToRay(Input.mousePosition);
+
+                if (Physics.Raycast(ray, out RaycastHit hitInfo, Mathf.Infinity, groundMask))
+                {
+                    Shoot(hitInfo.point);
+                }
             }
         }
 
@@ -135,15 +140,9 @@ namespace Entities
             rigidBody.MovePosition(transform.position + raw_input.ToIso() * raw_input.normalized.magnitude * speed * Time.deltaTime);
         }
 
-        public override void Shoot()
+        public override void Shoot(Vector3 pos)
         {
-            var ray = mainCamera.ScreenPointToRay(Input.mousePosition);
-
-            if (Physics.Raycast(ray, out RaycastHit hitInfo, Mathf.Infinity, groundMask))
-            {
-                WeaponPrimary.ShootWeapon(hitInfo.point);
-            }
-            
+            WeaponPrimary.ShootWeapon(pos);
         }
 
         private void Look()

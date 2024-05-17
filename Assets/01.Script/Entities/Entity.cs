@@ -60,7 +60,7 @@ namespace Entities
         protected abstract void SetMovementSpeed(int movementSpeed);
         public abstract void UpdateEntityStats();
 
-        public abstract void Shoot();
+        public abstract void Shoot(Vector3 pos);
         protected virtual void AssignEntity(T entitySO)
         {
             EntitySO = entitySO;

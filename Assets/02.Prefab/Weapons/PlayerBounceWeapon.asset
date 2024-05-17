@@ -10,12 +10,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2efe02ac9d567904cb8fb513964f49b3, type: 3}
-  m_Name: MainPlayerWeapon
+  m_Name: PlayerBounceWeapon
   m_EditorClassIdentifier: 
-  <WeaponMeodelPrefab>k__BackingField: {fileID: 2738520558268228719, guid: 748d19574625db444877ca05561b6aea,
-    type: 3}
-  <WeaponModel>k__BackingField: {fileID: 4396025059160950202, guid: 748d19574625db444877ca05561b6aea,
-    type: 3}
-  <WeaponMaterial>k__BackingField: []
-  <AbilitySO>k__BackingField: {fileID: 11400000, guid: e7f9cf541009cb64595150be6422ce56,
+  <WeaponModel>k__BackingField: {fileID: 0}
+  <AbilitySO>k__BackingField: {fileID: 11400000, guid: e34af8070f504b3419bf0807dd2f260d,
     type: 2}

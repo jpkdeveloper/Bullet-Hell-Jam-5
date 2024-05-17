@@ -596,7 +596,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <PickupType>k__BackingField: 0
-  <WeaponPickup>k__BackingField: {fileID: 11400000, guid: 472593f601543574fbc3755131436fa5,
+  <WeaponPickup>k__BackingField: {fileID: 11400000, guid: 45abc36f226750f4cb25283852408f05,
     type: 2}
 --- !u!23 &208239497
 MeshRenderer:
@@ -1947,7 +1947,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <PickupType>k__BackingField: 0
-  <WeaponPickup>k__BackingField: {fileID: 11400000, guid: f5cc2fc19ccb7c549b48a833d2dee8c2,
+  <WeaponPickup>k__BackingField: {fileID: 11400000, guid: a1aad5108eb4a4845b431c7d88129e08,
     type: 2}
 --- !u!23 &791106515
 MeshRenderer:
@@ -2953,7 +2953,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <PickupType>k__BackingField: 0
-  <WeaponPickup>k__BackingField: {fileID: 11400000, guid: a1aad5108eb4a4845b431c7d88129e08,
+  <WeaponPickup>k__BackingField: {fileID: 11400000, guid: 65e57bfb6d2f09d41b627abc6684acc1,
     type: 2}
 --- !u!23 &1133292608
 MeshRenderer:

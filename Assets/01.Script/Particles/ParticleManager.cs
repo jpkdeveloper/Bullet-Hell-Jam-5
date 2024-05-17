@@ -82,21 +82,21 @@ namespace Particles
             ReturnParticles();
         }
 
-        public void ReturnParticles()
+        public void ReturnParticles(Quaternion lingerRotation = default)
         {
             if (IsActive && !IsReturning)
             {
-                StartCoroutine(ReturnCoroutine());
+                StartCoroutine(ReturnCoroutine(lingerRotation));
             }
         }
 
-        private IEnumerator ReturnCoroutine()
+        private IEnumerator ReturnCoroutine(Quaternion lingerRotation = default)
         {
             IsReturning = true;
 
             Vector3 pos = transform.position;
             AttachParticleSystem(Manager.transform);
-            SetOrientation(pos, transform.rotation);
+            SetOrientation(pos, lingerRotation);
 
             LingerParticles();
 
@@ -144,7 +144,7 @@ namespace Particles
 
         [field: SerializeField] public List<ParticleSO> ParticleSystemPreloadData { get; private set; }
 
-        [SerializeField, Header("Pool")] int initalPoolSize = 500;
+        [SerializeField, Header("Pool")] int initalPoolSize = 200;
         [SerializeField] int poolExtension = 25;
 
         [SerializeField, Header("Debug")] private ParticleSO testParticleSO;
@@ -164,7 +164,7 @@ namespace Particles
         private void CreateNewParticlePool(ParticleSO particleSO)
         {
             particleSystemPools.Add(particleSO, new());
-            ExtendParticlePool(particleSO, poolExtension);
+            ExtendParticlePool(particleSO, initalPoolSize);
         }
 
         private void ExtendParticlePool(ParticleSO particleSO, int amount)

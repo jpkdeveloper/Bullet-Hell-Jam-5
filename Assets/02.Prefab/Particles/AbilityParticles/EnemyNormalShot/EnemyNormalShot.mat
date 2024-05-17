@@ -20,7 +20,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Shot2Shader
+  m_Name: EnemyNormalShot
   m_Shader: {fileID: -6465566751694194690, guid: e04b95fe3c2e47b4bb5d007966861afc,
     type: 3}
   m_Parent: {fileID: 0}
@@ -30,9 +30,11 @@ Material:
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 1
   m_DoubleSidedGI: 0
-  m_CustomRenderQueue: 3001
-  stringTagMap: {}
-  disabledShaderPasses: []
+  m_CustomRenderQueue: 2001
+  stringTagMap:
+    RenderType: Opaque
+  disabledShaderPasses:
+  - SHADOWCASTER
   m_LockedProperties: _Alpha
   m_SavedProperties:
     serializedVersion: 3
@@ -100,11 +102,12 @@ Material:
     m_Ints: []
     m_Floats:
     - _Alpha: 1
-    - _AlphaClip: 0
+    - _AlphaClip: 0.039
     - _AlphaToMask: 0
     - _Blend: 0
     - _BlendModePreserveSpecular: 1
     - _BumpScale: 1
+    - _CastShadows: 0
     - _ClearCoatMask: 0
     - _ClearCoatSmoothness: 0
     - _Cull: 2
@@ -114,12 +117,12 @@ Material:
     - _DstBlend: 0
     - _DstBlendAlpha: 0
     - _EnvironmentReflections: 1
-    - _FresnelPower: 1
+    - _FresnelPower: 4.63
     - _GlossMapScale: 0
     - _Glossiness: 0
     - _GlossyReflections: 0
     - _Metallic: 0
-    - _NoiseDissolve: 0.5
+    - _NoiseDissolve: 1
     - _NoiseScale: 1
     - _NormalStength: 1
     - _OcclusionStrength: 1
@@ -137,17 +140,19 @@ Material:
     - _VoronoiDissolve: 1
     - _VoronoiScale: 1
     - _WorkflowMode: 1
+    - _ZTest: 4
     - _ZWrite: 1
+    - _ZWriteControl: 0
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
-    - _FresnelColor: {r: 7.906699, g: 5.225663, b: 0, a: 0}
+    - _FresnelColor: {r: 28.268621, g: 3.7000818, b: 4.027123, a: 0}
     - _MainColor: {r: 1, g: 1, b: 1, a: 1}
     - _NoiseSpeed: {r: 0, g: 0, b: 0, a: 0}
-    - _NoiseTiling: {r: 1, g: 1, b: 0, a: 0}
+    - _NoiseTiling: {r: 4.34, g: 2.58, b: 0, a: 0}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
-    - _VoronoiColor: {r: 34.832397, g: 32.795033, b: 32.795033, a: 0}
+    - _VoronoiColor: {r: 61.318115, g: 4.512081, b: 42.983906, a: 0}
     - _VoronoiSpeed: {r: 0, g: 0, b: 0, a: 0}
     - _VoronoiTiling: {r: 0, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []

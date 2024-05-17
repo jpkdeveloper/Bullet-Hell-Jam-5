@@ -33,7 +33,7 @@ public class EnemyManager : StaticInstance<EnemyManager>
     private void CreateNewEnemyPool(EnemySO enemySO)
     {
         enemySystemPools.Add(enemySO, new());
-        ExtendEnemyPool(enemySO, 100);
+        ExtendEnemyPool(enemySO, initalPoolSize);
     }
 
     private void ExtendEnemyPool(EnemySO enemySO, int amount)

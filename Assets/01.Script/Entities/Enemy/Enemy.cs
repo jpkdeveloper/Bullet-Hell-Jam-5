@@ -125,6 +125,12 @@ namespace Entities
             //ToDo
         }
 
+        public override void Shoot(Vector3 pos)
+        {
+            throw new System.NotImplementedException();
+        }
+
+
         public void AssignEnemy(EnemySO enemySO)
         {
             AssignEntity(enemySO);
@@ -156,6 +162,7 @@ namespace Entities
             
         }
 
+
         #region BT Setting
 
         protected void UpdateBT()
@@ -167,11 +174,6 @@ namespace Entities
         }
 
         protected virtual BTNode SetUpBT() => null;
-
-        public override void Shoot()
-        {
-            throw new System.NotImplementedException();
-        }
 
         #endregion BT Setting
 
