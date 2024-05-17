@@ -246,6 +246,7 @@ namespace Entities
                 {
                     // Reached new position, clear data
                     Debug.LogFormat("Reached new position");
+                    SetData("CurrentBossNode", BossManager.Instance.NodeLocations[currentNodeIdx]);
                     moving = false;
                     return NodeState.SUCCESS;
                 }
@@ -253,7 +254,6 @@ namespace Entities
 
             currentNodeIdx = (currentNodeIdx + 1) % BossManager.Instance.NodeLocations.Length;
             BossNode currentNode = BossManager.Instance.NodeLocations[currentNodeIdx];
-            SetData("CurrentBossNode", currentNode);
 
             NavMesh.SamplePosition(currentNode.transform.position, out NavMeshHit navHit, 1f, nmAreaMask);
             Vector3 newPos = navHit.position;
