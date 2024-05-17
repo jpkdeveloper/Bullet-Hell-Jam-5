@@ -17,6 +17,8 @@ public class RefuseToHealItem : ControlItem//Heal when refuse the choice
 
     void Heal()
     {
+        Debug.Log("heal item used");
+
         Player player = GameObject.FindWithTag("Player").GetComponent<Player>();
 
         RandomBoxManager.Instance.ChangeEndDescribeUI(refuseUI);

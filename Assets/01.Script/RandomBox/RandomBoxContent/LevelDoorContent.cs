@@ -67,7 +67,7 @@ public class LevelDoorContent : RandomBoxContent//Level door is part of random b
 
     public void OpenDoor()
     {
-        Debug.Log("Open Door");
+        //Debug.Log("Open Door");
 
         isUsed = false;
         openObj.SetActive(true);
@@ -76,7 +76,7 @@ public class LevelDoorContent : RandomBoxContent//Level door is part of random b
 
     public void CloseDoor()
     {
-        Debug.Log("Close Door");
+        //Debug.Log("Close Door");
 
         isUsed = true;
         openObj.SetActive(false);

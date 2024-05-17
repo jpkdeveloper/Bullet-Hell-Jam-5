@@ -197,15 +197,17 @@ public class RandomBoxManager : MonoBehaviour
             itemButtons[i].anchoredPosition = startPos + dir * i;
             itemButtons[i].gameObject.SetActive(true);
 
-            itemButtons[i].gameObject.GetComponent<Image>().sprite = controlItems[i].ItemImage;
+            itemButtons[i].gameObject.GetComponent<RandomBoxItemButton>().Init(controlItems[i]);
 
-            Button button = itemButtons[i].gameObject.GetComponent<Button>();
-            button.interactable = true;
+            //itemButtons[i].gameObject.GetComponent<Image>().sprite = controlItems[i].ItemImage;
 
-            button.onClick.RemoveAllListeners();
+            //Button button = itemButtons[i].gameObject.GetComponent<Button>();
+            //button.interactable = true;
 
-            button.onClick.AddListener(controlItems[i].ActivateItem);
-            button.onClick.AddListener(() => button.interactable = false);
+            //button.onClick.RemoveAllListeners();
+
+            //button.onClick.AddListener(controlItems[i].ActivateItem);
+            //button.onClick.AddListener(() => button.interactable = false);
         }
         for(int i= controlItems.Count; i< itemButtons.Count; i++)
         {
