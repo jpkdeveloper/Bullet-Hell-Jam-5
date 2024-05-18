@@ -6,6 +6,7 @@ using UnityEngine;
 using Modifications;
 using static AbilityTools;
 using System.Collections;
+using Audio;
 
 namespace Abilities
 {
@@ -126,12 +127,10 @@ namespace Abilities
 
             InitialIncrementData incrementData = SetIncrementData(ability);
 
-
             for (int i = 0; i < incrementData.numIncrements; i++)
             {
                 InitialCompositionData compositionData = SetCompositionData(ability, ref castingData);
                 InitialSpreadData spreadData = SetAbilitySpreadData(ability);
-
 
                 UpdateStartAndTargetPositionOffset(ability, ref compositionData);
 
@@ -154,6 +153,8 @@ namespace Abilities
                 UpdateStartPositionAndDirection(ability, ref compositionData);
                 ApplyRotationWithForwardOffset(ref compositionData);
                 ApplySpreadRotationsThenAssign(ref compositionData, ref spreadData, ref castingData);
+
+                AudioManager.Instance.SpawnTestAudio(compositionData.offsetPosition);
 
                 timeElapsed += incrementData.timeBetweenIncrements;
                 yield return new WaitForSeconds(incrementData.timeBetweenIncrements);
