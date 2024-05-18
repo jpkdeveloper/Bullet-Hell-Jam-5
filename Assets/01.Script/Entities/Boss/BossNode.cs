@@ -25,7 +25,6 @@ namespace Entities
         }
 
         public BossNodeSO BossNodeSO { get; private set; }
-        public bool IsActive { get; private set; } = false;
 
         private float bossNodeDuration = 0f;
         private float bossNodeTimeElapsed = 0f;
@@ -34,20 +33,20 @@ namespace Entities
 
         public void InsertBossNodeData(BossNodeSO bossNodeSO)
         {
-            if (IsActive) { return; }
+            if (gameObject.activeInHierarchy) { return; }
 
             BossNodeSO = bossNodeSO;
         }
 
         public void DeactiveBossNode()
         {
-            IsActive = false;
-            BossManager.Instance.ChangeBossNode();
+            gameObject.SetActive(false);
+            BossManager.Instance.ClearCurrentCoroutines();
         }
 
         public void ExecuteBossNodeSequence()
         {
-            if (IsActive || BossNodeSO == null) { return; }
+            if (gameObject.activeInHierarchy || BossNodeSO == null) { return; }
             currentSequences.Clear();
 
             bossNodeDuration = BossNodeSO.TotalDuration;
@@ -64,7 +63,7 @@ namespace Entities
 
             }
 
-            IsActive = true;
+            gameObject.SetActive(true);
         }
 
         public bool SequenceCompleted()
@@ -80,7 +79,13 @@ namespace Entities
 
         public void Update()
         {
-            if (!IsActive) return;
+            if (!gameObject.activeInHierarchy) return;
+
+            if(!BossManager.Instance.IsActive)
+            {
+                DeactiveBossNode();
+                return;
+            }
 
             bossNodeTimeElapsed += Time.deltaTime;
 

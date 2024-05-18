@@ -22,7 +22,7 @@ namespace Weapons
         {
             if (CurrentAmmo > 0)
             {
-                Ability.Cast(target);
+                Ability.TryCast(target, out _);
                 CurrentAmmo--;
 
                 if(CurrentAmmo <= 0)

@@ -19,9 +19,9 @@ MonoBehaviour:
     <Damage>k__BackingField: 1
     <Cooldown>k__BackingField: 1
   <VFXData>k__BackingField:
-    <ParticlePrimary>k__BackingField: {fileID: 11400000, guid: aa83cfdbaff25894f987cfd2240148d6,
+    <ParticlePrimary>k__BackingField: {fileID: 11400000, guid: 84365ee30a63a2a4fabcb245d2b12b7a,
       type: 2}
-    <ParticleHit>k__BackingField: {fileID: 11400000, guid: ca0709c0c397cfb42a9534b41dd93347,
+    <ParticleHit>k__BackingField: {fileID: 11400000, guid: b852ca66ba70e9c4198434dfde4cc538,
       type: 2}
   <CompositionData>k__BackingField:
     relativeStartLocation: 0

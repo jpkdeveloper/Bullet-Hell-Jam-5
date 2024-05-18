@@ -15,6 +15,6 @@ MonoBehaviour:
   <ParticleSystemPrefab>k__BackingField: {fileID: 8537537692348187239, guid: f5e604ac7c134cd488f5f4e3688bde6d,
     type: 3}
   <SizeModifier>k__BackingField: 1
-  <ClearPrimaryParticles>k__BackingField: 0
+  <ClearPrimaryParticles>k__BackingField: 1
   <ClearSecondaryParticles>k__BackingField: 0
-  <LingerTime>k__BackingField: 0
+  <LingerTime>k__BackingField: 1

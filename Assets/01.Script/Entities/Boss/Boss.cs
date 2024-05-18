@@ -159,10 +159,7 @@ namespace Entities
         {
             base.DestroyEntity();
 
-            if (BossSOTest != null)
-            {
-                Destroy(gameObject);
-            }
+            BossManager.Instance.DeactivateBoss();
         }
 
         public override void Shoot(Vector3 pos)
@@ -171,12 +168,19 @@ namespace Entities
         }
 
         //Since bosses have a bunch more abilities, they need a specific shoot method for it
-        public void UseBossAbility(AbilityPrimarySO abilitySO, Vector3 pos)
+        public bool TryCastBossAbility(AbilityPrimarySO abilitySO, Vector3 pos, out Coroutine bossAbilityRoutine)
         {
-            if(bossAbilityMap.ContainsKey(abilitySO))
+            bossAbilityRoutine = null;
+
+            if (bossAbilityMap.ContainsKey(abilitySO))
             {
-                bossAbilityMap[abilitySO].Cast(pos);
+                bossAbilityMap[abilitySO].TryCast(pos, out Coroutine abilityCoroutine);
+
+                bossAbilityRoutine = abilityCoroutine;
+                return true;
             }
+
+            return false;
         }
 
         // AI

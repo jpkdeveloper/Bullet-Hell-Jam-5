@@ -18,7 +18,7 @@ namespace Weapons
 
         public void ShootWeapon(Vector3 target)
         {
-            Ability.Cast(target);
+            Ability.TryCast(target, out _);
         }
 
     }

@@ -39,14 +39,19 @@ namespace Abilities
             UpdateAbilityStats();
         }
 
-        public void Cast(Vector3 target)
+        public bool TryCast(Vector3 target, out Coroutine abilityCoroutine)
         {
+            abilityCoroutine = null;
+
             if (Time.time >= currentCooldown)
             {
                 currentCooldown = Time.time + currentAbilityStats[AbilityStatType.Cooldown];
 
-                AbilityInitializer.Instance.Initialize(new(this, Entity.Transform, target));
+                abilityCoroutine = AbilityInitializer.Instance.Initialize(new(this, Entity.Transform, target));
+                return true;
             }
+
+            return false;
         }
 
         void UpdateAbilityStats()

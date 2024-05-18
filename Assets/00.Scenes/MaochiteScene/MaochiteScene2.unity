@@ -6024,7 +6024,7 @@ Transform:
   m_GameObject: {fileID: 951073354578874471}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -10.376913, y: -0.83203584, z: 1.8204234}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6970,7 +6970,7 @@ Transform:
   m_GameObject: {fileID: 8560871424107407770}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -9.447575, y: -5.448226, z: -15.382494}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -9937,7 +9937,7 @@ Transform:
   m_GameObject: {fileID: 8192450587363548684}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -4.75608, y: 11.645126, z: -0.31052732}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -10166,7 +10166,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 70ece70441590d144a4c42f06b03d0d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  <AvailableBosses>k__BackingField: []
+  <AvailableBosses>k__BackingField:
+  - {fileID: 11400000, guid: c98699e1b1f16274cb6db72dabe2201e, type: 2}
   <NodeLocations>k__BackingField:
   - {fileID: 1319214414456311811}
   - {fileID: 2797653594655704731}
@@ -10177,8 +10178,6 @@ MonoBehaviour:
   - {fileID: 5778505467572831182}
   - {fileID: 3042524152045293497}
   - {fileID: 7390161825897017034}
-  <TestBossSO>k__BackingField: {fileID: 11400000, guid: e27066dfe7f611a40a2584569674b6c4,
-    type: 2}
 --- !u!4 &7698466709327280688
 Transform:
   m_ObjectHideFlags: 0

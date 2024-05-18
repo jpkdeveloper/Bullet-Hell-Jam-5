@@ -15,5 +15,5 @@ MonoBehaviour:
   <WeaponMeodelPrefab>k__BackingField: {fileID: 0}
   <WeaponModel>k__BackingField: {fileID: 0}
   <WeaponMaterial>k__BackingField: []
-  <AbilitySO>k__BackingField: {fileID: 11400000, guid: d6178bc306c2b4c4ab21966072b4d91a,
+  <AbilitySO>k__BackingField: {fileID: 11400000, guid: db512150955ca8943ac63b13acdb3a9f,
     type: 2}

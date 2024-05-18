@@ -12,12 +12,11 @@ namespace Entities
     {
         private const int NUM_NODES = 9;
 
-        [field: SerializeField] public List<Boss> AvailableBosses { get; private set; }
+        [field: SerializeField] public List<BossSO> AvailableBosses { get; private set; }
         [field: SerializeField] public BossNode[] NodeLocations { get; private set; }
         public Boss CurrentBoss { get; private set; }
-        private bool IsActive = false;
-        [field: Header("Test/Debug")]
-        [field: SerializeField] public BossSO TestBossSO { get; private set; }
+        public bool IsActive { get; private set; } = false;
+        private List<Coroutine> currentAbilityCoroutines = new List<Coroutine>(500);
 
         public bool ActivateBoss(Boss boss)
         {
@@ -25,6 +24,8 @@ namespace Entities
 
             CurrentBoss = boss;
             BossSO bossSO = boss.BossSO;
+
+            ClearCurrentCoroutines();
 
             for (int i = 0; i < NUM_NODES; i++)
             {
@@ -42,29 +43,46 @@ namespace Entities
             return true;
         }
 
-        public bool ChangeBossNode()
-        {
-            if (!IsActive || CurrentBoss == null) return false;
-
-            return true;
-        }
-
         public bool DeactivateBoss()
         {
             if (!IsActive || CurrentBoss == null) return false;
+
+            ClearCurrentCoroutines();
+
+            if (AvailableBosses.Count != 0)
+            {
+                AvailableBosses.Remove(CurrentBoss.BossSO);
+            }
 
             CurrentBoss.gameObject.SetActive(false);
             CurrentBoss = null;
             IsActive = false;
 
+            //Maybe a better clean up method
+            Destroy(CurrentBoss);
+
             return true;
+        }
+
+        public void ClearCurrentCoroutines()
+        {
+            foreach (Coroutine coroutine in currentAbilityCoroutines)
+            {
+                if (coroutine != null)
+                    AbilityInitializer.Instance.StopCoroutine(coroutine);
+            }
+
+            currentAbilityCoroutines.Clear();
         }
 
         public bool ExecuteAbilitySequence(AbilityPrimarySO abilitySO, Vector3 pos)
         {
             if (!IsActive || CurrentBoss == null) return false;
 
-            CurrentBoss.UseBossAbility(abilitySO, pos);
+            if(CurrentBoss.TryCastBossAbility(abilitySO, pos, out Coroutine bossAbilityRoutine))
+            {
+                currentAbilityCoroutines.Add(bossAbilityRoutine);
+            }
 
             return true;
         }
@@ -97,11 +115,6 @@ namespace Entities
         protected override void Awake()
         {
             base.Awake();
-
-            foreach (Boss boss in AvailableBosses)
-            {
-                boss.gameObject.SetActive(false);
-            }
         }
 
         private void OnValidate()
@@ -115,13 +128,16 @@ namespace Entities
         }
 
         [Button(enabledMode: EButtonEnableMode.Playmode)]
-        public void ActivateBossTest()
+        public void GetNextBoss()
         {
-            Boss boss = Instantiate(TestBossSO.BossPrefab, Vector3.zero, Quaternion.identity, transform);
-            boss.AssignBoss(TestBossSO);
-            boss.gameObject.SetActive(true);
+            if (AvailableBosses.Count != 0 && !IsActive)
+            {
+                Boss boss = Instantiate(AvailableBosses[0].BossPrefab, Vector3.zero, Quaternion.identity, transform);
+                boss.AssignBoss(AvailableBosses[0]);
+                boss.gameObject.SetActive(true);
 
-            ActivateBoss(boss);
+                ActivateBoss(boss);
+            }
         }
     }
 }

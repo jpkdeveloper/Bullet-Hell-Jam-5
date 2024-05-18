@@ -113,9 +113,9 @@ namespace Abilities
 
         readonly Queue<AbilityObject> abilityPool = new();
 
-        public void Initialize(AbilityCastingData castingData)
+        public Coroutine Initialize(AbilityCastingData castingData)
         {
-            StartCoroutine(Routine(castingData));
+            return StartCoroutine(Routine(castingData));
         }
 
         public IEnumerator Routine(AbilityCastingData castingData)
@@ -175,6 +175,11 @@ namespace Abilities
             }
 
             else relativePos = castingData.StartPoint;
+
+            if(ability.AbilitySO.CompositionData.OffsetData.Y_StartPositionIsZero)
+            {
+                relativePos = new(relativePos.x, 0, relativePos.z);
+            }
 
              compositionData.forwardDir = (castingData.TargetPoint - relativePos).normalized;
 

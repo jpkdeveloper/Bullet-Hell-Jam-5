@@ -112,6 +112,8 @@ namespace Abilities
             [Serializable]
             public class Offset
             {
+                [field: SerializeField, Header("Let's use this for the project")] public bool Y_StartPositionIsZero { get; private set; } = true;
+
                 //Start Position Offst
                 [field: SerializeField, Header("Start Position Offset Data")]
                 public StartPositionOffsetType StartPositionOffsetType { get; private set; }

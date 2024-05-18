@@ -44,7 +44,7 @@ namespace Abilities
 
         private AbilitySO abilitySO;
         public AbilitySO AbilitySO => abilitySO;
-
+        [field: SerializeField] public MeshRenderer ShadowMesh { get; private set; }
 
         private AbilityCastingData castingData;
         private AbilityInitializeData initializeData;
@@ -146,8 +146,9 @@ namespace Abilities
 
             this.currentSize = size;
             abilityCollider.radius = currentSize / 2;
-            
-            if(primaryParticles != null) primaryParticles.ChangeParticalSize(size);
+            ShadowMesh.transform.localScale = new Vector3(size, size, size);
+
+            if (primaryParticles != null) primaryParticles.ChangeParticalSize(size);
         }
 
         private void SetSpeedFromCurve()
@@ -220,6 +221,9 @@ namespace Abilities
             homingSpeedCurveData.baseValue = abilitySO.MovementData.HomingData.BaseRotSpeed;
 
             abilityCollider.radius = abilitySO.SizeData.BaseSize / 2;
+
+            ShadowMesh.transform.localScale = 
+                new Vector3(abilitySO.SizeData.BaseSize, abilitySO.SizeData.BaseSize, abilitySO.SizeData.BaseSize);
 
             UpdateCurves();
 

@@ -17,5 +17,5 @@ MonoBehaviour:
   <WeaponModel>k__BackingField: {fileID: 4396025059160950202, guid: 748d19574625db444877ca05561b6aea,
     type: 3}
   <WeaponMaterial>k__BackingField: []
-  <AbilitySO>k__BackingField: {fileID: 11400000, guid: e7f9cf541009cb64595150be6422ce56,
+  <AbilitySO>k__BackingField: {fileID: 11400000, guid: f1bb3eeddacea25438f145b59441d7ae,
     type: 2}
