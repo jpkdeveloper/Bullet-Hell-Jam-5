@@ -25,10 +25,13 @@ public class CameraFollow : StaticInstance<CameraFollow>
     void FixedUpdate()
     {
         transform.position = Vector3.Lerp(transform.position, target.transform.position, 5 * Time.deltaTime);
-        mousePos = GetMousePosition().position;
-        AimLook.position = GetMousePosition().position;
 
-        Vector3 cursorPosition = GetMousePosition().position;
+        var (success, position) = GetMousePosition();
+
+        mousePos = success? position : mousePos ;
+        AimLook.position = mousePos;
+
+        Vector3 cursorPosition = mousePos;
         Vector3 directionToCursor = cursorPosition - target.transform.position;
         Vector3 targetPosition = target.transform.position + Vector3.ClampMagnitude(directionToCursor, MaxCameraDistance);
         transform.position = Vector3.Lerp(transform.position, targetPosition, Smoothness * Time.deltaTime);

@@ -40,7 +40,8 @@ namespace Entities
             {
                 if (!IsActive) return;
 
-                _currentHealth = value;
+                if (_currentHealth > value) _currentHealth -= 1;//Damage only with 1 hp per one damage
+                else _currentHealth = value;
 
                 if (_currentHealth >= _maxHealth)
                 {
@@ -132,7 +133,7 @@ namespace Entities
 
         private void Move()
         {
-            rigidBody.MovePosition(transform.position + raw_input.ToIso() * raw_input.normalized.magnitude * speed * Time.deltaTime);
+            rigidBody.MovePosition(rigidBody.position + raw_input.ToIso() * raw_input.normalized.magnitude * speed * Time.deltaTime);
         }
 
         public override bool Shoot(Vector3 pos)
