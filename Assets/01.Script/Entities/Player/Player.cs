@@ -179,6 +179,8 @@ namespace Entities
         {
             SetMaxHealth(EntityModifications.Instance.GetHealthModified(EntitySO));
             SetMovementSpeed(EntityModifications.Instance.GetMovementModified(EntitySO));
+
+            WeaponPrimary.Ability.UpdateAbilityStats();
         }
     }
 }

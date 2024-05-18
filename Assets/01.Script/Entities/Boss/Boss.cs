@@ -138,6 +138,13 @@ namespace Entities
         {
             SetMaxHealth(EntityModifications.Instance.GetHealthModified(EntitySO));
             SetMovementSpeed(EntityModifications.Instance.GetMovementModified(EntitySO));
+
+            WeaponPrimary.Ability.UpdateAbilityStats();
+
+            foreach(AbilityPrimary abilityPrimary in bossAbilityMap.Values)
+            {
+                abilityPrimary.UpdateAbilityStats();
+            }
         }
 
         public void InsertEnemyAbility(AbilityPrimarySO abilityPrimarySO)
