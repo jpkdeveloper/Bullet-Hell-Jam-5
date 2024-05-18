@@ -140,11 +140,6 @@ namespace Modifications
 #endif
                     return false;
                 }
-
-                PlayerManager.Instance.Player.UpdateEntityStats();
-                EnemyManager.Instance.UpdateActiveEnemyModifiedStats();
-
-                return true;
             }
 
             else //EntityType == EntityType.Enemy
@@ -157,12 +152,12 @@ namespace Modifications
 #endif
                     return false;
                 }
-
-                PlayerManager.Instance.Player.UpdateEntityStats();
-                EnemyManager.Instance.UpdateActiveEnemyModifiedStats();
-
-                return true;
             }
+
+            PlayerManager.Instance.Player.UpdateEntityStats();
+            EnemyManager.Instance.UpdateActiveEnemyModifiedStats();
+
+            return true;
         }
 
         private struct RelativeEntityData

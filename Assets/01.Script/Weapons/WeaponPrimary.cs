@@ -16,9 +16,14 @@ namespace Weapons
             Ability = new AbilityPrimary(primaryWeaponSO.AbilitySO, entity);
         }
 
-        public void ShootWeapon(Vector3 target)
+        public bool ShootWeapon(Vector3 target)
         {
-            Ability.TryCast(target, out _);
+            if (Ability.TryCast(target, out _))
+            {
+                return true;
+            }
+
+            else return false;
         }
 
     }

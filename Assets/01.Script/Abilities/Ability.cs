@@ -21,7 +21,7 @@ namespace Abilities
 
         public AbilitySO AbilitySO { get; private set; }
 
-        private float currentCooldown = 0;
+        public float CurrentCooldown { get; private set; } = 0;
 
         private Dictionary<AbilityStatType, float> currentAbilityStats = new()
         {
@@ -43,9 +43,9 @@ namespace Abilities
         {
             abilityCoroutine = null;
 
-            if (Time.time >= currentCooldown)
+            if (Time.time >= CurrentCooldown)
             {
-                currentCooldown = Time.time + currentAbilityStats[AbilityStatType.Cooldown];
+                CurrentCooldown = Time.time + currentAbilityStats[AbilityStatType.Cooldown];
 
                 abilityCoroutine = AbilityInitializer.Instance.Initialize(new(this, Entity.Transform, target));
                 return true;

@@ -1,3 +1,4 @@
+using Modifications;
 using NaughtyAttributes;
 using System.Collections;
 using System.Collections.Generic;
@@ -9,6 +10,7 @@ namespace Events
     public enum PickupType
     {
         Weapon,
+        StatModifier,
         Health,
     }
 
@@ -22,6 +24,9 @@ namespace Events
         [field: SerializeField, ShowIf("PickupType", PickupType.Weapon)] 
         public WeaponPrimarySO WeaponPickup { get; private set; }
 
+        [field: SerializeField, ShowIf("PickupType", PickupType.StatModifier)]
+        public StatModifier StatModifier { get; private set; }
+
 
         //[field: SerializeField, ShowIf("PickupType", PickupType.Health)]
         //public int HealthRecovery { get; private set; }
@@ -33,6 +38,11 @@ namespace Events
                 if(PickupType == PickupType.Weapon)
                 {
                     player.ChangeWeapon(WeaponPickup);             
+                }
+
+                if (PickupType == PickupType.StatModifier)
+                {
+                    EntityModifications.Instance.InsertStatModifier(StatModifier);
                 }
             }
         }

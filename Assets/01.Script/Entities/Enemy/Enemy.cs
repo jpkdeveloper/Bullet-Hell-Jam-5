@@ -125,7 +125,7 @@ namespace Entities
             //ToDo
         }
 
-        public override void Shoot(Vector3 pos)
+        public override bool Shoot(Vector3 pos)
         {
             throw new System.NotImplementedException();
         }

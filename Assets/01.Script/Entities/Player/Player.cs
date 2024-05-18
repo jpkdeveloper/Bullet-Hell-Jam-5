@@ -135,9 +135,14 @@ namespace Entities
             rigidBody.MovePosition(transform.position + raw_input.ToIso() * raw_input.normalized.magnitude * speed * Time.deltaTime);
         }
 
-        public override void Shoot(Vector3 pos)
+        public override bool Shoot(Vector3 pos)
         {
-            WeaponPrimary.ShootWeapon(pos);
+            if(WeaponPrimary.ShootWeapon(pos))
+            {
+                return true;
+            }
+
+            return false;
         }
 
         private void Look()
