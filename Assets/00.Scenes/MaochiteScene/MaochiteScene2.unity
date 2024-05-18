@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0, g: 0, b: 0, a: 1}
+  m_IndirectSpecularColor: {r: 0.17728522, g: 0.22194268, b: 0.30418178, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -598,6 +598,10 @@ MonoBehaviour:
   <PickupType>k__BackingField: 0
   <WeaponPickup>k__BackingField: {fileID: 11400000, guid: 45abc36f226750f4cb25283852408f05,
     type: 2}
+  <StatModifier>k__BackingField:
+    <EntityType>k__BackingField: 0
+    <StatModType>k__BackingField: 0
+    <Value>k__BackingField: 0
 --- !u!23 &208239497
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1322,6 +1326,9 @@ MonoBehaviour:
   _currentHealth: 0
   _maxHealth: 0
   _maxMovementSpeed: 0
+  OnHealthChanged:
+    m_PersistentCalls:
+      m_Calls: []
   OnEntityDestroyed:
     m_PersistentCalls:
       m_Calls: []
@@ -1949,6 +1956,10 @@ MonoBehaviour:
   <PickupType>k__BackingField: 0
   <WeaponPickup>k__BackingField: {fileID: 11400000, guid: a1aad5108eb4a4845b431c7d88129e08,
     type: 2}
+  <StatModifier>k__BackingField:
+    <EntityType>k__BackingField: 0
+    <StatModType>k__BackingField: 0
+    <Value>k__BackingField: 0
 --- !u!23 &791106515
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -2955,6 +2966,10 @@ MonoBehaviour:
   <PickupType>k__BackingField: 0
   <WeaponPickup>k__BackingField: {fileID: 11400000, guid: 65e57bfb6d2f09d41b627abc6684acc1,
     type: 2}
+  <StatModifier>k__BackingField:
+    <EntityType>k__BackingField: 0
+    <StatModType>k__BackingField: 0
+    <Value>k__BackingField: 0
 --- !u!23 &1133292608
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -5811,8 +5826,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: abc806f26f21429498be1af50f5f61f8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  choiceEvents:
-  - {fileID: 0}
 --- !u!4 &1399049004594715052
 Transform:
   m_ObjectHideFlags: 0
@@ -6377,6 +6390,9 @@ MonoBehaviour:
   _currentHealth: 0
   _maxHealth: 0
   _maxMovementSpeed: 0
+  OnHealthChanged:
+    m_PersistentCalls:
+      m_Calls: []
   OnEntityDestroyed:
     m_PersistentCalls:
       m_Calls: []
@@ -10111,8 +10127,10 @@ MonoBehaviour:
     m_Bits: 64
   target: {fileID: 2954152936309661358}
   mainCamera: {fileID: 8095535360735358135}
-  MaxCameraDistance: 5
-  Smoothness: 5
+  MaxCameraDistance: 7
+  deadZoneDistance: 5
+  minSpeed: 0.3
+  maxSpeed: 1
   <AimLook>k__BackingField: {fileID: 5694761327048112701}
 --- !u!23 &7548945754221875250
 MeshRenderer:

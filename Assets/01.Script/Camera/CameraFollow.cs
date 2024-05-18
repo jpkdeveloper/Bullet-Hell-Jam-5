@@ -11,8 +11,10 @@ public class CameraFollow : StaticInstance<CameraFollow>
     public Player target;
     public Camera mainCamera;
 
-    [Header("Camera Controls")] public float MaxCameraDistance = 10;
-    public float Smoothness = 5;
+    [Header("Camera Controls")] public float MaxCameraDistance = 7.0f;
+    public float deadZoneDistance = 5.0f;
+    public float minSpeed = 0.3f;
+    public float maxSpeed = 1.0f;
 
     [field: SerializeField, Header("Aim Transform")] public Transform AimLook { get; private set; }
     Vector3 mousePos;
@@ -24,19 +26,25 @@ public class CameraFollow : StaticInstance<CameraFollow>
     // Update is called once per frame
     void FixedUpdate()
     {
-        transform.position = Vector3.Lerp(transform.position, target.transform.position, 5 * Time.deltaTime);
-
         var (success, position) = GetMousePosition();
 
-        mousePos = success? position : mousePos ;
-        AimLook.position = mousePos;
+        mousePos = success ? position : mousePos;
+        //AimLook.position = mousePos;
 
         Vector3 cursorPosition = mousePos;
         Vector3 directionToCursor = cursorPosition - target.transform.position;
         Vector3 targetPosition = target.transform.position + Vector3.ClampMagnitude(directionToCursor, MaxCameraDistance);
-        transform.position = Vector3.Lerp(transform.position, targetPosition, Smoothness * Time.deltaTime);
 
-
+        float distanceFromPlayer = Vector3.Distance(targetPosition, target.transform.position);
+        if (distanceFromPlayer > deadZoneDistance)
+        {
+            float distanceFromTarget = Mathf.Min(Vector3.Distance(transform.position, targetPosition), MaxCameraDistance);
+            if (distanceFromTarget > 0)
+            {
+                float moveSpeed = minSpeed + (maxSpeed - minSpeed) * (distanceFromTarget / MaxCameraDistance);
+                transform.position = Vector3.Lerp(transform.position, targetPosition, moveSpeed * Time.deltaTime);
+            }
+        }
         mousePos = cursorPosition;
         AimLook.position = cursorPosition;
     }
