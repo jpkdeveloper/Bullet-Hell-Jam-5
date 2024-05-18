@@ -59,6 +59,7 @@ namespace Entities
                 else if (_currentHealth <= 0)
                 {
                     //Defeat scenario
+                    DestroyEntity();
                 }
 
                 else
@@ -111,6 +112,9 @@ namespace Entities
             AssignEntity(playerSO);
 
             mainCamera = Camera.main;
+
+            GameManager.Instance.OnGameOver.AddListener(OnGameOver);
+            GameManager.Instance.OnGameClear.AddListener(OnGameOver);
         }
 
         private void Update()
@@ -193,6 +197,18 @@ namespace Entities
             SetMovementSpeed(EntityModifications.Instance.GetMovementModified(EntitySO));
 
             WeaponPrimary.Ability.UpdateAbilityStats();
+        }
+
+        protected override void DestroyEntity()
+        {
+            GameManager.Instance.ChangeGameState(GameState.OVER);
+
+            base.DestroyEntity();
+        }
+
+        public void OnGameOver()
+        {
+            this.enabled = false;
         }
     }
 }
