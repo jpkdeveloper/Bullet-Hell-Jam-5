@@ -213,17 +213,17 @@ namespace Abilities
             angleYCurveData.curve = abilitySO.ActiveRotationData.AngleCurveY;
             angleZCurveData.curve = abilitySO.ActiveRotationData.AngleCurveZ;
 
-            speedCurveData.baseValue = abilitySO.MovementData.BaseSpeed;
-            sizeCurveData.baseValue = abilitySO.SizeData.BaseSize;
+            speedCurveData.baseValue = ability.AbilitySpeed;
+            sizeCurveData.baseValue = ability.AbilitySize;
             angleXCurveData.baseValue = FullRotation;
 
             homingSpeedCurveData.curve = abilitySO.MovementData.HomingData.RotSpeedMultiplier;
             homingSpeedCurveData.baseValue = abilitySO.MovementData.HomingData.BaseRotSpeed;
 
-            abilityCollider.radius = abilitySO.SizeData.BaseSize / 2;
+            abilityCollider.radius = ability.AbilitySize / 2;
 
             ShadowMesh.transform.localScale = 
-                new Vector3(abilitySO.SizeData.BaseSize, abilitySO.SizeData.BaseSize, abilitySO.SizeData.BaseSize);
+                new Vector3(ability.AbilitySize, ability.AbilitySize, ability.AbilitySize);
 
             UpdateCurves();
 
@@ -646,7 +646,7 @@ namespace Abilities
         {
             //Debug.Log("Hit entity "+entity + " " + abilitySO.AttributeData.Damage);
 
-            entity.CurrentHealth -= abilitySO.AttributeData.Damage;
+            entity.CurrentHealth -= ability.Damage;
 
         }
 
