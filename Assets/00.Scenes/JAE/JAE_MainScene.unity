@@ -977,6 +977,9 @@ MonoBehaviour:
   _currentHealth: 1
   _maxHealth: 1
   _maxMovementSpeed: 0
+  OnHealthChanged:
+    m_PersistentCalls:
+      m_Calls: []
   OnEntityDestroyed:
     m_PersistentCalls:
       m_Calls: []
@@ -2022,6 +2025,11 @@ PrefabInstance:
       propertyPath: groundMask.m_Bits
       value: 64
       objectReference: {fileID: 0}
+    - target: {fileID: 7540964640624740760, guid: ce634b425be755f4ab4f9350725fb50f,
+        type: 3}
+      propertyPath: <AimLook>k__BackingField
+      value: 
+      objectReference: {fileID: 1181043463}
     - target: {fileID: 8095535359735492676, guid: ce634b425be755f4ab4f9350725fb50f,
         type: 3}
       propertyPath: orthographic size
@@ -2032,6 +2040,12 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ce634b425be755f4ab4f9350725fb50f, type: 3}
+--- !u!4 &1181043463 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5694761328196904654, guid: ce634b425be755f4ab4f9350725fb50f,
+    type: 3}
+  m_PrefabInstance: {fileID: 1151032563}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1253144941
 GameObject:
   m_ObjectHideFlags: 0

@@ -48,7 +48,7 @@ namespace Modifications
             [field: SerializeField, MinMaxSlider(0.1f, 120)]
             public Vector2 Cooldown { get; private set; } = new(1, 1);
 
-            [field: SerializeField, MinMaxSlider(1, 20)]
+            [field: SerializeField, MinMaxSlider(1, 35)]
             public Vector2 AbilitySpeed { get; private set; } = new(1, 1);
 
             [field: SerializeField, MinMaxSlider(0.25f, 10)]

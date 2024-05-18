@@ -171,6 +171,7 @@ namespace Entities
 
         public bool ChangeWeapon(WeaponPrimarySO weaponPrimarySO)
         {
+            this.WeaponPrimarySO = weaponPrimarySO;
             WeaponPrimary = new(weaponPrimarySO, this);
 
             return true;

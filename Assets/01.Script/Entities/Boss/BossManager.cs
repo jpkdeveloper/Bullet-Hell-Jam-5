@@ -128,7 +128,7 @@ namespace Entities
         }
 
         [Button(enabledMode: EButtonEnableMode.Playmode)]
-        public void GetNextBoss()
+        public Boss GetNextBoss()
         {
             if (AvailableBosses.Count != 0 && !IsActive)
             {
@@ -137,7 +137,11 @@ namespace Entities
                 boss.gameObject.SetActive(true);
 
                 ActivateBoss(boss);
+
+                return boss;
             }
+
+            return null;
         }
     }
 }

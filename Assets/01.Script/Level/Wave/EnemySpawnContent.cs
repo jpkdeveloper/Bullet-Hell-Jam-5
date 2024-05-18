@@ -3,7 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class EnemySpawnContent : MonoBehaviour
+public class EnemySpawnContent : SpawnContent
 {
     [SerializeField] EnemySO enemySO;
 
@@ -15,7 +15,7 @@ public class EnemySpawnContent : MonoBehaviour
         if (enemySpawnPos == null) enemySpawnPos = this.transform;
     }
 
-    public void CreateEnemy(LevelContent levelContent)
+    public override void CreateEnemy(LevelContent levelContent)
     {
         if (enemySpawnPos == null) enemySpawnPos = this.transform;
 

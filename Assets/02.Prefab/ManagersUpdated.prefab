@@ -555,7 +555,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 70ece70441590d144a4c42f06b03d0d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  <AvailableBosses>k__BackingField: []
+  <AvailableBosses>k__BackingField:
+  - {fileID: 11400000, guid: c98699e1b1f16274cb6db72dabe2201e, type: 2}
   <NodeLocations>k__BackingField:
   - {fileID: 6995336732832733372}
   - {fileID: 6163708425525956132}
@@ -566,8 +567,6 @@ MonoBehaviour:
   - {fileID: 2552352607638522737}
   - {fileID: 6441150975774689030}
   - {fileID: 1573311192158217845}
-  <TestBossSO>k__BackingField: {fileID: 11400000, guid: e27066dfe7f611a40a2584569674b6c4,
-    type: 2}
 --- !u!1 &3423335100075050544
 GameObject:
   m_ObjectHideFlags: 0
@@ -1290,8 +1289,8 @@ MonoBehaviour:
     <MovementSpeed>k__BackingField: {x: 1, y: 9}
     <Damage>k__BackingField: {x: 4, y: 10}
     <Cooldown>k__BackingField: {x: 1, y: 23.997797}
-    <AbilitySpeed>k__BackingField: {x: 1, y: 4.8721294}
-    <AbilitySize>k__BackingField: {x: 1.3993523, y: 3.7370145}
+    <AbilitySpeed>k__BackingField: {x: 1, y: 35}
+    <AbilitySize>k__BackingField: {x: 0.25, y: 3.7370145}
   <PlayerModifierValues>k__BackingField:
     <Health>k__BackingField: 1
     <MovementSpeed>k__BackingField: 1
@@ -1304,8 +1303,8 @@ MonoBehaviour:
     <MovementSpeed>k__BackingField: {x: 1, y: 5}
     <Damage>k__BackingField: {x: 1, y: 4}
     <Cooldown>k__BackingField: {x: 1, y: 14.4153805}
-    <AbilitySpeed>k__BackingField: {x: 1, y: 2.3666327}
-    <AbilitySize>k__BackingField: {x: 1, y: 1.974026}
+    <AbilitySpeed>k__BackingField: {x: 1, y: 20}
+    <AbilitySize>k__BackingField: {x: 0.25, y: 1.2240262}
   <EnemyModifierValues>k__BackingField:
     <Health>k__BackingField: 1
     <MovementSpeed>k__BackingField: 1

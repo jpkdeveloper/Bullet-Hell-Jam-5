@@ -46,7 +46,7 @@ namespace Entities
         public virtual Guid TargetID { get; protected set; }
         public bool IsActive { get; protected set; } = false;
 
-        [field: SerializeField, Header("Entity Weapon")] public WeaponPrimarySO WeaponPrimarySO { get; private set; }
+        [field: SerializeField, Header("Entity Weapon")] public WeaponPrimarySO WeaponPrimarySO { get; protected set; }
         public WeaponPrimary WeaponPrimary { get; protected set; }
 
         [SerializeField, ReadOnly, Header("CurrentStats")] protected int _currentHealth = 0;

@@ -67,6 +67,12 @@ public class LevelContent : MonoBehaviour//Each level content
         enemy.OnEntityDestroyed.AddListener(OnEnemyDestroyed);
     }
 
+    public void ResisterSpawnEnemy(Boss boss)
+    {
+        currentEnemyNum++;
+        boss.OnEntityDestroyed.AddListener(OnEnemyDestroyed);
+    }
+
     public void OnEnemyDestroyed()
     {
         currentEnemyNum--;
@@ -88,8 +94,8 @@ public class LevelContent : MonoBehaviour//Each level content
         }
 
         //Spawn every enemy on wave
-        EnemySpawnContent[] spawners = levelWaveObjects[currentWave].GetComponentsInChildren<EnemySpawnContent>();
-        foreach (EnemySpawnContent spawner in spawners) spawner.CreateEnemy(this);
+        SpawnContent[] spawners = levelWaveObjects[currentWave].GetComponentsInChildren<SpawnContent>();
+        foreach (SpawnContent spawner in spawners) spawner.CreateEnemy(this);
 
         if(currentEnemyNum == 0)
         {
