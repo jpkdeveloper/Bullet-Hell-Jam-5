@@ -263,9 +263,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: abc806f26f21429498be1af50f5f61f8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  choiceEvents:
-  - {fileID: 11400000, guid: b088841d6789f9b458dc7f08b06b93b4, type: 2}
-  - {fileID: 11400000, guid: 600545c30c0f360498dd97cb1c17cc04, type: 2}
 --- !u!1 &2303816915774818043
 GameObject:
   m_ObjectHideFlags: 0
@@ -1286,8 +1283,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <PlayerStatConstraints>k__BackingField:
     <Health>k__BackingField: {x: 1, y: 559}
-    <MovementSpeed>k__BackingField: {x: 1, y: 9}
-    <Damage>k__BackingField: {x: 4, y: 10}
+    <MovementSpeed>k__BackingField: {x: 5, y: 13}
+    <Damage>k__BackingField: {x: 2, y: 10}
     <Cooldown>k__BackingField: {x: 1, y: 23.997797}
     <AbilitySpeed>k__BackingField: {x: 1, y: 35}
     <AbilitySize>k__BackingField: {x: 0.25, y: 3.7370145}

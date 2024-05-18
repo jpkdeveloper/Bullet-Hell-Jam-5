@@ -73,7 +73,7 @@ namespace Modifications
             [field: SerializeField, Range(1f, 100)] public float AbilitySize { get; private set; } = 1;
         }
 
-        private Dictionary<StatModType, HashSet<StatModifier>> currentPlayerModifiers = new()
+        private Dictionary<StatModType, List<StatModifier>> currentPlayerModifiers = new()
         {
             [StatModType.Health] = new(),
             [StatModType.MovementSpeed] = new(),
@@ -83,7 +83,7 @@ namespace Modifications
             [StatModType.AbilitySize] = new(),
         };
 
-        private Dictionary<StatModType, HashSet<StatModifier>> currentEnemyModifiers = new()
+        private Dictionary<StatModType, List<StatModifier>> currentEnemyModifiers = new()
         {
             [StatModType.Health] = new(),
             [StatModType.MovementSpeed] = new(),
@@ -114,12 +114,12 @@ namespace Modifications
         [Button(enabledMode: EButtonEnableMode.Playmode)]
         private void RemoveAllModifiers()
         {
-            foreach (HashSet<StatModifier> modifierSet in currentPlayerModifiers.Values)
+            foreach (List<StatModifier> modifierSet in currentPlayerModifiers.Values)
             {
                 modifierSet.Clear();
             }
 
-            foreach (HashSet<StatModifier> modifierSet in currentEnemyModifiers.Values)
+            foreach (List<StatModifier> modifierSet in currentEnemyModifiers.Values)
             {
                 modifierSet.Clear();
             }
@@ -132,26 +132,32 @@ namespace Modifications
         {
             if(statModifier.EntityType == EntityType.Player)
             {
+                currentPlayerModifiers[statModifier.StatModType].Add(statModifier);
+
+                /*
                 if (!currentPlayerModifiers[statModifier.StatModType].Add(statModifier))
                 {
-
 #if UNITY_EDITOR
                     Debug.LogError("StatModifier has already been added");
 #endif
                     return false;
                 }
+                */
             }
 
             else //EntityType == EntityType.Enemy
             {
+                currentEnemyModifiers[statModifier.StatModType].Add(statModifier);
+
+                /*
                 if (!currentEnemyModifiers[statModifier.StatModType].Add(statModifier))
                 {
-
 #if UNITY_EDITOR
                     Debug.LogError("StatModifier has already been added");
 #endif
                     return false;
                 }
+                */
             }
 
             PlayerManager.Instance.Player.UpdateEntityStats();
@@ -162,14 +168,14 @@ namespace Modifications
 
         private struct RelativeEntityData
         {
-            public Dictionary<StatModType, HashSet<StatModifier>> Modifiers;
+            public Dictionary<StatModType, List<StatModifier>> Modifiers;
             public EntityModValues ModValues;
             public StatValueConstraints Constraints;
         }
 
         private RelativeEntityData GetRelativeEntityData(EntitySO entitySO)
         {
-            Dictionary<StatModType, HashSet<StatModifier>> modDict;
+            Dictionary<StatModType, List<StatModifier>> modDict;
             EntityModValues modValues;
             StatValueConstraints constraints;
 

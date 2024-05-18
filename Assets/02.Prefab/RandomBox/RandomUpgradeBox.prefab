@@ -185,4 +185,9 @@ MonoBehaviour:
   defaultPercentage: 50
   activateItemWhenSelecting: 1
   describeUI: 
-  upgradeContent: {fileID: 11400000, guid: 600545c30c0f360498dd97cb1c17cc04, type: 2}
+  upgradeContents:
+  - {fileID: 11400000, guid: c547064b4d588424ab452cd9a159856b, type: 2}
+  - {fileID: 11400000, guid: 2406d14e89e4e324f86407c6be8764be, type: 2}
+  - {fileID: 11400000, guid: 30b7ddadcc16ece4483231794a4a4e54, type: 2}
+  - {fileID: 11400000, guid: 496c5ca4cb1c2db4a9d7e0eb4b60b5e0, type: 2}
+  debuging: 0

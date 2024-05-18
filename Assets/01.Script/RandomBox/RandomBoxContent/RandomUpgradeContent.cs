@@ -7,7 +7,8 @@ using UnityEngine;
 public class RandomUpgradeContent : RandomBoxContent
 {
     [Header("Using data not in this Component but in UpgradeContent")]
-    [SerializeField] ChoiceEventSO upgradeContent;
+    [SerializeField] List<ChoiceEventSO> upgradeContents;
+    ChoiceEventSO upgradeContent;
 
     public override float DefaultPercentage => upgradeContent.SuccessChance;
 
@@ -19,8 +20,17 @@ public class RandomUpgradeContent : RandomBoxContent
 
     ChoiceEventManager statChoiceManager;
 
+    [SerializeField, Header("For Debug")] bool debuging;
+
     protected override void Init()
     {
+#if UNITY_EDITOR
+        if(debuging) upgradeContent = upgradeContents[0];
+        else upgradeContent = upgradeContents[Random.Range(0, upgradeContents.Count)];
+#else
+        upgradeContent = upgradeContents[Random.Range(0, upgradeContents.Count)];
+#endif
+
         if (upgradeContent == null)
         {
             Debug.LogError("No content in the UpgradeBox");

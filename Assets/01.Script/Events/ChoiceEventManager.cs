@@ -27,17 +27,19 @@ namespace Events
             }
         }
 
-        [field: SerializeField] List<ChoiceEventSO> choiceEvents;
+        //[field: SerializeField] List<ChoiceEventSO> choiceEvents;
 
-        readonly HashSet<ChoiceEventSO> availableChoiceEvents = new();
+        //readonly HashSet<ChoiceEventSO> availableChoiceEvents = new();
         readonly List<ChoiceEventWrapper> acquiredChoiceEvents = new();
 
         private void Start()
         {
+            /*
             foreach (ChoiceEventSO choiceEvent in choiceEvents)
             {
                 availableChoiceEvents.Add(choiceEvent);
             }
+            */
         }
 
         //Finding this Function in this class with using "StatChoiceManager" tags (- Jae)
@@ -45,26 +47,24 @@ namespace Events
         {
             //choose Success outcome int the RandomBoxManager
 
-            if (availableChoiceEvents.Contains(choiceEvent))
+            //if (availableChoiceEvents.Contains(choiceEvent)) { }
+
+            //float randomChance = Random.Range(0f, 100f);
+            ChoiceOutcome choiceOutcome;
+
+            //randomChance < choiceEvent.SuccessChance
+            if (isSuccess)
             {
-                //float randomChance = Random.Range(0f, 100f);
-                ChoiceOutcome choiceOutcome;
-
-                //randomChance < choiceEvent.SuccessChance
-                if (isSuccess)
-                {
-                    choiceOutcome = ChoiceOutcome.Success;
-                }
-
-                else choiceOutcome = ChoiceOutcome.Failure;
-
-                ChoiceEventWrapper choiceWrapper = new(choiceEvent, choiceOutcome);
-
-                acquiredChoiceEvents.Add(choiceWrapper);
-
-                ExecuteChoiceEvent(choiceWrapper);
+                choiceOutcome = ChoiceOutcome.Success;
             }
 
+            else choiceOutcome = ChoiceOutcome.Failure;
+
+            ChoiceEventWrapper choiceWrapper = new(choiceEvent, choiceOutcome);
+
+            acquiredChoiceEvents.Add(choiceWrapper);
+
+            ExecuteChoiceEvent(choiceWrapper);
         }
 
         private void ExecuteChoiceEvent(ChoiceEventWrapper choiceEventWrapper)

@@ -79,6 +79,7 @@ namespace Entities
         {
             if (!IsActive) return;
 
+            int changeAmount = maxHealth - _currentHealth;
             _maxHealth = maxHealth;
 
             if (_maxHealth < 1)
@@ -95,6 +96,7 @@ namespace Entities
 
             else
             {
+                _currentHealth +=changeAmount;
                 //healthBar.ToggleHealthBar(true);
             }
 
@@ -133,12 +135,14 @@ namespace Entities
         private void GatherInput()
         {
             raw_input = new Vector3(Input.GetAxisRaw("Horizontal"), 0, Input.GetAxisRaw("Vertical"));
+            raw_input.Normalize();
+
             calculated_input = Vector3.Lerp(raw_input, calculated_input, 8 * Time.deltaTime);
         }
 
         private void Move()
         {
-            rigidBody.MovePosition(rigidBody.position + raw_input.ToIso() * raw_input.normalized.magnitude * speed * Time.deltaTime);
+            rigidBody.MovePosition(rigidBody.position + raw_input.ToIso() * speed * Time.deltaTime);
         }
 
         public override bool Shoot(Vector3 pos)
@@ -180,6 +184,7 @@ namespace Entities
         protected override void SetMovementSpeed(int movementSpeed)
         {
             //Todo
+            this.speed = movementSpeed;
         }
 
         public override void UpdateEntityStats()
