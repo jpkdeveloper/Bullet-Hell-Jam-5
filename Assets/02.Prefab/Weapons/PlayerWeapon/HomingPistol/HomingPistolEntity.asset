@@ -17,7 +17,7 @@ MonoBehaviour:
   <AttributeData>k__BackingField:
     <Duration>k__BackingField: 4
     <Damage>k__BackingField: 1
-    <Cooldown>k__BackingField: 0.2
+    <Cooldown>k__BackingField: 0.8
   <VFXData>k__BackingField:
     <ParticlePrimary>k__BackingField: {fileID: 11400000, guid: d8906ff15088ea14b96c716eb1533ffd,
       type: 2}
@@ -79,7 +79,7 @@ MonoBehaviour:
     <SpreadAngle>k__BackingField: 33
     <MaximumSpreadAngle>k__BackingField: 35
   <SizeData>k__BackingField:
-    baseSize: 0.5
+    baseSize: 0.8
     sizeCurveMultiplier:
       serializedVersion: 2
       m_Curve:
@@ -186,7 +186,7 @@ MonoBehaviour:
     chainRange: 1
     chainFallback: 0
   <MovementData>k__BackingField:
-    baseSpeed: 16
+    baseSpeed: 30.4
     speedMultiplier:
       serializedVersion: 2
       m_Curve:

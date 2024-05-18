@@ -28,6 +28,7 @@ MonoBehaviour:
     <LocalCoordinates>k__BackingField: 1
     <RemoveYDirection>k__BackingField: 1
     <OffsetData>k__BackingField:
+      <Y_StartPositionIsZero>k__BackingField: 1
       <StartPositionOffsetType>k__BackingField: 0
       startPositionOffset: {x: 0, y: 0.5, z: 1}
       startPositionRandomRangeA: {x: 0, y: 0, z: 0}
@@ -78,27 +79,27 @@ MonoBehaviour:
     <SpreadAngle>k__BackingField: 90
     <MaximumSpreadAngle>k__BackingField: 90
   <SizeData>k__BackingField:
-    baseSize: 1
+    baseSize: 0.6
     sizeCurveMultiplier:
       serializedVersion: 2
       m_Curve:
       - serializedVersion: 3
         time: 0
         value: 1
-        inSlope: 0.48304594
-        outSlope: 0.48304594
+        inSlope: 0
+        outSlope: 0
         tangentMode: 34
         weightedMode: 0
         inWeight: 0
-        outWeight: 0.33333334
+        outWeight: 0
       - serializedVersion: 3
-        time: 0.9902344
-        value: 1.4783287
-        inSlope: 0.48304594
-        outSlope: 0.48304594
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
         tangentMode: 34
         weightedMode: 0
-        inWeight: 0.33333334
+        inWeight: 0
         outWeight: 0
       m_PreInfinity: 2
       m_PostInfinity: 2

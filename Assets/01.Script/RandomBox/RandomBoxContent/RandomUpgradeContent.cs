@@ -34,6 +34,8 @@ public class RandomUpgradeContent : RandomBoxContent
             return;
         }
 
+        LevelManager.Instance.AddAditionalObj(this.gameObject);
+
         base.Init();
     }
 

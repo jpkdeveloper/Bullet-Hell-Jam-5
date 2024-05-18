@@ -138,6 +138,11 @@ PrefabInstance:
       objectReference: {fileID: 725361561}
     - target: {fileID: 2954152936324711946, guid: a49129062286d9f4d80d9e0be052f639,
         type: 3}
+      propertyPath: speed
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2954152936324711946, guid: a49129062286d9f4d80d9e0be052f639,
+        type: 3}
       propertyPath: abilitySO
       value: 
       objectReference: {fileID: 11400000, guid: db512150955ca8943ac63b13acdb3a9f,
@@ -165,6 +170,11 @@ PrefabInstance:
     - target: {fileID: 4924013388121192458, guid: a49129062286d9f4d80d9e0be052f639,
         type: 3}
       propertyPath: m_Interpolate
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4924013388121192458, guid: a49129062286d9f4d80d9e0be052f639,
+        type: 3}
+      propertyPath: m_CollisionDetection
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5162336185180731673, guid: a49129062286d9f4d80d9e0be052f639,
@@ -344,6 +354,16 @@ PrefabInstance:
       propertyPath: m_Name
       value: ManagersUpdated
       objectReference: {fileID: 0}
+    - target: {fileID: 6482700999885468399, guid: a84da31cdaff4f7468ad5462490ddfbd,
+        type: 3}
+      propertyPath: <PlayerStatConstraints>k__BackingField.<Cooldown>k__BackingField.x
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6482700999885468399, guid: a84da31cdaff4f7468ad5462490ddfbd,
+        type: 3}
+      propertyPath: <PlayerStatConstraints>k__BackingField.<Cooldown>k__BackingField.y
+      value: 23.997795
+      objectReference: {fileID: 0}
     - target: {fileID: 7916452363825912143, guid: a84da31cdaff4f7468ad5462490ddfbd,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -394,6 +414,11 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8311193718005416986, guid: a84da31cdaff4f7468ad5462490ddfbd,
+        type: 3}
+      propertyPath: <Player>k__BackingField
+      value: 
+      objectReference: {fileID: 1724409505}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
