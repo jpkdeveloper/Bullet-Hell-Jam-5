@@ -83,7 +83,11 @@ MonoBehaviour:
     m_Bits: 64
   target: {fileID: 0}
   mainCamera: {fileID: 8095535359735492676}
-  aimLook: {fileID: 5694761328196904654}
+  MaxCameraDistance: 7
+  deadZoneDistance: 5
+  minSpeed: 0.3
+  maxSpeed: 1
+  <AimLook>k__BackingField: {fileID: 5694761328196904654}
 --- !u!1 &5816929251224735834
 GameObject:
   m_ObjectHideFlags: 0
@@ -95,7 +99,7 @@ GameObject:
   - component: {fileID: 6338897918288211637}
   - component: {fileID: 4628790346727164566}
   - component: {fileID: 5860134000822096330}
-  m_Layer: 0
+  m_Layer: 31
   m_Name: Cursor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -177,7 +181,6 @@ GameObject:
   m_Component:
   - component: {fileID: 2284632477824453509}
   - component: {fileID: 8095535359735492676}
-  - component: {fileID: 4396296258485070881}
   - component: {fileID: 3959840924073971485}
   - component: {fileID: 3860568965945281842}
   m_Layer: 0
@@ -195,13 +198,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8573342453662677936}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.23911765, y: 0.3696438, z: -0.09904577, w: 0.89239913}
+  m_LocalRotation: {x: 0.23456976, y: 0.40821788, z: -0.10938167, w: 0.8754261}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6625966615029550760}
-  m_LocalEulerAnglesHint: {x: 30, y: 45, z: 0}
+  m_LocalEulerAnglesHint: {x: 30, y: 50, z: 0}
 --- !u!20 &8095535359735492676
 Camera:
   m_ObjectHideFlags: 0
@@ -237,7 +240,7 @@ Camera:
   far clip plane: 100
   field of view: 60
   orthographic: 1
-  orthographic size: 15
+  orthographic size: 9.41
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -253,14 +256,6 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
---- !u!81 &4396296258485070881
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8573342453662677936}
-  m_Enabled: 1
 --- !u!114 &3959840924073971485
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -321,4 +316,4 @@ MonoBehaviour:
   priority: 0
   blendDistance: 0
   weight: 1
-  sharedProfile: {fileID: 11400000, guid: a6560a915ef98420e9faacc1c7438823, type: 2}
+  sharedProfile: {fileID: 11400000, guid: 15ba59f9b62784e44ab488e94e18bc81, type: 2}

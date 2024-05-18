@@ -138,25 +138,9 @@ PrefabInstance:
       objectReference: {fileID: 725361561}
     - target: {fileID: 2954152936324711946, guid: a49129062286d9f4d80d9e0be052f639,
         type: 3}
-      propertyPath: speed
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 2954152936324711946, guid: a49129062286d9f4d80d9e0be052f639,
-        type: 3}
-      propertyPath: abilitySO
-      value: 
-      objectReference: {fileID: 11400000, guid: db512150955ca8943ac63b13acdb3a9f,
-        type: 2}
-    - target: {fileID: 2954152936324711946, guid: a49129062286d9f4d80d9e0be052f639,
-        type: 3}
       propertyPath: camFollow
       value: 
       objectReference: {fileID: 2131253241}
-    - target: {fileID: 2954152936324711946, guid: a49129062286d9f4d80d9e0be052f639,
-        type: 3}
-      propertyPath: turnSpeed
-      value: 720
-      objectReference: {fileID: 0}
     - target: {fileID: 4023780054740311791, guid: a49129062286d9f4d80d9e0be052f639,
         type: 3}
       propertyPath: m_Data.m_SourceObjects.m_Item0.transform
@@ -167,45 +151,10 @@ PrefabInstance:
       propertyPath: m_Data.m_SourceObjects.m_Item0.transform
       value: 
       objectReference: {fileID: 725361561}
-    - target: {fileID: 4924013388121192458, guid: a49129062286d9f4d80d9e0be052f639,
-        type: 3}
-      propertyPath: m_Interpolate
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4924013388121192458, guid: a49129062286d9f4d80d9e0be052f639,
-        type: 3}
-      propertyPath: m_CollisionDetection
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5162336185180731673, guid: a49129062286d9f4d80d9e0be052f639,
-        type: 3}
-      propertyPath: m_CastShadows
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 5453536753562813536, guid: a49129062286d9f4d80d9e0be052f639,
         type: 3}
       propertyPath: m_Name
       value: Player
-      objectReference: {fileID: 0}
-    - target: {fileID: 5453536753562813536, guid: a49129062286d9f4d80d9e0be052f639,
-        type: 3}
-      propertyPath: m_Layer
-      value: 12
-      objectReference: {fileID: 0}
-    - target: {fileID: 5453536753562813536, guid: a49129062286d9f4d80d9e0be052f639,
-        type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5453536753562813536, guid: a49129062286d9f4d80d9e0be052f639,
-        type: 3}
-      propertyPath: m_TagString
-      value: Player
-      objectReference: {fileID: 0}
-    - target: {fileID: 6720746077263395385, guid: a49129062286d9f4d80d9e0be052f639,
-        type: 3}
-      propertyPath: m_Name
-      value: Shadow
       objectReference: {fileID: 0}
     - target: {fileID: 7698466709345837716, guid: a49129062286d9f4d80d9e0be052f639,
         type: 3}
@@ -883,12 +832,6 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 1151032563}
   m_PrefabAsset: {fileID: 0}
---- !u!4 &966895767 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 5694761328196904654, guid: ce634b425be755f4ab4f9350725fb50f,
-    type: 3}
-  m_PrefabInstance: {fileID: 1151032563}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1151032563
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -897,51 +840,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 2284632477824453509, guid: ce634b425be755f4ab4f9350725fb50f,
-        type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.8754261
-      objectReference: {fileID: 0}
-    - target: {fileID: 2284632477824453509, guid: ce634b425be755f4ab4f9350725fb50f,
-        type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0.23456976
-      objectReference: {fileID: 0}
-    - target: {fileID: 2284632477824453509, guid: ce634b425be755f4ab4f9350725fb50f,
-        type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0.40821788
-      objectReference: {fileID: 0}
-    - target: {fileID: 2284632477824453509, guid: ce634b425be755f4ab4f9350725fb50f,
-        type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0.10938167
-      objectReference: {fileID: 0}
-    - target: {fileID: 2284632477824453509, guid: ce634b425be755f4ab4f9350725fb50f,
-        type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 50
-      objectReference: {fileID: 0}
-    - target: {fileID: 3860568965945281842, guid: ce634b425be755f4ab4f9350725fb50f,
-        type: 3}
-      propertyPath: sharedProfile
-      value: 
-      objectReference: {fileID: 11400000, guid: 15ba59f9b62784e44ab488e94e18bc81,
-        type: 2}
     - target: {fileID: 4464038777166597618, guid: ce634b425be755f4ab4f9350725fb50f,
         type: 3}
       propertyPath: m_Name
       value: CameraPivot
-      objectReference: {fileID: 0}
-    - target: {fileID: 4464038777166597618, guid: ce634b425be755f4ab4f9350725fb50f,
-        type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5816929251224735834, guid: ce634b425be755f4ab4f9350725fb50f,
-        type: 3}
-      propertyPath: m_Layer
-      value: 31
       objectReference: {fileID: 0}
     - target: {fileID: 6625966615029550760, guid: ce634b425be755f4ab4f9350725fb50f,
         type: 3}
@@ -1000,13 +902,23 @@ PrefabInstance:
       objectReference: {fileID: 1724409505}
     - target: {fileID: 7540964640624740760, guid: ce634b425be755f4ab4f9350725fb50f,
         type: 3}
-      propertyPath: <AimLook>k__BackingField
-      value: 
-      objectReference: {fileID: 966895767}
-    - target: {fileID: 8095535359735492676, guid: ce634b425be755f4ab4f9350725fb50f,
+      propertyPath: maxSpeed
+      value: 1.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 7540964640624740760, guid: ce634b425be755f4ab4f9350725fb50f,
         type: 3}
-      propertyPath: orthographic size
-      value: 9.41
+      propertyPath: minSpeed
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 7540964640624740760, guid: ce634b425be755f4ab4f9350725fb50f,
+        type: 3}
+      propertyPath: deadZoneDistance
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7540964640624740760, guid: ce634b425be755f4ab4f9350725fb50f,
+        type: 3}
+      propertyPath: MaxCameraDistance
+      value: 8
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
