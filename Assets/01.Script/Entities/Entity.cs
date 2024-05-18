@@ -52,7 +52,12 @@ namespace Entities
         [SerializeField, ReadOnly, Header("CurrentStats")] protected int _currentHealth = 0;
 
         [SerializeField, ReadOnly, Header("MaxStats")] protected int _maxHealth = 0;
+        public int MaxHealth { get => _maxHealth; }
+
         [SerializeField, ReadOnly] protected int _maxMovementSpeed = 0;
+
+        [Header("Entity Events")]
+        public UnityEvent<int> OnHealthChanged;
 
         public abstract int CurrentHealth { get; set; }
         protected virtual void Start() { }

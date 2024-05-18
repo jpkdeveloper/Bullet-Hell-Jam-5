@@ -43,6 +43,10 @@ namespace Entities
                 if (_currentHealth > value) _currentHealth -= 1;//Damage only with 1 hp per one damage
                 else _currentHealth = value;
 
+                _currentHealth = _currentHealth < 0 ? 0 : _currentHealth;
+
+                OnHealthChanged?.Invoke(_currentHealth);
+
                 if (_currentHealth >= _maxHealth)
                 {
                     _currentHealth = _maxHealth;
@@ -73,7 +77,6 @@ namespace Entities
 
         protected override void SetMaxHealth(int maxHealth)
         {
-
             if (!IsActive) return;
 
             _maxHealth = maxHealth;
@@ -94,6 +97,8 @@ namespace Entities
             {
                 //healthBar.ToggleHealthBar(true);
             }
+
+            OnHealthChanged?.Invoke(_currentHealth);
 
             //healthBar.SetHealthBarValue(_currentHealth, _maxHealth);
 

@@ -75,7 +75,7 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
   <CapacityData>k__BackingField:
-    <AbilityAmount>k__BackingField: 3
+    <AbilityAmount>k__BackingField: 1
     <SpreadAngle>k__BackingField: 87
     <MaximumSpreadAngle>k__BackingField: 87
   <SizeData>k__BackingField:
