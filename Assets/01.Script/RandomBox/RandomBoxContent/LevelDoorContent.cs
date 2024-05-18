@@ -35,7 +35,8 @@ public class LevelDoorContent : RandomBoxContent//Level door is part of random b
 
     void UseDoor()
     {
-        player.transform.position = movePos.position;
+        Debug.Log("Move to next level");
+        player.GetComponent<Rigidbody>().MovePosition(movePos.position);
 
         if (LevelManager) LevelManager.StartNextLevel();
     }
@@ -52,6 +53,7 @@ public class LevelDoorContent : RandomBoxContent//Level door is part of random b
         else
         {
             RandomBoxManager.Instance.ChangeEndDescribeUI("Survive in the room");
+            
             UseDoor();
         }
     }
