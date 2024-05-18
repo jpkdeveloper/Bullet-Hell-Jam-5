@@ -3,6 +3,7 @@ using BehaviorTree;
 using Modifications;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Animations;
@@ -218,15 +219,31 @@ namespace Entities
         }
 
     }
-
     #region BT Node for Boss
+    public static class ListExt
+    {
+        public static void Shuffle<T>(this IList<T> list)
+        {
+            for (int i = list.Count - 1; i > 1; i--)
+            {
+                int rnd = Random.Range(0, i + 1);
+                T value = list[rnd];
+                list[rnd] = list[i];
+                list[i] = value;
+            }
+        }
+    }
+
     public class MoveToNewNode : BTNode
     {
         private NavMeshAgent nmAgent;
         private int nmAreaMask;
         private bool moving;
         private Vector3 currentNodeNavPos;
-        private int currentNodeIdx;
+
+        private int numNodes;
+        private List<int> shuffledNodeIndices;
+        private int currentShuffledNodeIdx;
 
         public MoveToNewNode(NavMeshAgent nmAgent)
         {
@@ -234,7 +251,14 @@ namespace Entities
 
             nmAreaMask = NavMesh.GetAreaFromName("Everything");
             moving = false;
-            currentNodeIdx = -1;
+            numNodes = BossManager.Instance.NodeLocations.Length;
+            shuffledNodeIndices = new(numNodes);
+            for (int i=0; i<numNodes; ++i)
+            {
+                shuffledNodeIndices.Add(i);
+            }
+            shuffledNodeIndices.Shuffle();
+            currentShuffledNodeIdx = -1;
         }
 
         public override NodeState Eveluate()
@@ -256,20 +280,35 @@ namespace Entities
                 else
                 {
                     // Reached new position, clear data
-                    Debug.LogFormat("Reached new position");
-                    SetData("CurrentBossNode", BossManager.Instance.NodeLocations[currentNodeIdx]);
+                    //Debug.LogFormat("Reached new position");
+                    SetData("CurrentBossNode", BossManager.Instance.NodeLocations[shuffledNodeIndices[currentShuffledNodeIdx]]);
                     moving = false;
                     return NodeState.SUCCESS;
                 }
             }
 
-            currentNodeIdx = (currentNodeIdx + 1) % BossManager.Instance.NodeLocations.Length;
-            BossNode currentNode = BossManager.Instance.NodeLocations[currentNodeIdx];
+            currentShuffledNodeIdx++;
+            if (currentShuffledNodeIdx == numNodes)
+            {
+                // Reached the end of the node list, shuffle it again and restart
+                int lastNodeIdx = shuffledNodeIndices.Last();
+                shuffledNodeIndices.Shuffle();
+                if (shuffledNodeIndices.First() == lastNodeIdx)
+                {
+                    // If the first node after shuffling is the one we just used
+                    // swap it with the last one in the list
+                    int tmp = shuffledNodeIndices.First();
+                    shuffledNodeIndices[0] = shuffledNodeIndices.Last();
+                    shuffledNodeIndices[numNodes-1] = tmp;
+                }
+                currentShuffledNodeIdx = 0;
+            }
+            BossNode currentNode = BossManager.Instance.NodeLocations[shuffledNodeIndices[currentShuffledNodeIdx]];
 
             NavMesh.SamplePosition(currentNode.transform.position, out NavMeshHit navHit, 1f, nmAreaMask);
             Vector3 newPos = navHit.position;
 
-            Debug.LogFormat("Moving to new position: from={0} to={1}", curPos, newPos);
+            //Debug.LogFormat("Moving to new position: from={0} to={1}", curPos, newPos);
             if (!nmAgent.SetDestination(newPos))
             {
                 Debug.LogError("SetDestination() failed");
@@ -306,7 +345,7 @@ namespace Entities
             {
                 if (bossNode.SequenceCompleted())
                 {
-                    Debug.Log("Ability sequence ended");
+                    //Debug.Log("Ability sequence ended");
                     running = false;
                     ClearData("CurrentBossNode");
                     return NodeState.SUCCESS;
@@ -314,7 +353,7 @@ namespace Entities
             }
             else
             {
-                Debug.Log("Starting ability sequence");
+                //Debug.Log("Starting ability sequence");
                 bossNode.ExecuteBossNodeSequence();
                 running = true;
             }
@@ -338,7 +377,7 @@ namespace Entities
 
         public override NodeState Eveluate()
         {
-            Debug.Log("Rotating to face target");
+            //Debug.Log("Rotating to face target");
             Vector3 dir = target.position - self.position;
             dir.y = 0;
             dir.Normalize();
