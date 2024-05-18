@@ -19,17 +19,18 @@ MonoBehaviour:
     <Damage>k__BackingField: 1
     <Cooldown>k__BackingField: 0.2
   <VFXData>k__BackingField:
-    <ParticlePrimary>k__BackingField: {fileID: 11400000, guid: d8906ff15088ea14b96c716eb1533ffd,
+    <ParticlePrimary>k__BackingField: {fileID: 11400000, guid: 7bede1dc24ece33469c7ec69dbcda895,
       type: 2}
-    <ParticleHit>k__BackingField: {fileID: 11400000, guid: fa02773a36c55f7418276b5a2e5246b0,
+    <ParticleHit>k__BackingField: {fileID: 11400000, guid: 8181cb2eb5b923b4e8867c4ac5f0c7e9,
       type: 2}
   <CompositionData>k__BackingField:
     relativeStartLocation: 0
     <LocalCoordinates>k__BackingField: 1
     <RemoveYDirection>k__BackingField: 1
     <OffsetData>k__BackingField:
+      <Y_StartPositionIsZero>k__BackingField: 1
       <StartPositionOffsetType>k__BackingField: 0
-      startPositionOffset: {x: 0, y: 1, z: 0}
+      startPositionOffset: {x: 0, y: 1, z: 0.5}
       startPositionRandomRangeA: {x: 0, y: 0, z: 0}
       startPositionRandomRangeB: {x: 0, y: 0, z: 0}
       <TargetPositionOffsetType>k__BackingField: 0
@@ -179,13 +180,13 @@ MonoBehaviour:
   <HitData>k__BackingField:
     <EntityHitType>k__BackingField: 0
     entityHitCooldown: 0.25
-    <HitResponseType>k__BackingField: 2
+    <HitResponseType>k__BackingField: 0
     maxHits: 3
     hitResponseYRotOnly: 1
     chainRange: 1
     chainFallback: 0
   <MovementData>k__BackingField:
-    baseSpeed: 50
+    baseSpeed: 20
     speedMultiplier:
       serializedVersion: 2
       m_Curve:
@@ -211,8 +212,8 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
     homingData:
-      <Enabled>k__BackingField: 0
-      rotationSpeed: 0.1
+      <Enabled>k__BackingField: 1
+      rotationSpeed: 132
       rotationSpeedMultiplier:
         serializedVersion: 2
         m_Curve:
@@ -237,6 +238,6 @@ MonoBehaviour:
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4
-      range: 0.1
+      range: 25
       rotateYAxisOnly: 1
       disableHomingOnHit: 1

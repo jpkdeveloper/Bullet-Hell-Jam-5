@@ -5,13 +5,16 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 
-public class CameraFollow : MonoBehaviour
+public class CameraFollow : StaticInstance<CameraFollow>
 {
     [SerializeField] private LayerMask groundMask;
     public Player target;
     public Camera mainCamera;
 
-    public Transform aimLook;
+    [Header("Camera Controls")] public float MaxCameraDistance = 10;
+    public float Smoothness = 5;
+
+    [field: SerializeField, Header("Aim Transform")] public Transform AimLook { get; private set; }
     Vector3 mousePos;
     private void Start()
     {
@@ -23,7 +26,16 @@ public class CameraFollow : MonoBehaviour
     {
         transform.position = Vector3.Lerp(transform.position, target.transform.position, 5 * Time.deltaTime);
         mousePos = GetMousePosition().position;
-        aimLook.position = GetMousePosition().position;
+        AimLook.position = GetMousePosition().position;
+
+        Vector3 cursorPosition = GetMousePosition().position;
+        Vector3 directionToCursor = cursorPosition - target.transform.position;
+        Vector3 targetPosition = target.transform.position + Vector3.ClampMagnitude(directionToCursor, MaxCameraDistance);
+        transform.position = Vector3.Lerp(transform.position, targetPosition, Smoothness * Time.deltaTime);
+
+
+        mousePos = cursorPosition;
+        AimLook.position = cursorPosition;
     }
 
     #region aiming

@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.18140188, g: 0.22702658, b: 0.3073835, a: 1}
+  m_IndirectSpecularColor: {r: 0, g: 0, b: 0, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -147,6 +147,11 @@ PrefabInstance:
       propertyPath: camFollow
       value: 
       objectReference: {fileID: 2131253241}
+    - target: {fileID: 2954152936324711946, guid: a49129062286d9f4d80d9e0be052f639,
+        type: 3}
+      propertyPath: turnSpeed
+      value: 720
+      objectReference: {fileID: 0}
     - target: {fileID: 4023780054740311791, guid: a49129062286d9f4d80d9e0be052f639,
         type: 3}
       propertyPath: m_Data.m_SourceObjects.m_Item0.transform
@@ -157,6 +162,11 @@ PrefabInstance:
       propertyPath: m_Data.m_SourceObjects.m_Item0.transform
       value: 
       objectReference: {fileID: 725361561}
+    - target: {fileID: 4924013388121192458, guid: a49129062286d9f4d80d9e0be052f639,
+        type: 3}
+      propertyPath: m_Interpolate
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5162336185180731673, guid: a49129062286d9f4d80d9e0be052f639,
         type: 3}
       propertyPath: m_CastShadows
@@ -389,6 +399,12 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a84da31cdaff4f7468ad5462490ddfbd, type: 3}
+--- !u!4 &966895767 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5694761328196904654, guid: ce634b425be755f4ab4f9350725fb50f,
+    type: 3}
+  m_PrefabInstance: {fileID: 1151032563}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1151032563
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -498,6 +514,11 @@ PrefabInstance:
       propertyPath: target
       value: 
       objectReference: {fileID: 1724409505}
+    - target: {fileID: 7540964640624740760, guid: ce634b425be755f4ab4f9350725fb50f,
+        type: 3}
+      propertyPath: <AimLook>k__BackingField
+      value: 
+      objectReference: {fileID: 966895767}
     - target: {fileID: 8095535359735492676, guid: ce634b425be755f4ab4f9350725fb50f,
         type: 3}
       propertyPath: orthographic size

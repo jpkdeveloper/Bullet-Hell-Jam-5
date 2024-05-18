@@ -115,12 +115,7 @@ namespace Entities
 
             if (Input.GetMouseButton(0))
             {
-                var ray = mainCamera.ScreenPointToRay(Input.mousePosition);
-
-                if (Physics.Raycast(ray, out RaycastHit hitInfo, Mathf.Infinity, groundMask))
-                {
-                    Shoot(hitInfo.point);
-                }
+                Shoot(CameraFollow.Instance.AimLook.transform.position);
             }
         }
 
@@ -147,10 +142,20 @@ namespace Entities
 
         private void Look()
         {
-            if (raw_input == Vector3.zero) return;
+            //if (raw_input == Vector3.zero) return;
 
-            Quaternion rot = Quaternion.LookRotation(raw_input.ToIso(), Vector3.up);
-            model.rotation = Quaternion.RotateTowards(model.rotation, rot, turnSpeed * Time.deltaTime);
+            Vector3 lookDir = CameraFollow.Instance.AimLook.transform.position - transform.position;
+            Quaternion rot = Quaternion.identity;
+
+            if (lookDir != Vector3.zero)
+            {
+                rot = Quaternion.LookRotation(lookDir, Vector3.up);
+            }
+
+            if (rot != Quaternion.identity)
+            {
+                transform.rotation = Quaternion.RotateTowards(transform.rotation, rot, turnSpeed * Time.deltaTime);
+            }
         }
 
         public bool ChangeWeapon(WeaponPrimarySO weaponPrimarySO)

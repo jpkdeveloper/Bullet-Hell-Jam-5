@@ -6387,7 +6387,7 @@ MonoBehaviour:
   anim: {fileID: 5162336185195143039}
   camFollow: {fileID: 7540964641638405483}
   speed: 5
-  turnSpeed: 360
+  turnSpeed: 720
   dirToMouse: {x: 0, y: 0, z: 0}
   groundMask:
     serializedVersion: 2
@@ -6929,7 +6929,7 @@ Rigidbody:
   m_ImplicitTensor: 1
   m_UseGravity: 0
   m_IsKinematic: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_Constraints: 116
   m_CollisionDetection: 0
 --- !u!33 &4970716787690242956
@@ -10111,7 +10111,9 @@ MonoBehaviour:
     m_Bits: 64
   target: {fileID: 2954152936309661358}
   mainCamera: {fileID: 8095535360735358135}
-  aimLook: {fileID: 5694761327048112701}
+  MaxCameraDistance: 5
+  Smoothness: 5
+  <AimLook>k__BackingField: {fileID: 5694761327048112701}
 --- !u!23 &7548945754221875250
 MeshRenderer:
   m_ObjectHideFlags: 0

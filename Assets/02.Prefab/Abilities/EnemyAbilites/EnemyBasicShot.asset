@@ -28,12 +28,13 @@ MonoBehaviour:
     <LocalCoordinates>k__BackingField: 1
     <RemoveYDirection>k__BackingField: 1
     <OffsetData>k__BackingField:
+      <Y_StartPositionIsZero>k__BackingField: 1
       <StartPositionOffsetType>k__BackingField: 0
-      startPositionOffset: {x: 0, y: 0.5, z: 1}
+      startPositionOffset: {x: 0, y: 1, z: 0.5}
       startPositionRandomRangeA: {x: 0, y: 0, z: 0}
       startPositionRandomRangeB: {x: 0, y: 0, z: 0}
       <TargetPositionOffsetType>k__BackingField: 0
-      targetPositionOffset: {x: 0, y: 0.5, z: 0}
+      targetPositionOffset: {x: 0, y: 1, z: 0}
       targetPositionRandomRangeA: {x: 0, y: 0, z: 0}
       targetPositionRandomRangeB: {x: 0, y: 0, z: 0}
       <RotationOffsetType>k__BackingField: 0
