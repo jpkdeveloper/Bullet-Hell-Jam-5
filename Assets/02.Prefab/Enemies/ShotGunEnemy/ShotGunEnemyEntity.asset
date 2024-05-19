@@ -76,8 +76,8 @@ MonoBehaviour:
       m_RotationOrder: 4
   <CapacityData>k__BackingField:
     <AbilityAmount>k__BackingField: 5
-    <SpreadAngle>k__BackingField: 90
-    <MaximumSpreadAngle>k__BackingField: 90
+    <SpreadAngle>k__BackingField: 100
+    <MaximumSpreadAngle>k__BackingField: 100
   <SizeData>k__BackingField:
     baseSize: 0.6
     sizeCurveMultiplier:
@@ -186,7 +186,7 @@ MonoBehaviour:
     chainRange: 1
     chainFallback: 0
   <MovementData>k__BackingField:
-    baseSpeed: 16
+    baseSpeed: 14
     speedMultiplier:
       serializedVersion: 2
       m_Curve:

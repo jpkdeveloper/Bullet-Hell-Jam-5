@@ -24,7 +24,7 @@ public class AttackDelay : BTNode
         base.RegisterMachine(machine);
 
         //Set a defalt random delay Time when started
-        SetData(delayDataKey, Random.Range(0f, this.delayTime));
+        SetData(delayDataKey, Random.Range(0f, this.delayTime / 2f));
     }
 
     public override NodeState Eveluate()
@@ -50,7 +50,7 @@ public class AttackDelay : BTNode
 
 public class AttackAndWait : BTNode
 {
-    Enemy selfEnemy;
+    Enemy self;
     Transform selfTransform;
 
     WeaponPrimary weapon;
@@ -62,7 +62,7 @@ public class AttackAndWait : BTNode
 
     public AttackAndWait(Enemy self,Transform target,float delayAfterAttack)
     {
-        selfEnemy = self;
+        this.self = self;
 
         this.selfTransform = self.transform;
 
@@ -76,12 +76,14 @@ public class AttackAndWait : BTNode
 
     public override NodeState Eveluate()
     {
+        self.SetAnimVecter(Vector2.zero);
+
         if (_time == 0f)
         {
             Attack();
             
             //StopNavMesh
-            NavMeshAgent nav = selfEnemy.GameObject.GetComponent<NavMeshAgent>();
+            NavMeshAgent nav = self.GameObject.GetComponent<NavMeshAgent>();
             nav.isStopped = true;
             nav.velocity = Vector3.zero;
         }
@@ -119,25 +121,29 @@ public class FollowTarget : BTNode
     Transform target;
     NavMeshAgent nmAgent;
 
-    float moveSpeed;
+    Enemy self;
+    //float moveSpeed;
 
     public FollowTarget(Enemy self,Transform target)
     {
+        this.self = self;
+
         this.target = target;
         this.nmAgent = self.gameObject.GetComponent<NavMeshAgent>();
 
-        //TO DO
-        //Currently there are no speed in enemy so now I'm using default speed
-        this.moveSpeed = self.EnemySO.DefaultMovementSpeed;
-
-        this.nmAgent.speed = moveSpeed;
+        this.nmAgent.speed = self.MovementSpeed;
     }
 
     public override NodeState Eveluate()
     {
+        self.SetAnimVecter(Vector2.up * 1.5f);
+
         if (nmAgent)
         {
             nmAgent.isStopped = false;
+
+            this.nmAgent.speed = self.MovementSpeed;
+
             nmAgent.SetDestination(target.position);
         }
 

@@ -31,7 +31,7 @@ public class RandomWeaponContent : RandomBoxContent
 
         player = GameObject.FindWithTag("Player").GetComponent<Player>();
 
-        LevelManager.Instance.AddAditionalObj(weaponTr.gameObject);
+        LevelManager.Instance.AddAditionalObj(this.gameObject);
 
         base.Init();
     }
@@ -41,12 +41,12 @@ public class RandomWeaponContent : RandomBoxContent
         //Change Weapon when Success
         if (isSuccess)
         {
-            RandomBoxManager.Instance.ChangeEndDescribeUI(successUI);
+            RandomBoxManager.Instance.ChangeEndDescribeUI( "Success : " + successUI);
             player.ChangeWeapon(weapon);
         }
         else//Damage player when failed
         {
-            RandomBoxManager.Instance.ChangeEndDescribeUI(failureUI);
+            RandomBoxManager.Instance.ChangeEndDescribeUI("Failure : " + failureUI);
             player.CurrentHealth -= 1;
         }
 

@@ -159,7 +159,7 @@ MonoBehaviour:
       RenderQueueType: 1
       LayerMask:
         serializedVersion: 2
-        m_Bits: 536870912
+        m_Bits: 805306368
       PassNames: []
     overrideMaterial: {fileID: 0}
     overrideMaterialPassIndex: 0
@@ -204,7 +204,9 @@ MonoBehaviour:
   - {fileID: -5000577486396325426}
   - {fileID: -3135516454313013560}
   - {fileID: -47960090395699543}
-  m_RendererFeatureMap: adc0de57c6d2eee5c60bdff89f91ad5c13fc4fa38671cbadce01883345619abac8ce47c165687cd4a99691488d9c55ff
+  - {fileID: 3784619091187623036}
+  - {fileID: 6902874809485738290}
+  m_RendererFeatureMap: adc0de57c6d2eee5c60bdff89f91ad5c13fc4fa38671cbadce01883345619abac8ce47c165687cd4a99691488d9c55ff7c6466fc02ab853432c163f410f0cb5f
   m_UseNativeRenderPass: 0
   postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
   xrSystemData: {fileID: 11400000, guid: 60e1133243b97e347b653163a8c01b64, type: 2}
@@ -247,6 +249,48 @@ MonoBehaviour:
   m_CopyDepthMode: 0
   m_AccurateGbufferNormals: 0
   m_IntermediateTextureMode: 1
+--- !u!114 &3784619091187623036
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b3d386ba5cd94485973aee1479b272e, type: 3}
+  m_Name: RenderObjects
+  m_EditorClassIdentifier: 
+  m_Active: 1
+  settings:
+    passTag: RenderObjects
+    Event: 550
+    filterSettings:
+      RenderQueueType: 1
+      LayerMask:
+        serializedVersion: 2
+        m_Bits: 268435456
+      PassNames: []
+    overrideMaterial: {fileID: 2100000, guid: c5fb1d8860c401448b36cff8cd78c7cf, type: 2}
+    overrideMaterialPassIndex: 0
+    overrideShader: {fileID: 0}
+    overrideShaderPassIndex: 0
+    overrideMode: 1
+    overrideDepthState: 1
+    depthCompareFunction: 5
+    enableWrite: 0
+    stencilSettings:
+      overrideStencilState: 0
+      stencilReference: 0
+      stencilCompareFunction: 8
+      passOperation: 0
+      failOperation: 0
+      zFailOperation: 0
+    cameraSettings:
+      overrideCamera: 0
+      restoreCamera: 1
+      offset: {x: 0, y: 0, z: 0, w: 0}
+      cameraFieldOfView: 60
 --- !u!114 &6678153938721508294
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -264,6 +308,26 @@ MonoBehaviour:
   fetchColorBuffer: 1
   requirements: 7
   passMaterial: {fileID: 2100000, guid: a94de790be1772745b45e7b079b06823, type: 2}
+  passIndex: 0
+  bindDepthStencilAttachment: 0
+  m_Version: 1
+--- !u!114 &6902874809485738290
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d613f08f173d4dd895bb07b3230baa9, type: 3}
+  m_Name: CA Effect
+  m_EditorClassIdentifier: 
+  m_Active: 1
+  injectionPoint: 550
+  fetchColorBuffer: 1
+  requirements: 4
+  passMaterial: {fileID: 2100000, guid: 4a47437607df2cf499deb28dc41a237d, type: 2}
   passIndex: 0
   bindDepthStencilAttachment: 0
   m_Version: 1

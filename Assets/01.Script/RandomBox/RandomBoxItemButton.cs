@@ -65,6 +65,7 @@ public class RandomBoxItemButton : MonoBehaviour, IPointerEnterHandler, IPointer
         itemButton.onClick.RemoveAllListeners();
         itemButton.onClick.AddListener(item.ActivateItem);
         itemButton.onClick.AddListener(OnItemButtonClicked);
+        itemButton.onClick.AddListener(CAEffectManager.Instance.PlayCAEffect);
 
         itemDescription = item.Description;
         itemDescribeUI.text = "";

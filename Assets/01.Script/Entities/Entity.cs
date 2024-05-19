@@ -63,6 +63,11 @@ namespace Entities
 
         [field: SerializeField, Header("Entity Weapon")] public WeaponPrimarySO WeaponPrimarySO { get; protected set; }
         public WeaponPrimary WeaponPrimary { get; protected set; }
+        protected GameObject weaponModel;
+        string handTrName = "hand_r";
+        protected Transform handTr = null;
+        Vector3 weaponLocalPos = new Vector3(0.201f, -0.102f, 0.058f);
+        Vector3 weaponLocalRot = new Vector3(74.22f, -100.318f, -101.85f);
 
         [SerializeField, ReadOnly, Header("CurrentStats")] protected int _currentHealth = 0;
 
@@ -70,6 +75,7 @@ namespace Entities
         public int MaxHealth { get => _maxHealth; }
 
         [SerializeField, ReadOnly] protected float movementSpeed = 1;
+        public float MovementSpeed { get => movementSpeed; }
 
         [Header("Entity Events")]
         public UnityEvent<int> OnHealthChanged;
@@ -88,6 +94,38 @@ namespace Entities
             healthBarRotConstraint.AddSource(source);
             healthBarRotConstraint.constraintActive = true;
 
+            //Add weapon model to models hand
+            SetWeaponModel();
+        }
+
+        protected void SetWeaponModel()
+        {
+            if (weaponModel) return;
+
+            if (!WeaponPrimarySO) return;
+
+            if (!WeaponPrimarySO.WeaponMeodelPrefab) return;
+
+            Debug.Log("In");
+
+            //Find hand transform in model
+
+            Transform[] allChilds = anim.transform.GetComponentsInChildren<Transform>();
+            foreach (Transform child in allChilds)
+            {
+                if(child.name == handTrName)
+                {
+                    handTr = child;
+                    break;
+                }
+            }
+            if (handTr == null) return;
+
+            Debug.Log(this.gameObject.name + " create a Weapon in hand");
+
+            weaponModel = Instantiate(WeaponPrimarySO.WeaponMeodelPrefab, handTr);
+            weaponModel.transform.localPosition = weaponLocalPos;
+            weaponModel.transform.localRotation = Quaternion.Euler(weaponLocalRot);
         }
 
         protected void SetMovementSpeed(float movementSpeed)

@@ -36,6 +36,15 @@ public class RandomBoxManager : MonoBehaviour
     [SerializeField] RectTransform itemButtonOffset;
     List<RectTransform> itemButtons = new List<RectTransform>();
 
+    [Header("Effect Settings")]
+    [SerializeField] Gradient percentageUIColorGradient;
+    [SerializeField] float percentageUIShakeFPS = 5f;
+    [SerializeField] float maxPercentageUIShakePower = 1f;
+    [SerializeField] float minPercentageUIShakePower = 0f;
+    float currentShakePower;
+    Vector2 defaultPercentageUIPos;
+
+    [Space(15f)]
     public UnityEvent<bool> OnAcceptRandomBox;
     public UnityEvent OnRefuseRandomBox;
 
@@ -58,6 +67,8 @@ public class RandomBoxManager : MonoBehaviour
         acceptUI.SetActive(false);
 
         controlItems = new List<ControlItem>();
+
+        defaultPercentageUIPos = percentageUI.GetComponent<RectTransform>().anchoredPosition;
     }
 
     // Update is called once per frame
@@ -117,11 +128,20 @@ public class RandomBoxManager : MonoBehaviour
         //Turn of UI;
         randomBoxUI.SetActive(true);
 
+        //CA Effect
+        CAEffectManager.Instance.TurnOnCAEffect();
+        CAEffectManager.Instance.PlayCAEffect();
+
+        //Shake Effect
+        StartPercentageShake();
+
         StartControlItemSelectUI(content.ActivateItem);
     }
 
     private void EndRandomBox()
     {
+        CAEffectManager.Instance.TurnOffCAEffectSmooth();
+
         Time.timeScale = 1f;//Turn on Time
 
         //Turn off UI;
@@ -130,6 +150,9 @@ public class RandomBoxManager : MonoBehaviour
         //Remove all Listeners
         OnAcceptRandomBox.RemoveAllListeners();
         OnRefuseRandomBox.RemoveAllListeners();
+
+        //Turn off Shake effect
+        StopPercentageShake();
 
         FinishSelectItem();
     }
@@ -235,11 +258,47 @@ public class RandomBoxManager : MonoBehaviour
 
     #endregion Control Item Setting
 
+    #region Effect Setting
+
+    void StartPercentageShake()
+    {
+        StopPercentageShake();
+        StartCoroutine(ShakePercentage());
+    }
+
+    void StopPercentageShake()
+    {
+        StopCoroutine(ShakePercentage());
+    }
+
+    IEnumerator ShakePercentage()
+    {
+        RectTransform tr = percentageUI.GetComponent<RectTransform>();
+
+        while (true)
+        {
+            Vector2 dir = Vector2.zero;
+            dir.x = Random.Range(-1f, 1f);
+            dir.y = Random.Range(-1f, 1f);
+            dir.Normalize();
+
+            tr.anchoredPosition = defaultPercentageUIPos + dir * currentShakePower;
+
+            yield return new WaitForSecondsRealtime(1f / percentageUIShakeFPS);
+        }
+    }
+
+    #endregion Effect Setting
+
 
     public void ChangeToSuccessPercentage(float value)
     {
         successPercentage = value;
+
+        percentageUI.color = percentageUIColorGradient.Evaluate(successPercentage / 100f);
         percentageUI.text = value.ToString() + "%";
+
+        currentShakePower = Mathf.Lerp(maxPercentageUIShakePower, minPercentageUIShakePower, successPercentage / 100f);
     }
 
     public void ChangeDescribeUI(string text)

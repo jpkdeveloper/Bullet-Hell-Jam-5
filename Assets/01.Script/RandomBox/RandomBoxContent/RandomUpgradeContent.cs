@@ -56,11 +56,11 @@ public class RandomUpgradeContent : RandomBoxContent
 
         if (isSuccess)
         {
-            RandomBoxManager.Instance.ChangeEndDescribeUI(successUI);
+            RandomBoxManager.Instance.ChangeEndDescribeUI("Success : " + successUI);
         }
         else
         {
-            RandomBoxManager.Instance.ChangeEndDescribeUI(failureUI);
+            RandomBoxManager.Instance.ChangeEndDescribeUI("Failure : " + failureUI);
         }
 
         base.OnRandomBoxAccept(isSuccess);

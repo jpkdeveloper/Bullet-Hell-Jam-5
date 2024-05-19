@@ -186,7 +186,7 @@ MonoBehaviour:
     chainRange: 1
     chainFallback: 0
   <MovementData>k__BackingField:
-    baseSpeed: 12
+    baseSpeed: 16.8
     speedMultiplier:
       serializedVersion: 2
       m_Curve:

@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 29eccb6a528d0a44cbfb1312891d4307, type: 3}
   m_Name: DefaultPlayerSO
   m_EditorClassIdentifier: 
-  <DefaultHealth>k__BackingField: 5
+  <DefaultHealth>k__BackingField: 30
   <DefaultMovementSpeed>k__BackingField: 6

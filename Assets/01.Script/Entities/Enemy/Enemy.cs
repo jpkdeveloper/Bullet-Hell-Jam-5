@@ -159,6 +159,16 @@ namespace Entities
         }
 
 
+        #region Anim Setting
+        public void SetAnimVecter(Vector2 vec)
+        {
+            anim.SetFloat("x", vec.x);
+            anim.SetFloat ("y", vec.y);
+        }
+
+
+        #endregion Anim Setting
+
         #region BT Setting
 
         protected void UpdateBT()
