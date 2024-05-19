@@ -1,6 +1,7 @@
 using Abilities;
 using BehaviorTree;
 using Modifications;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -200,12 +201,9 @@ namespace Entities
             nmAgent = GetComponent<NavMeshAgent>();
             target = GameObject.FindWithTag("Player").transform;
 
-            BTNode _root = new BTSelector(new List<BTNode> {
-                new UseBossNodeAbilitySequence(),
-                new BTSequence(new List<BTNode> {
-                    new MoveToNewNode(nmAgent),
-                    new RotateTowards(transform, target, 10000f),
-                }),
+            BTNode _root = new BTSequence(new List<BTNode> {
+                new MoveToNewNode(nmAgent, target, turnSpeed),
+                new UseBossNodeAbilitySequence(nmAgent.transform, target, turnSpeed),
             });
 
             _root.RegisterMachine(this);
@@ -221,7 +219,7 @@ namespace Entities
         {
             for (int i = list.Count - 1; i > 1; i--)
             {
-                int rnd = Random.Range(0, i + 1);
+                int rnd = UnityEngine.Random.Range(0, i + 1);
                 T value = list[rnd];
                 list[rnd] = list[i];
                 list[i] = value;
@@ -232,19 +230,26 @@ namespace Entities
     public class MoveToNewNode : BTNode
     {
         private NavMeshAgent nmAgent;
+        private Transform target;
+        private float rotationSpeed;
         private int nmAreaMask;
+        private bool rotating;
         private bool moving;
+        private Quaternion targetRotation;
         private Vector3 currentNodeNavPos;
 
         private int numNodes;
         private List<int> shuffledNodeIndices;
         private int currentShuffledNodeIdx;
 
-        public MoveToNewNode(NavMeshAgent nmAgent)
+        public MoveToNewNode(NavMeshAgent nmAgent, Transform target, float rotationSpeed)
         {
             this.nmAgent = nmAgent;
+            this.target = target;
+            this.rotationSpeed = rotationSpeed;
 
             nmAreaMask = NavMesh.GetAreaFromName("Everything");
+            rotating = false;
             moving = false;
             numNodes = BossManager.Instance.NodeLocations.Length;
             shuffledNodeIndices = new(numNodes);
@@ -264,6 +269,70 @@ namespace Entities
                 return NodeState.FAILURE;
             }
 
+            if (target == null)
+            {
+                Debug.LogError("Target transform was null!");
+                return NodeState.FAILURE;
+            }
+
+            object _bossNode = GetData("CurrentBossNode");
+            if (_bossNode != null)
+            {
+                return NodeState.SUCCESS;
+            }
+
+            if (!moving)
+            {
+                if (!rotating)
+                {
+                    currentShuffledNodeIdx++;
+                    if (currentShuffledNodeIdx == numNodes)
+                    {
+                        // Reached the end of the node list, shuffle it again and restart
+                        int lastNodeIdx = shuffledNodeIndices.Last();
+                        shuffledNodeIndices.Shuffle();
+                        if (shuffledNodeIndices.First() == lastNodeIdx)
+                        {
+                            // If the first node after shuffling is the one we just used
+                            // swap it with the last one in the list
+                            int tmp = shuffledNodeIndices.First();
+                            shuffledNodeIndices[0] = shuffledNodeIndices.Last();
+                            shuffledNodeIndices[numNodes-1] = tmp;
+                        }
+                        currentShuffledNodeIdx = 0;
+                    }
+                    BossNode currentNode = BossManager.Instance.NodeLocations[shuffledNodeIndices[currentShuffledNodeIdx]];
+
+                    NavMesh.SamplePosition(currentNode.transform.position, out NavMeshHit navHit, 1f, nmAreaMask);
+                    currentNodeNavPos = navHit.position;
+
+                    Debug.Log("Boss: Rotating to face node");
+                    Vector3 dir = currentNodeNavPos - nmAgent.transform.position;
+                    dir.y = 0;
+                    dir.Normalize();
+                    if (dir == Vector3.zero)
+                    {
+                        targetRotation = nmAgent.transform.rotation;
+                    }
+                    else
+                    {
+                        targetRotation = Quaternion.LookRotation(dir);
+                    }
+                    rotating = true;
+                }
+
+                float angleDiff = Quaternion.Angle(targetRotation, nmAgent.transform.rotation);
+                if (angleDiff > 1f)
+                {
+                    nmAgent.transform.rotation = Quaternion.Slerp(nmAgent.transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
+                    return NodeState.RUNNING;
+                }
+                else
+                {
+                    rotating = false;
+                }
+            }
+
             Vector3 curPos = nmAgent.transform.position;
 
             if (moving)
@@ -275,42 +344,19 @@ namespace Entities
                 else
                 {
                     // Reached new position, clear data
-                    //Debug.LogFormat("Reached new position");
                     SetData("CurrentBossNode", BossManager.Instance.NodeLocations[shuffledNodeIndices[currentShuffledNodeIdx]]);
                     moving = false;
                     return NodeState.SUCCESS;
                 }
             }
 
-            currentShuffledNodeIdx++;
-            if (currentShuffledNodeIdx == numNodes)
-            {
-                // Reached the end of the node list, shuffle it again and restart
-                int lastNodeIdx = shuffledNodeIndices.Last();
-                shuffledNodeIndices.Shuffle();
-                if (shuffledNodeIndices.First() == lastNodeIdx)
-                {
-                    // If the first node after shuffling is the one we just used
-                    // swap it with the last one in the list
-                    int tmp = shuffledNodeIndices.First();
-                    shuffledNodeIndices[0] = shuffledNodeIndices.Last();
-                    shuffledNodeIndices[numNodes-1] = tmp;
-                }
-                currentShuffledNodeIdx = 0;
-            }
-            BossNode currentNode = BossManager.Instance.NodeLocations[shuffledNodeIndices[currentShuffledNodeIdx]];
-
-            NavMesh.SamplePosition(currentNode.transform.position, out NavMeshHit navHit, 1f, nmAreaMask);
-            Vector3 newPos = navHit.position;
-
-            //Debug.LogFormat("Moving to new position: from={0} to={1}", curPos, newPos);
-            if (!nmAgent.SetDestination(newPos))
+            Debug.LogFormat("Boss: Moving to new node");
+            if (!nmAgent.SetDestination(currentNodeNavPos))
             {
                 Debug.LogError("SetDestination() failed");
                 return NodeState.FAILURE;
             }
 
-            currentNodeNavPos = newPos;
             moving = true;
             return NodeState.RUNNING;
         }
@@ -318,70 +364,89 @@ namespace Entities
 
     public class UseBossNodeAbilitySequence : BTNode
     {
+        private Transform self;
+        private Transform target;
+        private float rotationSpeed;
+        private bool rotating;
+        private bool usingAbility;
+        private Quaternion targetRotation;
 
-        private bool running;
-
-        public UseBossNodeAbilitySequence()
+        public UseBossNodeAbilitySequence(Transform self, Transform target, float rotationSpeed)
         {
-            running = false;
+            this.self = self;
+            this.target = target;
+            this.rotationSpeed = rotationSpeed;
+            rotating = false;
+            usingAbility = false;
         }
 
         public override NodeState Eveluate()
         {
+            if (self == null)
+            {
+                Debug.LogError("self transform was null!");
+                return NodeState.FAILURE;
+            }
+
+            if (target == null)
+            {
+                Debug.LogError("target transform was null!");
+                return NodeState.FAILURE;
+            }
+
             object _bossNode = GetData("CurrentBossNode");
             if (_bossNode == null)
             {
-                //Debug.LogError("CurrentBossNode was null!");
+                Debug.LogError("CurrentBossNode was null!");
                 return NodeState.FAILURE;
             }
+
             BossNode bossNode = (BossNode)_bossNode;
 
-            if (running)
+            if (!usingAbility)
+            {
+                if (!rotating)
+                {
+                    Debug.Log("Boss: Rotating to face target");
+                    Vector3 dir = target.position - self.position;
+                    dir.y = 0;
+                    dir.Normalize();
+                    if (dir == Vector3.zero)
+                    {
+                        targetRotation = self.rotation;
+                    }
+                    else
+                    {
+                        targetRotation = Quaternion.LookRotation(dir);
+                    }
+                    rotating = true;
+                }
+
+                float angleDiff = Quaternion.Angle(targetRotation, self.rotation);
+                if (angleDiff > 1f)
+                {
+                    //Debug.LogFormat("Rotating to face target: {0}", angleDiff);
+                    self.rotation = Quaternion.Slerp(self.rotation, targetRotation, rotationSpeed * Time.deltaTime);
+                    return NodeState.RUNNING;
+                } else
+                {
+                    Debug.Log("Boss: Starting ability sequence");
+                    bossNode.ExecuteBossNodeSequence();
+                    rotating = false;
+                    usingAbility = true;
+                }
+            } else
             {
                 if (bossNode.SequenceCompleted())
                 {
                     //Debug.Log("Ability sequence ended");
-                    running = false;
+                    usingAbility = false;
                     ClearData("CurrentBossNode");
                     return NodeState.SUCCESS;
                 }
             }
-            else
-            {
-                //Debug.Log("Starting ability sequence");
-                bossNode.ExecuteBossNodeSequence();
-                running = true;
-            }
 
             return NodeState.RUNNING;
-        }
-    }
-
-    public class RotateTowards : BTNode
-    {
-        private Transform self;
-        private Transform target;
-        private float rotateSpeed;
-
-        public RotateTowards(Transform self, Transform target, float rotateSpeed)
-        {
-            this.self = self;
-            this.target = target;
-            this.rotateSpeed = rotateSpeed;
-        }
-
-        public override NodeState Eveluate()
-        {
-            //Debug.Log("Rotating to face target");
-            Vector3 dir = target.position - self.position;
-            dir.y = 0;
-            dir.Normalize();
-
-            Quaternion angle = Quaternion.LookRotation(dir);
-            // TODO: Return NodeState.RUNNING until rotation is complete
-            self.rotation = Quaternion.Slerp(self.rotation, angle, rotateSpeed * Time.deltaTime);
-
-            return NodeState.SUCCESS;
         }
     }
     #endregion BT Node for Boss

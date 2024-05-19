@@ -212,8 +212,9 @@ MonoBehaviour:
   model: {fileID: 4670002287985152044}
   headAim: {fileID: 4670002287985152044}
   anim: {fileID: 6378216106890053954}
-  turnSpeed: 360
+  turnSpeed: 7
   animationSpeed: 50
+  deathParticles: {fileID: 0}
   healthBar: {fileID: 9186627229977942930}
   healthText: {fileID: 2672578828403812449}
   healthBarRotConstraint: {fileID: 7224081634965197043}
