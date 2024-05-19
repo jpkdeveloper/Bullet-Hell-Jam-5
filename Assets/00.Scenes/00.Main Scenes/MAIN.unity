@@ -141,6 +141,41 @@ PrefabInstance:
       propertyPath: camFollow
       value: 
       objectReference: {fileID: 2131253241}
+    - target: {fileID: 2954152936324711946, guid: a49129062286d9f4d80d9e0be052f639,
+        type: 3}
+      propertyPath: OnHealthChanged.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2954152936324711946, guid: a49129062286d9f4d80d9e0be052f639,
+        type: 3}
+      propertyPath: OnHealthChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2954152936324711946, guid: a49129062286d9f4d80d9e0be052f639,
+        type: 3}
+      propertyPath: OnHealthChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1344907426}
+    - target: {fileID: 2954152936324711946, guid: a49129062286d9f4d80d9e0be052f639,
+        type: 3}
+      propertyPath: OnHealthChanged.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2954152936324711946, guid: a49129062286d9f4d80d9e0be052f639,
+        type: 3}
+      propertyPath: OnHealthChanged.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: TurnOffCAEffectSmooth
+      objectReference: {fileID: 0}
+    - target: {fileID: 2954152936324711946, guid: a49129062286d9f4d80d9e0be052f639,
+        type: 3}
+      propertyPath: OnHealthChanged.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: CAEffectManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 2954152936324711946, guid: a49129062286d9f4d80d9e0be052f639,
+        type: 3}
+      propertyPath: OnHealthChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 4023780054740311791, guid: a49129062286d9f4d80d9e0be052f639,
         type: 3}
       propertyPath: m_Data.m_SourceObjects.m_Item0.transform
@@ -1175,6 +1210,141 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1238028685}
   m_CullTransparentMesh: 1
+--- !u!114 &1344907426 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8851838405748980609, guid: d954483fbe74a7640b97a7e676822594,
+    type: 3}
+  m_PrefabInstance: {fileID: 1362334753}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 484b64edc035aa342a0b1ee8082c9399, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!1001 &1362334753
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2310251788592326389, guid: d954483fbe74a7640b97a7e676822594,
+        type: 3}
+      propertyPath: m_Name
+      value: CA Effect Manager
+      objectReference: {fileID: 0}
+    - target: {fileID: 5708869862634610866, guid: d954483fbe74a7640b97a7e676822594,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5708869862634610866, guid: d954483fbe74a7640b97a7e676822594,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5708869862634610866, guid: d954483fbe74a7640b97a7e676822594,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5708869862634610866, guid: d954483fbe74a7640b97a7e676822594,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5708869862634610866, guid: d954483fbe74a7640b97a7e676822594,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5708869862634610866, guid: d954483fbe74a7640b97a7e676822594,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5708869862634610866, guid: d954483fbe74a7640b97a7e676822594,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5708869862634610866, guid: d954483fbe74a7640b97a7e676822594,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5708869862634610866, guid: d954483fbe74a7640b97a7e676822594,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5708869862634610866, guid: d954483fbe74a7640b97a7e676822594,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8851838405748980609, guid: d954483fbe74a7640b97a7e676822594,
+        type: 3}
+      propertyPath: _CASmoothOffDuration
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8851838405748980609, guid: d954483fbe74a7640b97a7e676822594,
+        type: 3}
+      propertyPath: _CASmoothOffCurve.m_Curve.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8851838405748980609, guid: d954483fbe74a7640b97a7e676822594,
+        type: 3}
+      propertyPath: _CASmoothOffCurve.m_Curve.Array.data[1].time
+      value: 0.9992241
+      objectReference: {fileID: 0}
+    - target: {fileID: 8851838405748980609, guid: d954483fbe74a7640b97a7e676822594,
+        type: 3}
+      propertyPath: _CASmoothOffCurve.m_Curve.Array.data[0].value
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8851838405748980609, guid: d954483fbe74a7640b97a7e676822594,
+        type: 3}
+      propertyPath: _CASmoothOffCurve.m_Curve.Array.data[1].value
+      value: 0.006608944
+      objectReference: {fileID: 0}
+    - target: {fileID: 8851838405748980609, guid: d954483fbe74a7640b97a7e676822594,
+        type: 3}
+      propertyPath: _CASmoothOffCurve.m_Curve.Array.data[0].inSlope
+      value: -2.2665274
+      objectReference: {fileID: 0}
+    - target: {fileID: 8851838405748980609, guid: d954483fbe74a7640b97a7e676822594,
+        type: 3}
+      propertyPath: _CASmoothOffCurve.m_Curve.Array.data[1].inSlope
+      value: -0.023297029
+      objectReference: {fileID: 0}
+    - target: {fileID: 8851838405748980609, guid: d954483fbe74a7640b97a7e676822594,
+        type: 3}
+      propertyPath: _CASmoothOffCurve.m_Curve.Array.data[0].outSlope
+      value: -2.2665274
+      objectReference: {fileID: 0}
+    - target: {fileID: 8851838405748980609, guid: d954483fbe74a7640b97a7e676822594,
+        type: 3}
+      propertyPath: _CASmoothOffCurve.m_Curve.Array.data[1].inWeight
+      value: 0.042478632
+      objectReference: {fileID: 0}
+    - target: {fileID: 8851838405748980609, guid: d954483fbe74a7640b97a7e676822594,
+        type: 3}
+      propertyPath: _CASmoothOffCurve.m_Curve.Array.data[1].outSlope
+      value: -0.023297029
+      objectReference: {fileID: 0}
+    - target: {fileID: 8851838405748980609, guid: d954483fbe74a7640b97a7e676822594,
+        type: 3}
+      propertyPath: _CASmoothOffCurve.m_Curve.Array.data[0].outWeight
+      value: 0.027213126
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d954483fbe74a7640b97a7e676822594, type: 3}
 --- !u!1 &1370178935
 GameObject:
   m_ObjectHideFlags: 0
@@ -2787,3 +2957,4 @@ SceneRoots:
   - {fileID: 1764626876}
   - {fileID: 95446985}
   - {fileID: 499259231}
+  - {fileID: 1362334753}
