@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2efe02ac9d567904cb8fb513964f49b3, type: 3}
   m_Name: ShotGunEnemyWeapon
   m_EditorClassIdentifier: 
-  <WeaponMeodelPrefab>k__BackingField: {fileID: 0}
+  <WeaponMeodelPrefab>k__BackingField: {fileID: 5855586643228379229, guid: c9841888fa5041d499ada59f73087c6a,
+    type: 3}
   <WeaponModel>k__BackingField: {fileID: 0}
   <WeaponMaterial>k__BackingField: []
   <AbilitySO>k__BackingField: {fileID: 11400000, guid: a551cb171fbe63d4ca62862924455acf,

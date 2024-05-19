@@ -43,18 +43,14 @@ namespace Entities
 
                 _currentHealth = _currentHealth < 0 ? 0 : _currentHealth;
 
-                OnHealthChanged?.Invoke(_currentHealth);
-
                 if (_currentHealth >= _maxHealth)
                 {
                     _currentHealth = _maxHealth;
-
-                    //Not sure if we want the player to have a healthbar
-
-                    //HealthBar.ToggleHealthBar(false);
                 }
 
-                else if (_currentHealth <= 0)
+                OnHealthChanged?.Invoke(_currentHealth);
+
+                if (_currentHealth <= 0)
                 {
                     //Defeat scenario
                     DestroyEntity();
@@ -113,6 +109,9 @@ namespace Entities
 
             GameManager.Instance.OnGameOver.AddListener(OnGameOver);
             GameManager.Instance.OnGameClear.AddListener(OnGameOver);
+
+            //Add weapon model to models hand
+            SetWeaponModel();
         }
 
         protected override void Update()
@@ -180,6 +179,16 @@ namespace Entities
         {
             this.WeaponPrimarySO = weaponPrimarySO;
             WeaponPrimary = new(weaponPrimarySO, this);
+
+            if (!weaponPrimarySO.WeaponMeodelPrefab) return true;
+
+            //Change weapon model with new weapon
+            GameObject newWeaponModel = Instantiate(weaponPrimarySO.WeaponMeodelPrefab, handTr);
+            newWeaponModel.transform.localPosition = weaponModel.transform.localPosition;
+            newWeaponModel.transform.localRotation = weaponModel.transform.localRotation;
+
+            Destroy(weaponModel);
+            weaponModel = newWeaponModel;
 
             return true;
         }

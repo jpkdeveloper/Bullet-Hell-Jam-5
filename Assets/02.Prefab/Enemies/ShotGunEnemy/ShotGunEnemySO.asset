@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: ShotGunEnemySO
   m_EditorClassIdentifier: 
   <DefaultHealth>k__BackingField: 5
-  <DefaultMovementSpeed>k__BackingField: 1
+  <DefaultMovementSpeed>k__BackingField: 3
   <EnemyPrefab>k__BackingField: {fileID: -5093405336495791620, guid: 9312c137ba675c54386b409a15846ad9,
     type: 3}

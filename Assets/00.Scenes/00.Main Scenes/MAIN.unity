@@ -1288,7 +1288,7 @@ PrefabInstance:
     - target: {fileID: 8851838405748980609, guid: d954483fbe74a7640b97a7e676822594,
         type: 3}
       propertyPath: _CASmoothOffDuration
-      value: 1
+      value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: 8851838405748980609, guid: d954483fbe74a7640b97a7e676822594,
         type: 3}
@@ -2736,26 +2736,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 603263102046168834, guid: 7cb2037846d1f1a4b9fe0e5ea9774c40,
-        type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1910328473670518666, guid: 7cb2037846d1f1a4b9fe0e5ea9774c40,
-        type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1914603007556785093, guid: 7cb2037846d1f1a4b9fe0e5ea9774c40,
-        type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2172124337256471273, guid: 7cb2037846d1f1a4b9fe0e5ea9774c40,
-        type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: -564
-      objectReference: {fileID: 0}
     - target: {fileID: 2646795086409428520, guid: 7cb2037846d1f1a4b9fe0e5ea9774c40,
         type: 3}
       propertyPath: m_Name
@@ -2860,11 +2840,6 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5011019751768828496, guid: 7cb2037846d1f1a4b9fe0e5ea9774c40,
-        type: 3}
-      propertyPath: m_Icon
-      value: 
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

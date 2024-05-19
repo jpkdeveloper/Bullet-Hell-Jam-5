@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0fffb2185d197ec4397bd75ecc212c6c, type: 3}
   m_Name: BasicEnemySO
   m_EditorClassIdentifier: 
-  <DefaultHealth>k__BackingField: 5
-  <DefaultMovementSpeed>k__BackingField: 1
+  <DefaultHealth>k__BackingField: 6
+  <DefaultMovementSpeed>k__BackingField: 3
   <EnemyPrefab>k__BackingField: {fileID: 1589202529237190735, guid: 175e4c862d2ec2d409b7f94000ab54ea,
     type: 3}
