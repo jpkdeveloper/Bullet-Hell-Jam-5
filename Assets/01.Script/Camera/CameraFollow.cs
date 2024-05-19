@@ -35,8 +35,9 @@ public class CameraFollow : StaticInstance<CameraFollow>
         Vector3 directionToCursor = cursorPosition - target.transform.position;
         Vector3 targetPosition = target.transform.position + Vector3.ClampMagnitude(directionToCursor, MaxCameraDistance);
 
-        float distanceFromPlayer = Vector3.Distance(targetPosition, target.transform.position);
-        if (distanceFromPlayer > deadZoneDistance)
+        float targetDistanceFromPlayer = Vector3.Distance(targetPosition, target.transform.position);
+        float currentDistanceFromPlayer = Vector3.Distance(transform.position, targetPosition);
+        if (targetDistanceFromPlayer > deadZoneDistance || currentDistanceFromPlayer > deadZoneDistance)
         {
             float distanceFromTarget = Mathf.Min(Vector3.Distance(transform.position, targetPosition), MaxCameraDistance);
             if (distanceFromTarget > 0)
