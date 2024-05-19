@@ -15,21 +15,38 @@ public class GifScript : MonoBehaviour
 
     Material material;
 
+    float _time = 0f;
+
     private void Awake()
     {
         material = this.gameObject.GetComponent<Renderer>().material;
     }
 
+    private void Start()
+    {
+        Restart();
+    }
+
+    public void Restart()
+    {
+        _time = 0f;
+        this.gameObject.SetActive(true);
+    }
+
     void Update()
     {
         // get index of frame
-        int index = (int)(Time.time * framesPerSecond) % Frames.Length;
+        int index = (int)(_time * framesPerSecond) % Frames.Length;
         // check if the Texture array don't equal null
         if (Frames[index] != null)
         {
             // get Renderer of this gameobject
             material.mainTexture = Frames[index];
         }
+
+        _time += Time.deltaTime;
+
+        if(index == Frames.Length - 1) this.gameObject.SetActive(false);
     }
 
 }

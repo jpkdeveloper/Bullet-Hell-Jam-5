@@ -3,7 +3,6 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using Weapons;
-using static UnityEditor.Progress;
 
 public class RandomWeaponContent : RandomBoxContent
 {

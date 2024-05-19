@@ -58,6 +58,8 @@ public class RandomBoxItemButton : MonoBehaviour, IPointerEnterHandler, IPointer
     {
         this.enabled = true;
 
+        tr.localScale = Vector3.one;
+
         itemImage.sprite = item.ItemImage;
 
         itemButton.interactable = true;

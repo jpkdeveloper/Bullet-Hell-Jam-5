@@ -17,6 +17,10 @@ public class LevelManager : MonoBehaviour
     public bool IsFinalLevel { get => currentLevel == levels.Count - 1; }
 
     [Space(10f)]
+    [SerializeField] GifScript countDownObj;
+    public GifScript CountDownObj { get { return countDownObj; } }
+
+    [Space(10f)]
     [SerializeField] LevelDoorContent levelDoor;
 
     List<GameObject> additionalObj = new List<GameObject>();

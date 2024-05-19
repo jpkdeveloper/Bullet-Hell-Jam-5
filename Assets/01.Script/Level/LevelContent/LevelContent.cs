@@ -40,6 +40,15 @@ public class LevelContent : MonoBehaviour//Each level content
 
         //foreach(Transform wave in levelWaveObjects) wave.gameObject.SetActive(false);//Turn off all waves
 
+        StartCoroutine(DelayWave());
+    }
+
+    IEnumerator DelayWave()
+    {
+        levelManager.CountDownObj.Restart();
+
+        yield return new WaitUntil(() => levelManager.CountDownObj.gameObject.activeSelf == false);
+
         currentWave = 0;
         StartCurrentWave();
     }

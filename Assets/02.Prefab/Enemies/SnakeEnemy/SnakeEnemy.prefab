@@ -399,6 +399,10 @@ MonoBehaviour:
       m_Calls: []
   contentItems: {fileID: 11400000, guid: 21722471d66026945997af09e4e92cb2, type: 2}
   itemDropPercentage: 30
+  valuableItems:
+  - {fileID: 9156282005194411330, guid: 680d1ab35e32dac488b4d3054dc0e9f8, type: 3}
+  - {fileID: 8314565770687075771, guid: 1f768bb35dfc89142abff252a3d8e80f, type: 3}
+  valuableItemDropPercentage: 25
   EnemySOTest: {fileID: 0}
   attackDelay: 3
   delayAfterAttack: 3

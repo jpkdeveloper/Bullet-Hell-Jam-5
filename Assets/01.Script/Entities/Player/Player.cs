@@ -74,7 +74,7 @@ namespace Entities
         {
             if (!IsActive) return;
 
-            int changeAmount = maxHealth - _currentHealth;
+            int changeAmount = maxHealth - _maxHealth;
             _maxHealth = maxHealth;
 
             if (_maxHealth < 1)
@@ -149,6 +149,8 @@ namespace Entities
 
         public override bool Shoot(Vector3 pos)
         {
+            if (Time.timeScale < 0.1f) return false;
+
             if(WeaponPrimary.ShootWeapon(pos))
             {
                 return true;

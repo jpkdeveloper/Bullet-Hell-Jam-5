@@ -25,6 +25,10 @@ namespace Entities
         [SerializeField] ItemCreator contentItems;
         [SerializeField, Range(0f, 100f)] float itemDropPercentage = 30f;
 
+        [Space(5f)]
+        [SerializeField] List<GameObject> valuableItems;
+        [SerializeField, Range(0f, 100f)] float valuableItemDropPercentage = 5f;
+
         [Header("Scene Debug")]
         public EnemySO EnemySOTest;
 
@@ -142,7 +146,11 @@ namespace Entities
         {
             base.DestroyEntity();
 
-            if (contentItems)
+            if(Random.Range(0f, 100f) < valuableItemDropPercentage)
+            {
+                Instantiate(valuableItems[Random.Range(0, valuableItems.Count)],this.transform.position,Quaternion.identity);
+            }
+            else if (contentItems)
             {
                 if (Random.Range(0f, 100f) < itemDropPercentage)
                 {
