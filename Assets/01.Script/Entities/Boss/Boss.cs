@@ -119,9 +119,10 @@ namespace Entities
             root = SetUpBT();
         }
 
-        private void Update()
+        private new void Update()
         {
             if (!IsActive) return;
+            base.Update();
 
             UpdateBT();
         }
@@ -200,9 +201,11 @@ namespace Entities
         {
             nmAgent = GetComponent<NavMeshAgent>();
             target = GameObject.FindWithTag("Player").transform;
+            anim = GetComponentInChildren<Animator>();
+            anim.speed = 5f;
 
             BTNode _root = new BTSequence(new List<BTNode> {
-                new MoveToNewNode(nmAgent, target, turnSpeed),
+                new MoveToNewNode(nmAgent, target, turnSpeed, anim),
                 new UseBossNodeAbilitySequence(nmAgent.transform, target, turnSpeed),
             });
 
@@ -232,6 +235,7 @@ namespace Entities
         private NavMeshAgent nmAgent;
         private Transform target;
         private float rotationSpeed;
+        private Animator anim;
         private int nmAreaMask;
         private bool rotating;
         private bool moving;
@@ -242,11 +246,12 @@ namespace Entities
         private List<int> shuffledNodeIndices;
         private int currentShuffledNodeIdx;
 
-        public MoveToNewNode(NavMeshAgent nmAgent, Transform target, float rotationSpeed)
+        public MoveToNewNode(NavMeshAgent nmAgent, Transform target, float rotationSpeed, Animator anim)
         {
             this.nmAgent = nmAgent;
             this.target = target;
             this.rotationSpeed = rotationSpeed;
+            this.anim = anim;
 
             nmAreaMask = NavMesh.GetAreaFromName("Everything");
             rotating = false;
@@ -339,11 +344,15 @@ namespace Entities
             {
                 if (Vector3.Distance(curPos, currentNodeNavPos) > 0.05)
                 {
+                    anim.SetFloat("x", (Vector2.up * 1.5f).x);
+                    anim.SetFloat("y", (Vector2.up * 1.5f).y);
                     return NodeState.RUNNING;
                 }
                 else
                 {
                     // Reached new position, clear data
+                    anim.SetFloat("x", 0f);
+                    anim.SetFloat("y", 0f);
                     SetData("CurrentBossNode", BossManager.Instance.NodeLocations[shuffledNodeIndices[currentShuffledNodeIdx]]);
                     moving = false;
                     return NodeState.SUCCESS;
