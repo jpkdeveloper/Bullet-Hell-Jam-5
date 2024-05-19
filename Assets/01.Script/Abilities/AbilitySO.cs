@@ -68,8 +68,9 @@ namespace Abilities
     {
         [field: SerializeField] public HitLayer HitMask { get; private set; }
         [field: SerializeField] public CollisionLayer ColliderMask { get; private set; }
-        [field: SerializeField] public Attribute AttributeData { get; private set; }
+        [field: SerializeField] public AudioSource AudioSource { get; private set; }
         [field: SerializeField] public VFX VFXData { get; private set; }
+        [field: SerializeField] public Attribute AttributeData { get; private set; }
         [field: SerializeField] public Composition CompositionData { get; private set; }
         [field: SerializeField] public Incrementation IncrementData { get; private set; }
         [field: SerializeField] public Capacity CapacityData { get; private set; }

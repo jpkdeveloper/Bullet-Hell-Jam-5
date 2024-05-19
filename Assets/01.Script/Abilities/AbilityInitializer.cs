@@ -154,7 +154,13 @@ namespace Abilities
                 ApplyRotationWithForwardOffset(ref compositionData);
                 ApplySpreadRotationsThenAssign(ref compositionData, ref spreadData, ref castingData);
 
-                AudioManager.Instance.SpawnTestAudio(castingData.StartPoint);
+
+                if(ability.AbilitySO.AudioSource != null)
+                {
+                    var wrapper = AudioManager.Instance.RequestAudioSource(ability.AbilitySO.AudioSource);
+                    wrapper.Play(castingData.SourceTransform.position + castingData.SourceTransform.forward);
+
+                }
 
                 timeElapsed += incrementData.timeBetweenIncrements;
                 yield return new WaitForSeconds(incrementData.timeBetweenIncrements);

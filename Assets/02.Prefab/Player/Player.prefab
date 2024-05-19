@@ -386,7 +386,6 @@ GameObject:
   - component: {fileID: 2954152936324711946}
   - component: {fileID: 4924013388121192458}
   - component: {fileID: 6198376090274721130}
-  - component: {fileID: 555030248098298869}
   m_Layer: 12
   m_Name: Player
   m_TagString: Player
@@ -411,6 +410,7 @@ Transform:
   - {fileID: 5278087288575830034}
   - {fileID: 5162336185166637099}
   - {fileID: 8999202952414508748}
+  - {fileID: 1834400783511112503}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2954152936324711946
@@ -430,7 +430,7 @@ MonoBehaviour:
   anim: {fileID: 5162336185176442843}
   turnSpeed: 720
   animationSpeed: 25
-  deathParticles: {fileID: 0}
+  deathParticles: {fileID: 11400000, guid: 32ebc7415d4bf4f40b146ec96179bf08, type: 2}
   healthBar: {fileID: 5271199541952109835}
   healthText: {fileID: 3706285717087760638}
   healthBarRotConstraint: {fileID: 7882676309392531813}
@@ -441,7 +441,19 @@ MonoBehaviour:
   movementSpeed: 1
   OnHealthChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: CAEffectManager, Assembly-CSharp
+        m_MethodName: TurnOffCAEffectSmooth
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   OnEntityDestroyed:
     m_PersistentCalls:
       m_Calls: []
@@ -503,14 +515,6 @@ CapsuleCollider:
   m_Height: 2
   m_Direction: 1
   m_Center: {x: 0, y: 1, z: 0}
---- !u!81 &555030248098298869
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5453536753562813536}
-  m_Enabled: 1
 --- !u!1 &7724197332643173541
 GameObject:
   m_ObjectHideFlags: 0
@@ -865,6 +869,46 @@ RotationConstraint:
   m_Active: 1
   m_IsLocked: 0
   m_Sources: []
+--- !u!1 &8965841614211431939
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1834400783511112503}
+  - component: {fileID: 3500053665351503092}
+  m_Layer: 12
+  m_Name: AudioListener
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1834400783511112503
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8965841614211431939}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: 5, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7698466709345837716}
+  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
+--- !u!81 &3500053665351503092
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8965841614211431939}
+  m_Enabled: 1
 --- !u!1001 &2320489402119558575
 PrefabInstance:
   m_ObjectHideFlags: 0

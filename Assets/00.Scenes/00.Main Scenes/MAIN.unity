@@ -143,39 +143,9 @@ PrefabInstance:
       objectReference: {fileID: 2131253241}
     - target: {fileID: 2954152936324711946, guid: a49129062286d9f4d80d9e0be052f639,
         type: 3}
-      propertyPath: OnHealthChanged.m_PersistentCalls.m_Calls.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2954152936324711946, guid: a49129062286d9f4d80d9e0be052f639,
-        type: 3}
-      propertyPath: OnHealthChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2954152936324711946, guid: a49129062286d9f4d80d9e0be052f639,
-        type: 3}
       propertyPath: OnHealthChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1344907426}
-    - target: {fileID: 2954152936324711946, guid: a49129062286d9f4d80d9e0be052f639,
-        type: 3}
-      propertyPath: OnHealthChanged.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 2954152936324711946, guid: a49129062286d9f4d80d9e0be052f639,
-        type: 3}
-      propertyPath: OnHealthChanged.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: TurnOffCAEffectSmooth
-      objectReference: {fileID: 0}
-    - target: {fileID: 2954152936324711946, guid: a49129062286d9f4d80d9e0be052f639,
-        type: 3}
-      propertyPath: OnHealthChanged.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: CAEffectManager, Assembly-CSharp
-      objectReference: {fileID: 0}
-    - target: {fileID: 2954152936324711946, guid: a49129062286d9f4d80d9e0be052f639,
-        type: 3}
-      propertyPath: OnHealthChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
-      objectReference: {fileID: 0}
     - target: {fileID: 4023780054740311791, guid: a49129062286d9f4d80d9e0be052f639,
         type: 3}
       propertyPath: m_Data.m_SourceObjects.m_Item0.transform

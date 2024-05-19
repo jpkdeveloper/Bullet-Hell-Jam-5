@@ -22,6 +22,7 @@ namespace Audio
         public class AudioWrapper : MonoBehaviour
         {
             private bool isInitialized = false;
+            private bool isPlaying = false;
 
             private AudioSource audioSource;
 
@@ -45,33 +46,21 @@ namespace Audio
                 return audioSource.clip;
             }
 
-            public bool Play()
+            public void Play()
             {
-                if (gameObject.activeInHierarchy) return false;
-                gameObject.SetActive(true);
-                transform.position = Vector3.zero;
-
-                audioSource.Play();
-
-                return true;
+                Play(Vector3.zero);
             }
 
-            public bool Play(Vector3 position)
+            public void Play(Vector3 position)
             {
-                if (gameObject.activeInHierarchy) return false;
+                if (audioSource.isPlaying) return;
 
-                transform.position = position;
                 gameObject.SetActive(true);
-
-                audioSource.Play();
-
-                return true;
+                Instance.PlayClip(this, position);
             }
 
             public bool IsPlaying()
             {
-                if(!gameObject.activeInHierarchy) return false;
-
                 if(audioSource.isPlaying) return true;
                 
                 else
@@ -203,7 +192,7 @@ namespace Audio
             }
         }
 
-        public AudioWrapper RequestAudioClip(AudioSource audioClip)
+        public AudioWrapper RequestAudioSource(AudioSource audioClip)
         {
 
             if (!audioPools.ContainsKey(audioClip))
@@ -222,6 +211,28 @@ namespace Audio
             return result;
         }
 
+        public void PlayClip(AudioWrapper wrapper)
+        {
+            PlayClip(wrapper, Vector3.zero);
+        }
+
+        public void PlayClip(AudioWrapper wrapper, Vector3 pos)
+        {
+            foreach (var audioPosition in currentAudioPositions)
+            {
+                float distance = Vector3.Distance(pos, audioPosition.pos);
+
+                if (distance < SFXMuffleRange)
+                {
+                    return;
+                }
+            }
+
+            currentAudioPositions.Add((pos, Time.time));
+            wrapper.transform.position = pos;
+            wrapper.GetAudioSource().Play();
+        }
+
         public void ReturnAudioToPool(AudioWrapper wrapper)
         {
             if (!audioPools.ContainsKey(wrapper.GetAudioSource()))
@@ -233,34 +244,34 @@ namespace Audio
             currentDequeuedAudio.Remove(wrapper);
         }
 
-        public void SpawnTestAudio(Vector3 position)
-        {
+        //public void SpawnTestAudio(Vector3 position)
+        //{
 
-            foreach (var audioPosition in currentAudioPositions)
-            {
-                float distance = Vector3.Distance(position, audioPosition.pos);
+        //    foreach (var audioPosition in currentAudioPositions)
+        //    {
+        //        float distance = Vector3.Distance(position, audioPosition.pos);
 
-                if (distance < SFXMuffleRange)
-                {
-                    return;
-                }
-            }
+        //        if (distance < SFXMuffleRange)
+        //        {
+        //            return;
+        //        }
+        //    }
 
-            var source = RequestAudioClip(audioSourceTest);
+        //    var source = RequestAudioClip(audioSourceTest);
 
-            currentAudioPositions.Add((position, Time.time));
-            source.transform.position = position;
-            source.Play();
-        }
+        //    currentAudioPositions.Add((position, Time.time));
+        //    source.transform.position = position;
+        //    source.Play();
+        //}
 
-        [Button(enabledMode: EButtonEnableMode.Playmode)]
-        public void SpawnTestAudio()
-        {
-            var source = RequestAudioClip(audioSourceTest);
-            source.transform.position = Vector3.zero;
+        //[Button(enabledMode: EButtonEnableMode.Playmode)]
+        //public void SpawnTestAudio()
+        //{
+        //    var source = RequestAudioClip(audioSourceTest);
+        //    source.transform.position = Vector3.zero;
 
-            source.Play();
-        }
+        //    source.Play();
+        //}
 
         private void Update()
         {
