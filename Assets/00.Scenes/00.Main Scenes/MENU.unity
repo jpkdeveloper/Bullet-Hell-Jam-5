@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.18222931, g: 0.22793408, b: 0.30735555, a: 1}
+  m_IndirectSpecularColor: {r: 0, g: 0, b: 0, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -1563,6 +1563,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f67dab57df5ca5541a413c2526707b6e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  textToFade:
+  - {fileID: 2103942458}
+  - {fileID: 1303294417}
+  - {fileID: 883639659}
+  - {fileID: 612137170}
+  - {fileID: 1236632404}
+  fadeInDuration: 2
+  fadeOutDuration: 2
+  fadeWaitDuration: 0.5
+  minFade: 0.2
 --- !u!114 &2110850862
 MonoBehaviour:
   m_ObjectHideFlags: 0

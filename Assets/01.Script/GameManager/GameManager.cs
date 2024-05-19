@@ -5,6 +5,7 @@ using UnityEngine.Events;
 
 public enum GameState
 {
+    LOAD,
     PLAY,
     OVER,
     CLEAR,

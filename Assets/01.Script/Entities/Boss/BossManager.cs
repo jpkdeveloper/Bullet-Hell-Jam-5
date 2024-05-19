@@ -1,4 +1,5 @@
 using Abilities;
+using Audio;
 using NaughtyAttributes;
 using System;
 using System.Collections;
@@ -40,6 +41,8 @@ namespace Entities
             boss.gameObject.SetActive(true);
             IsActive = true;
 
+            AudioManager.Instance.ChangeBGMusicState(BGMusic.Boss);
+
             return true;
         }
 
@@ -60,6 +63,8 @@ namespace Entities
 
             //Maybe a better clean up method
             Destroy(CurrentBoss);
+
+            AudioManager.Instance.ChangeBGMusicState(BGMusic.Game);
 
             return true;
         }

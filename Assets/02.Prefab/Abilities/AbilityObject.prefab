@@ -179,7 +179,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ff75030f0838b9e43a453911e983d882, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  <ShadowMesh>k__BackingField: {fileID: 8314518186949084176}
+  <ShadowMesh>k__BackingField: {fileID: 2681839607421058772}
 --- !u!1001 &2944887145218126745
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -263,6 +263,12 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ad631bba03229da4e9e1d89d380b652c, type: 3}
+--- !u!23 &2681839607421058772 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 1002501340958592333, guid: ad631bba03229da4e9e1d89d380b652c,
+    type: 3}
+  m_PrefabInstance: {fileID: 2944887145218126745}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &8361435147922444538 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6689991379243049827, guid: ad631bba03229da4e9e1d89d380b652c,

@@ -1,3 +1,4 @@
+using Audio;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -37,6 +38,7 @@ public class GameOverUI : MonoBehaviour
     {
         ResetManager();
 
+        AudioManager.Instance.ChangeBGMusicState(BGMusic.MainMenu);
         SceneManager.LoadScene("MENU");
     }
 

@@ -8,7 +8,16 @@ using UnityEngine.UIElements;
 
 namespace Audio
 {
-    public class AudioManager : StaticInstance<AudioManager>
+    public enum BGMusic
+    {
+        None,
+        MainMenu,
+        Game,
+        Boss,
+    }
+
+
+    public class AudioManager : PersistentSingleton<AudioManager>
     {
         public class AudioWrapper : MonoBehaviour
         {
@@ -40,6 +49,19 @@ namespace Audio
             {
                 if (gameObject.activeInHierarchy) return false;
                 gameObject.SetActive(true);
+                transform.position = Vector3.zero;
+
+                audioSource.Play();
+
+                return true;
+            }
+
+            public bool Play(Vector3 position)
+            {
+                if (gameObject.activeInHierarchy) return false;
+
+                transform.position = position;
+                gameObject.SetActive(true);
 
                 audioSource.Play();
 
@@ -64,7 +86,15 @@ namespace Audio
         [SerializeField] private float SFXMuffleRange = 5;
         [SerializeField] private float SFXMuffleTime = 0.1f;
 
-        [SerializeField, Header("Background Audio")] private AudioSource BG_Source;
+        [SerializeField, Header("Background Audio")] private AudioSource bg_source;
+        [SerializeField] private AudioClip MainMenu_BG_Clip;
+        [SerializeField] private AudioClip Game_BG_Clip;
+        [SerializeField] private AudioClip Boss_BG_Clip;
+        [SerializeField, Range(0, 100)] private float BG_Max_Volume = 50;
+        [SerializeField, Range(0, 5)] private float BG_Fade_Time = 1;
+
+        private BGMusic bgMusicState = BGMusic.None;
+        private Coroutine currentTransitionRoutine;
 
 
         [SerializeField, Header("Pool")] int initalPoolSize = 100;
@@ -78,15 +108,77 @@ namespace Audio
         private List<(Vector3 pos, float time)> currentAudioPositions = new(50);
         private List<(Vector3 pos, float time)> audioPositionsToRemove = new(50);
 
-        private void Start()
+        protected override void Awake()
         {
+            base.Awake();
+
             foreach (AudioSource audioSource in SFX_Sources)
             {
                 CreateNewAudioPool(audioSource);
             }
 
-            Instantiate(BG_Source).Play();
+
+            bg_source.volume = 0;
             //BG_Source.Play();
+        }
+
+        public void ChangeBGMusicState(BGMusic bgMusic)
+        {
+            if (bgMusic == bgMusicState) return;
+
+            AudioClip nextClip = bgMusic switch
+            {
+                BGMusic.None => null,
+                BGMusic.MainMenu => MainMenu_BG_Clip,
+                BGMusic.Game => Game_BG_Clip,
+                BGMusic.Boss => Boss_BG_Clip,
+                _ => null
+            };
+
+            if(currentTransitionRoutine != null)
+            {
+                StopCoroutine(currentTransitionRoutine);
+            }
+
+            currentTransitionRoutine = StartCoroutine(TransitionMusicBG(nextClip));
+            
+        }
+
+        IEnumerator TransitionMusicBG(AudioClip newClip)
+        {
+            float elapsedTime = 0f;
+            float startVolume = bg_source.volume;
+
+            while (elapsedTime < BG_Fade_Time)
+            {
+                elapsedTime += Time.deltaTime;
+                bg_source.volume = Mathf.Lerp(startVolume, 0f, elapsedTime / BG_Fade_Time);
+                yield return null;
+            }
+
+            bg_source.volume = 0f;
+
+            if (newClip != null)
+            {
+
+                bg_source.clip = newClip;
+                bg_source.Play();
+
+                elapsedTime = 0f;
+
+                while (elapsedTime < BG_Fade_Time)
+                {
+                    elapsedTime += Time.deltaTime;
+                    bg_source.volume = Mathf.Lerp(0f, BG_Max_Volume/100f, elapsedTime / BG_Fade_Time);
+                    yield return null;
+                }
+
+                bg_source.volume = BG_Max_Volume / 100f;
+            }
+            else
+            {
+                bg_source.volume = BG_Max_Volume / 100f;
+            }
         }
 
         private void CreateNewAudioPool(AudioSource audioSource)
@@ -113,6 +205,7 @@ namespace Audio
 
         public AudioWrapper RequestAudioClip(AudioSource audioClip)
         {
+
             if (!audioPools.ContainsKey(audioClip))
             {
                 CreateNewAudioPool(audioClip);
