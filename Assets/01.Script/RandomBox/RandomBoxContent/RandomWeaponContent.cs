@@ -31,7 +31,7 @@ public class RandomWeaponContent : RandomBoxContent
 
         player = GameObject.FindWithTag("Player").GetComponent<Player>();
 
-        LevelManager.Instance.AddAditionalObj(weaponTr.gameObject);
+        LevelManager.Instance.AddAditionalObj(this.gameObject);
 
         base.Init();
     }

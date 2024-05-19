@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9315520afd08a2944997a713f43f07d2, type: 3}
   m_Name: RefuseToHealItem
   m_EditorClassIdentifier: 
-  itemImage: {fileID: 21300000, guid: 332b288626b143e4ebeee9149f2b7e98, type: 3}
+  itemImage: {fileID: 21300000, guid: 49f151a5fec82e5429f42c0c0eb6d932, type: 3}
   description: Heal if you refuse this chance
   healAmount: 1
   refuseUI: Heal +1
