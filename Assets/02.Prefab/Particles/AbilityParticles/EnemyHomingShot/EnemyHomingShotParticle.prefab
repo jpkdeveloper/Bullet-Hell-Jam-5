@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 8044940973565897266}
   - component: {fileID: 1817939693295388075}
   - component: {fileID: 3201447401799687222}
-  m_Layer: 29
+  m_Layer: 28
   m_Name: particleTrail
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4845,7 +4845,7 @@ GameObject:
   - component: {fileID: 2133655324483970124}
   - component: {fileID: 8537537692348187239}
   - component: {fileID: 6894535734198210181}
-  m_Layer: 29
+  m_Layer: 28
   m_Name: EnemyHomingShotParticle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6261,8 +6261,8 @@ ParticleSystem:
         m_NumAlphaKeys: 2
   UVModule:
     serializedVersion: 2
-    enabled: 0
-    mode: 0
+    enabled: 1
+    mode: 1
     timeMode: 0
     fps: 30
     frameOverTime:
@@ -6380,7 +6380,7 @@ ParticleSystem:
     uvChannelMask: -1
     rowMode: 1
     sprites:
-    - sprite: {fileID: 0}
+    - sprite: {fileID: 21300000, guid: fa9623de8fe9cc54ea799530234089e9, type: 3}
     flipU: 0
     flipV: 0
   VelocityModule:

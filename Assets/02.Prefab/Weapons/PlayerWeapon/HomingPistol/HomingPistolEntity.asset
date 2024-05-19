@@ -16,7 +16,7 @@ MonoBehaviour:
   <ColliderMask>k__BackingField: 22
   <AttributeData>k__BackingField:
     <Duration>k__BackingField: 4
-    <Damage>k__BackingField: 1
+    <Damage>k__BackingField: 3
     <Cooldown>k__BackingField: 0.8
   <VFXData>k__BackingField:
     <ParticlePrimary>k__BackingField: {fileID: 11400000, guid: d8906ff15088ea14b96c716eb1533ffd,
