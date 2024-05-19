@@ -63,12 +63,12 @@ namespace Modifications
             [field: InfoBox("Values Per StatModifier", EInfoBoxType.Normal)] 
             [field: SerializeField, Header("Flat Increased Values"), Range(1, 100), ]
             public int Health { get; private set; } = 1;
-            [field: SerializeField, Range(1, 100)] public int MovementSpeed { get; private set; } = 1;
             [field: SerializeField, Range(1, 100)] public int Damage { get; private set; } = 1;
 
 
             [field: SerializeField, Header("Percent Increased Values"), Range(1, 100)]
             public float CooldownReduction { get; private set; } = 1;
+            [field: SerializeField, Range(1, 100)] public float MovementSpeed { get; private set; } = 1;
             [field: SerializeField, Range(1f, 100)] public float AbilitySpeed { get; private set; } = 1;
             [field: SerializeField, Range(1f, 100)] public float AbilitySize { get; private set; } = 1;
         }
