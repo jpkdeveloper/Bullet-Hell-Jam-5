@@ -2713,6 +2713,23 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4172634100033024447, guid: a84da31cdaff4f7468ad5462490ddfbd,
+        type: 3}
+      propertyPath: <AvailableBosses>k__BackingField.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4172634100033024447, guid: a84da31cdaff4f7468ad5462490ddfbd,
+        type: 3}
+      propertyPath: <AvailableBosses>k__BackingField.Array.data[1]
+      value: 
+      objectReference: {fileID: 11400000, guid: c98699e1b1f16274cb6db72dabe2201e,
+        type: 2}
+    - target: {fileID: 4172634100033024447, guid: a84da31cdaff4f7468ad5462490ddfbd,
+        type: 3}
+      propertyPath: <AvailableBosses>k__BackingField.Array.data[2]
+      value: 
+      objectReference: {fileID: 11400000, guid: c98699e1b1f16274cb6db72dabe2201e,
+        type: 2}
     - target: {fileID: 5539561233273714623, guid: a84da31cdaff4f7468ad5462490ddfbd,
         type: 3}
       propertyPath: m_Name

@@ -1,7 +1,6 @@
 using Modifications;
 using System.Collections;
 using System.Collections.Generic;
-using UnityEditor.PackageManager.UI;
 using UnityEngine;
 
 public class LevelDoorContent : RandomBoxContent//Level door is part of random box system
