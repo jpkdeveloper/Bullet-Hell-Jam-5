@@ -83,10 +83,10 @@ MonoBehaviour:
     m_Bits: 64
   target: {fileID: 0}
   mainCamera: {fileID: 8095535359735492676}
-  MaxCameraDistance: 7
-  deadZoneDistance: 5
-  minSpeed: 0.3
-  maxSpeed: 1
+  MaxCameraDistance: 8
+  deadZoneDistance: 3
+  minSpeed: 0.8
+  maxSpeed: 1.25
   <AimLook>k__BackingField: {fileID: 5694761328196904654}
 --- !u!1 &5816929251224735834
 GameObject:

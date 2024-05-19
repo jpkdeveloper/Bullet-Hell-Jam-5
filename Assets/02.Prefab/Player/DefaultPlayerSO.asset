@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: DefaultPlayerSO
   m_EditorClassIdentifier: 
   <DefaultHealth>k__BackingField: 5
-  <DefaultMovementSpeed>k__BackingField: 10
+  <DefaultMovementSpeed>k__BackingField: 6

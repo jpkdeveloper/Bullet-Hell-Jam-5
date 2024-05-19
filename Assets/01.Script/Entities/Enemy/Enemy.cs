@@ -1,6 +1,7 @@
 using Abilities;
 using BehaviorTree;
 using Modifications;
+using Particles;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -13,9 +14,6 @@ namespace Entities
     public class Enemy : Entity<EnemySO> , IBTMachine//Using Behavior Tree AI
     {
         public EnemySO EnemySO => (EnemySO)EntitySO;
-
-        [SerializeField, Header("Health UI")] HealthBar healthBar;
-        [SerializeField] private RotationConstraint healthBarRotConstraint;
 
         //Data for Behavior Tree AI
         Dictionary<string, object> _dataBT = new Dictionary<string, object>();
@@ -41,21 +39,26 @@ namespace Entities
                 if (_currentHealth >= _maxHealth)
                 {
                     _currentHealth = _maxHealth;
-                    healthBar.ToggleHealthBar(false);
+                    healthText.text = _currentHealth.ToString();
+                    //healthBar.ToggleHealthBar(false);
                 }
 
                 else if (_currentHealth <= 0)
                 {
                     //EnemyManager.Instance.ReturnEnemyToPool(this);
+                    var system = ParticleManager.Instance.RequestParticleSystem(deathParticles);
+                    system.SetOrientation(transform.position, transform.rotation);
+                    system.Activate();
                     DestroyEntity();
                 }
 
                 else
                 {
-                    healthBar.ToggleHealthBar(true);
+                    healthText.text = _currentHealth.ToString();
+                    //healthBar.ToggleHealthBar(true);
                 }
 
-                healthBar.SetHealthBarValue(_currentHealth, _maxHealth);
+                //healthBar.SetHealthBarValue(_currentHealth, _maxHealth);
             }
 
             get
@@ -79,30 +82,24 @@ namespace Entities
             if (_currentHealth >= _maxHealth)
             {
                 _currentHealth = _maxHealth;
+                healthText.text = _currentHealth.ToString();
 
-                healthBar.ToggleHealthBar(false);
+                //healthBar.ToggleHealthBar(false);
             }
 
             else
             {
-                healthBar.ToggleHealthBar(true);
+                healthText.text = _currentHealth.ToString();
+                //healthBar.ToggleHealthBar(true);
             }
 
-           healthBar.SetHealthBarValue(_currentHealth, _maxHealth);
+           //healthBar.SetHealthBarValue(_currentHealth, _maxHealth);
 
         }
 
         protected override void Start()
         {
-            ConstraintSource source = new ConstraintSource
-            {
-                sourceTransform = EnemyManager.Instance.transform,
-                weight = 1,
-            };
-
-            healthBarRotConstraint.weight = 1;
-            healthBarRotConstraint.AddSource(source);
-            healthBarRotConstraint.constraintActive = true;
+            base.Start();
 
             if (EnemySOTest != null)
             {
@@ -113,16 +110,13 @@ namespace Entities
 
         }
 
-        private void Update()
+        protected override void Update()
         {
+            base.Update();
+
             if(!IsActive) return;
 
             UpdateBT();
-        }
-
-        protected override void SetMovementSpeed(int movementSpeed)
-        {
-            //ToDo
         }
 
         public override bool Shoot(Vector3 pos)

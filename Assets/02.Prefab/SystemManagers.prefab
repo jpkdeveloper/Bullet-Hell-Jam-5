@@ -463,7 +463,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f1f6e4e3c72bcb441937b91d1442f1c5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  SFX_Sources: []
+  SFX_Sources:
+  - {fileID: 7979767179307744419, guid: b725144a7e10f2046ad324273a844917, type: 3}
+  SFXMuffleRange: 5
+  SFXMuffleTime: 0.1
   BG_Source: {fileID: 7979767179307744419, guid: beb42d56e7a83374689c7d0f8823e331,
     type: 3}
   initalPoolSize: 100
@@ -565,12 +568,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <PlayerStatConstraints>k__BackingField:
-    <Health>k__BackingField: {x: 1, y: 559}
-    <MovementSpeed>k__BackingField: {x: 5, y: 13}
-    <Damage>k__BackingField: {x: 2, y: 10}
-    <Cooldown>k__BackingField: {x: 1, y: 23.997797}
-    <AbilitySpeed>k__BackingField: {x: 1, y: 35}
-    <AbilitySize>k__BackingField: {x: 0.25, y: 3.7370145}
+    <Health>k__BackingField: {x: 1, y: 20}
+    <Damage>k__BackingField: {x: 1, y: 10}
+    <MovementSpeed>k__BackingField: {x: 1, y: 20}
+    <Cooldown>k__BackingField: {x: 0.1, y: 10}
+    <AbilitySpeed>k__BackingField: {x: 0.1, y: 20}
+    <AbilitySize>k__BackingField: {x: 0.25, y: 5}
   <PlayerModifierValues>k__BackingField:
     <Health>k__BackingField: 1
     <MovementSpeed>k__BackingField: 1
@@ -580,11 +583,11 @@ MonoBehaviour:
     <AbilitySize>k__BackingField: 1
   <EnemyStatConstraints>k__BackingField:
     <Health>k__BackingField: {x: 1, y: 959}
+    <Damage>k__BackingField: {x: 1, y: 1}
     <MovementSpeed>k__BackingField: {x: 1, y: 5}
-    <Damage>k__BackingField: {x: 1, y: 4}
-    <Cooldown>k__BackingField: {x: 1, y: 14.4153805}
-    <AbilitySpeed>k__BackingField: {x: 1, y: 20}
-    <AbilitySize>k__BackingField: {x: 0.25, y: 1.2240262}
+    <Cooldown>k__BackingField: {x: 1, y: 5}
+    <AbilitySpeed>k__BackingField: {x: 1, y: 30}
+    <AbilitySize>k__BackingField: {x: 0.25, y: 5}
   <EnemyModifierValues>k__BackingField:
     <Health>k__BackingField: 1
     <MovementSpeed>k__BackingField: 1
@@ -884,6 +887,50 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 04a34841fa669f848b66d1d7af7c594d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &5054721889029771180
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4365085585140603776}
+  - component: {fileID: 4715094214617776557}
+  m_Layer: 0
+  m_Name: TextConstraint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4365085585140603776
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5054721889029771180}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.35355338, y: 0.35355338, z: -0.1464466, w: 0.8535535}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0, y: 0, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 427945903247837686}
+  m_LocalEulerAnglesHint: {x: 45, y: 45, z: 0}
+--- !u!114 &4715094214617776557
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5054721889029771180}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13b3cf35aaa70cf4889ac4648c8cffd2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &5535154070580513673
 GameObject:
   m_ObjectHideFlags: 0
@@ -1039,6 +1086,7 @@ Transform:
   - {fileID: 7745361709459033834}
   - {fileID: 1629321289201727400}
   - {fileID: 634649583667513770}
+  - {fileID: 4365085585140603776}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6181234354045797100

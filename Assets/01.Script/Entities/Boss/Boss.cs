@@ -14,9 +14,6 @@ namespace Entities
     {
         public BossSO BossSO => (BossSO)EntitySO;
 
-        [SerializeField, Header("Health UI")] HealthBar healthBar;
-        [SerializeField] private RotationConstraint healthBarRotConstraint;
-
         [field: Header("Boss Abilities")]
         [field: SerializeField] public List<AbilityPrimarySO> DefaultAbilitiesSOList { get; private set; }
         private Dictionary<AbilityPrimarySO, AbilityPrimary> bossAbilityMap = new();
@@ -42,7 +39,8 @@ namespace Entities
                 if (_currentHealth >= _maxHealth)
                 {
                     _currentHealth = _maxHealth;
-                    healthBar.ToggleHealthBar(false);
+                    healthText.text = _currentHealth.ToString();
+                    //healthBar.ToggleHealthBar(false);
                 }
 
                 else if (_currentHealth <= 0)
@@ -53,10 +51,11 @@ namespace Entities
 
                 else
                 {
-                    healthBar.ToggleHealthBar(true);
+                    healthText.text = _currentHealth.ToString();
+                    //healthBar.ToggleHealthBar(true);
                 }
 
-                healthBar.SetHealthBarValue(_currentHealth, _maxHealth);
+                //healthBar.SetHealthBarValue(_currentHealth, _maxHealth);
             }
 
             get
@@ -80,16 +79,17 @@ namespace Entities
             if (_currentHealth >= _maxHealth)
             {
                 _currentHealth = _maxHealth;
-
-                healthBar.ToggleHealthBar(false);
+                healthText.text = _currentHealth.ToString();
+                //healthBar.ToggleHealthBar(false);
             }
 
             else
             {
-                healthBar.ToggleHealthBar(true);
+                healthText.text = _currentHealth.ToString();
+                //healthBar.ToggleHealthBar(true);
             }
 
-            healthBar.SetHealthBarValue(_currentHealth, _maxHealth);
+            //healthBar.SetHealthBarValue(_currentHealth, _maxHealth);
 
         }
 
@@ -123,11 +123,6 @@ namespace Entities
             if (!IsActive) return;
 
             UpdateBT();
-        }
-
-        protected override void SetMovementSpeed(int movementSpeed)
-        {
-            //ToDo
         }
 
         public void AssignBoss(BossSO enemySO)
@@ -217,7 +212,7 @@ namespace Entities
 
             return _root;
         }
-
+        //
     }
     #region BT Node for Boss
     public static class ListExt

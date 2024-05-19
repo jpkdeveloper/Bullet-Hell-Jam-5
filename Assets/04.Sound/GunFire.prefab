@@ -44,13 +44,13 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 8300000, guid: e5f0a762c652f4065a1238d2febd38c6, type: 3}
   m_PlayOnAwake: 0
-  m_Volume: 0.244
+  m_Volume: 0.15
   m_Pitch: 0.82
   Loop: 0
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
-  Priority: 80
+  Priority: 50
   DopplerLevel: 1
   MinDistance: 10
   MaxDistance: 50

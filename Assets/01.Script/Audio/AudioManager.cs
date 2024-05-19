@@ -4,7 +4,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
-using static Unity.VisualScripting.Member;
+using UnityEngine.UIElements;
 
 namespace Audio
 {
@@ -61,7 +61,11 @@ namespace Audio
         }
 
         [SerializeField, Header("SFX Audio")] private List<AudioSource> SFX_Sources;
+        [SerializeField] private float SFXMuffleRange = 5;
+        [SerializeField] private float SFXMuffleTime = 0.1f;
+
         [SerializeField, Header("Background Audio")] private AudioSource BG_Source;
+
 
         [SerializeField, Header("Pool")] int initalPoolSize = 100;
         [SerializeField] int poolExtension = 25;
@@ -69,8 +73,10 @@ namespace Audio
         [SerializeField] private AudioSource audioSourceTest;
 
         private Dictionary<AudioSource, Queue<AudioWrapper>> audioPools = new();
-        private HashSet<AudioWrapper> currentActiveAudio = new(50);
+        private HashSet<AudioWrapper> currentDequeuedAudio = new(50);
         private List<AudioWrapper> audioToRemove = new(50);
+        private List<(Vector3 pos, float time)> currentAudioPositions = new(50);
+        private List<(Vector3 pos, float time)> audioPositionsToRemove = new(50);
 
         private void Start()
         {
@@ -118,7 +124,7 @@ namespace Audio
                 result = audioPools[audioClip].Dequeue();
             }
 
-            currentActiveAudio.Add(result);
+            currentDequeuedAudio.Add(result);
 
             return result;
         }
@@ -131,14 +137,26 @@ namespace Audio
             }
 
             audioPools[wrapper.GetAudioSource()].Enqueue(wrapper);
-            currentActiveAudio.Remove(wrapper);
+            currentDequeuedAudio.Remove(wrapper);
         }
 
         public void SpawnTestAudio(Vector3 position)
         {
-            var source = RequestAudioClip(audioSourceTest);
-            source.transform.position = position;
 
+            foreach (var audioPosition in currentAudioPositions)
+            {
+                float distance = Vector3.Distance(position, audioPosition.pos);
+
+                if (distance < SFXMuffleRange)
+                {
+                    return;
+                }
+            }
+
+            var source = RequestAudioClip(audioSourceTest);
+
+            currentAudioPositions.Add((position, Time.time));
+            source.transform.position = position;
             source.Play();
         }
 
@@ -155,8 +173,23 @@ namespace Audio
         {
 
             audioToRemove.Clear();
+            audioPositionsToRemove.Clear();
 
-            foreach(AudioWrapper audioWrapper in currentActiveAudio)
+            foreach (var currentAudio in currentAudioPositions)
+            {
+
+                if (Time.time - currentAudio.time >= SFXMuffleTime)
+                {
+                    audioPositionsToRemove.Add(currentAudio);
+                }
+            }
+
+            for (int i = audioPositionsToRemove.Count - 1; i >= 0; i--)
+            {
+                currentAudioPositions.Remove(audioPositionsToRemove[i]);
+            }
+
+            foreach (AudioWrapper audioWrapper in currentDequeuedAudio)
             {
                 if(!audioWrapper.IsPlaying())
                 {

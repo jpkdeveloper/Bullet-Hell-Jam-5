@@ -4,9 +4,8 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using Weapons;
-using static UnityEngine.EventSystems.EventTrigger;
 
-//script made by ryan soohoo :-)
+//script made by ryan soohoo :-)bas
 
 namespace Entities
 {
@@ -16,13 +15,13 @@ namespace Entities
         [SerializeField, Header("Player Profile")] private PlayerSO playerSO;
 
         [SerializeField, Header("Player Components")] private Rigidbody rigidBody;
-        [SerializeField] public Transform model;
-        [SerializeField] public Transform headAim;
-        [SerializeField] private Animator anim;
+
+        [Header("Camera Components")]
         [SerializeField] private CameraFollow camFollow;
-        [SerializeField] private float speed = 5;
-        [SerializeField] private float turnSpeed = 360;
         [SerializeField] private Vector3 dirToMouse;
+
+        [Header("Controller Components")]
+        [SerializeField, Range(1, 20)] private float inputSmoothing = 8f;
 
         private Vector3 raw_input;
         private Vector3 calculated_input;
@@ -31,7 +30,6 @@ namespace Entities
         private Camera mainCamera;
 
         [SerializeField] private LayerMask groundMask;
-
 
         public PlayerSO PlayerSO => (PlayerSO)EntitySO;
         public override int CurrentHealth
@@ -117,10 +115,11 @@ namespace Entities
             GameManager.Instance.OnGameClear.AddListener(OnGameOver);
         }
 
-        private void Update()
+        protected override void Update()
         {
             GatherInput();
             Look();
+
             world_input = model.transform.InverseTransformDirection(calculated_input.ToIso()).normalized * 2f;
             anim.SetFloat("x", world_input.x);
             anim.SetFloat("y", world_input.z);
@@ -141,12 +140,12 @@ namespace Entities
             raw_input = new Vector3(Input.GetAxisRaw("Horizontal"), 0, Input.GetAxisRaw("Vertical"));
             raw_input.Normalize();
 
-            calculated_input = Vector3.Lerp(raw_input, calculated_input, 8 * Time.deltaTime);
+            calculated_input = Vector3.Lerp(raw_input, calculated_input, inputSmoothing * Time.deltaTime);
         }
 
         private void Move()
         {
-            rigidBody.MovePosition(rigidBody.position + raw_input.ToIso() * speed * Time.deltaTime);
+            rigidBody.MovePosition(rigidBody.position + raw_input.ToIso() * movementSpeed * Time.deltaTime);
         }
 
         public override bool Shoot(Vector3 pos)
@@ -183,12 +182,6 @@ namespace Entities
             WeaponPrimary = new(weaponPrimarySO, this);
 
             return true;
-        }
-
-        protected override void SetMovementSpeed(int movementSpeed)
-        {
-            //Todo
-            this.speed = movementSpeed;
         }
 
         public override void UpdateEntityStats()

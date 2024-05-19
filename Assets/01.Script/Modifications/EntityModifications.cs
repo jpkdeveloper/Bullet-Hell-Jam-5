@@ -40,15 +40,15 @@ namespace Modifications
             public Vector2Int Health { get; private set; } = new(1,1);
 
             [field: SerializeField, MinMaxSlider(1, 20)]
-            public Vector2Int MovementSpeed { get; private set; } = new(1, 1);
+            public Vector2Int Damage { get; private set; } = new(1, 1);
 
             [field: SerializeField, MinMaxSlider(1, 20)]
-            public Vector2Int Damage { get; private set; } = new(1, 1);
+            public Vector2 MovementSpeed { get; private set; } = new(1, 1);
 
             [field: SerializeField, MinMaxSlider(0.1f, 120)]
             public Vector2 Cooldown { get; private set; } = new(1, 1);
 
-            [field: SerializeField, MinMaxSlider(1, 35)]
+            [field: SerializeField, MinMaxSlider(0.1f, 35)]
             public Vector2 AbilitySpeed { get; private set; } = new(1, 1);
 
             [field: SerializeField, MinMaxSlider(0.25f, 10)]
@@ -215,7 +215,7 @@ namespace Modifications
             return ClampValue(modifiedValue, relativeData.Constraints.Health.x, relativeData.Constraints.Health.y);
         }
 
-        public int GetMovementModified(EntitySO entitySO)
+        public float GetMovementModified(EntitySO entitySO)
         {
             var relativeData = GetRelativeEntityData(entitySO);
 
@@ -225,7 +225,7 @@ namespace Modifications
                 upgrades += statModifier.Value;
             }
 
-            int modifiedValue = (upgrades * relativeData.ModValues.MovementSpeed) + entitySO.DefaultMovementSpeed;
+            float modifiedValue = entitySO.DefaultMovementSpeed * (1 + (upgrades * relativeData.ModValues.AbilitySpeed / 100));
             return ClampValue(modifiedValue, relativeData.Constraints.MovementSpeed.x, relativeData.Constraints.MovementSpeed.y);
         }
 
@@ -254,7 +254,7 @@ namespace Modifications
             }
 
             float modifiedValue = (1 - (upgrades * (relativeData.ModValues.CooldownReduction / 100))) * abilitySO.AttributeData.Cooldown;
-            return modifiedValue;
+            return ClampValue(modifiedValue, relativeData.Constraints.Cooldown.x, relativeData.Constraints.Cooldown.y);
         }
 
         public float GetAbilitySpeedModified(EntitySO entitySO, AbilitySO abilitySO)

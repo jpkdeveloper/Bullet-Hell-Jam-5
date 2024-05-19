@@ -6,6 +6,9 @@ using UnityEngine;
 using Abilities;
 using Weapons;
 using UnityEngine.Events;
+using UnityEngine.Animations;
+using TMPro;
+using Particles;
 
 public interface IEntity : IDamagable
 {
@@ -46,6 +49,18 @@ namespace Entities
         public virtual Guid TargetID { get; protected set; }
         public bool IsActive { get; protected set; } = false;
 
+        [Header("Model & Animation")]
+        [SerializeField] protected Transform model;
+        [SerializeField] protected Transform headAim;
+        [SerializeField] protected Animator anim;
+        [SerializeField] protected float turnSpeed = 360;
+        [SerializeField, Range(1, 100)] protected float animationSpeed = 50;
+        [SerializeField] protected ParticleSO deathParticles;
+
+        [SerializeField, Header("Health UI")] protected HealthBar healthBar;
+        [SerializeField] protected TMP_Text healthText;
+        [SerializeField] protected RotationConstraint healthBarRotConstraint;
+
         [field: SerializeField, Header("Entity Weapon")] public WeaponPrimarySO WeaponPrimarySO { get; protected set; }
         public WeaponPrimary WeaponPrimary { get; protected set; }
 
@@ -54,15 +69,36 @@ namespace Entities
         [SerializeField, ReadOnly, Header("MaxStats")] protected int _maxHealth = 0;
         public int MaxHealth { get => _maxHealth; }
 
-        [SerializeField, ReadOnly] protected int _maxMovementSpeed = 0;
+        [SerializeField, ReadOnly] protected float movementSpeed = 1;
 
         [Header("Entity Events")]
         public UnityEvent<int> OnHealthChanged;
 
         public abstract int CurrentHealth { get; set; }
-        protected virtual void Start() { }
+
+        protected virtual void Start()
+        {
+            ConstraintSource source = new ConstraintSource
+            {
+                sourceTransform = TextConstraint.Instance.transform,
+                weight = 1,
+            };
+
+            healthBarRotConstraint.weight = 1;
+            healthBarRotConstraint.AddSource(source);
+            healthBarRotConstraint.constraintActive = true;
+
+        }
+
+        protected void SetMovementSpeed(float movementSpeed)
+        {
+            if (movementSpeed < 1) movementSpeed = 1;
+
+            this.movementSpeed = movementSpeed;
+            anim.speed = movementSpeed * (animationSpeed / 100.0f);
+        }
+
         protected abstract void SetMaxHealth(int maxHealth);
-        protected abstract void SetMovementSpeed(int movementSpeed);
         public abstract void UpdateEntityStats();
 
         public abstract bool Shoot(Vector3 pos);
@@ -79,9 +115,14 @@ namespace Entities
             CurrentHealth = _maxHealth;
         }
 
+        private void OnValidate()
+        {
+            anim.speed = movementSpeed * (animationSpeed / 100.0f);
+        }
+
         #region Destroy Setting
         [HideInInspector] public UnityEvent OnEntityDestroyed;
-        
+
         protected virtual void DestroyEntity()
         {
             //Call OnDestroyed Events and remove all event listeners
@@ -89,6 +130,16 @@ namespace Entities
             OnEntityDestroyed.RemoveAllListeners();
         }
 
+
         #endregion Destroy Setting
+
+
+        protected virtual void Update()
+        {
+            //float world_input = model.transform.InverseTransformDirection(calculated_input.ToIso()).normalized * 2f;
+            //anim.SetFloat("x", world_input.x);
+            //anim.SetFloat("y", world_input.z);
+        }
     }
 }
+    
