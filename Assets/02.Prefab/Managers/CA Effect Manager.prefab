@@ -70,3 +70,28 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   _CAEffectDuration: 0.5
+  _CASmoothOffCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: -2.2665274
+      outSlope: -2.2665274
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.027213126
+    - serializedVersion: 3
+      time: 0.9992241
+      value: 0.006608944
+      inSlope: -0.023297029
+      outSlope: -0.023297029
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.042478632
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  _CASmoothOffDuration: 0.8
