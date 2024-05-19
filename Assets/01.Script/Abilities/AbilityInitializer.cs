@@ -154,7 +154,7 @@ namespace Abilities
                 ApplyRotationWithForwardOffset(ref compositionData);
                 ApplySpreadRotationsThenAssign(ref compositionData, ref spreadData, ref castingData);
 
-                AudioManager.Instance.SpawnTestAudio(compositionData.offsetPosition);
+                AudioManager.Instance.SpawnTestAudio(castingData.StartPoint);
 
                 timeElapsed += incrementData.timeBetweenIncrements;
                 yield return new WaitForSeconds(incrementData.timeBetweenIncrements);
