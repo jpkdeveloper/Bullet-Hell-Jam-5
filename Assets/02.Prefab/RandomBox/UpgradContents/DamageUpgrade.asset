@@ -12,14 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3c89285d0a2a30a4699fd72b1e509aab, type: 3}
   m_Name: DamageUpgrade
   m_EditorClassIdentifier: 
-  ChoiceDescription: Chance to get Damage upgrade
-  SuccessDescription: Increase Player Damage
+  ChoiceDescription: Gamble to get Damage upgrade
+  SuccessDescription: Increase Player Damage (+1)
   SuccessStats:
   - <EntityType>k__BackingField: 0
     <StatModType>k__BackingField: 2
-    <Value>k__BackingField: 2
-  FailureDescription: Decrease Player Damage
+    <Value>k__BackingField: 1
+  FailureDescription: Increase Enemy Health (+15)
   FailureStats:
-  - <EntityType>k__BackingField: 0
-    <StatModType>k__BackingField: 2
-    <Value>k__BackingField: -2
+  - <EntityType>k__BackingField: 1
+    <StatModType>k__BackingField: 0
+    <Value>k__BackingField: 1

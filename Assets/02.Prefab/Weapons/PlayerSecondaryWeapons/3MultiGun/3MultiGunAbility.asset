@@ -14,15 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <HitMask>k__BackingField: 18
   <ColliderMask>k__BackingField: 22
-  <AttributeData>k__BackingField:
-    <Duration>k__BackingField: 10
-    <Damage>k__BackingField: 2
-    <Cooldown>k__BackingField: 1
+  <AudioSource>k__BackingField: {fileID: 0}
   <VFXData>k__BackingField:
     <ParticlePrimary>k__BackingField: {fileID: 11400000, guid: d8906ff15088ea14b96c716eb1533ffd,
       type: 2}
     <ParticleHit>k__BackingField: {fileID: 11400000, guid: fa02773a36c55f7418276b5a2e5246b0,
       type: 2}
+  <AttributeData>k__BackingField:
+    <Duration>k__BackingField: 10
+    <Damage>k__BackingField: 4
+    <Cooldown>k__BackingField: 0.6
   <CompositionData>k__BackingField:
     relativeStartLocation: 0
     <LocalCoordinates>k__BackingField: 1

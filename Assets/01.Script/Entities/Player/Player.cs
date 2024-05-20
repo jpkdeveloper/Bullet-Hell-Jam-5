@@ -171,9 +171,12 @@ namespace Entities
         {
             if (Time.timeScale < 0.1f) return false;
 
-            if(WeaponSecondary != null && WeaponSecondary.ShootWeapon(pos))
+            if(WeaponSecondary != null)
             {
-                return true;
+                if( WeaponSecondary.ShootWeapon(pos))
+                {
+                    return true;
+                }
             }
 
             else if(WeaponPrimary.ShootWeapon(pos))
@@ -186,25 +189,44 @@ namespace Entities
 
         public void DiscardSecondary()
         {
+            WeaponSecondary = null;
             ChangeWeapon(WeaponPrimarySO);
         }
 
 
         public bool ChangeWeapon(WeaponPrimarySO weaponSO)
         {
+
+            if (weaponSO is WeaponSecondarySO secondarySO)
+            {
+                WeaponSecondary = new(secondarySO, this);
+            }
+
+            else
+            {
+                WeaponPrimary = new(weaponSO, this);
+            }
+
             WeaponPrimary = new(weaponSO, this);
 
             if (!weaponSO.WeaponMeodelPrefab) return true;
 
+            ChangeWeaponModel(weaponSO);
+
+            return true;
+        }
+
+        protected void ChangeWeaponModel(WeaponPrimarySO weaponSO)
+        {
             //Change weapon model with new weapon
             GameObject newWeaponModel = Instantiate(weaponSO.WeaponMeodelPrefab, handTr);
             newWeaponModel.transform.localPosition = weaponModel.transform.localPosition;
             newWeaponModel.transform.localRotation = weaponModel.transform.localRotation;
 
+            weaponModel.AddComponent(typeof(Rigidbody));
+
             Destroy(weaponModel);
             weaponModel = newWeaponModel;
-
-            return true;
         }
 
         protected override void SetWeaponModel()
@@ -225,16 +247,15 @@ namespace Entities
                 var weaponSO = WeaponSecondary.WeaponSecondarySO;
 
                 weaponModel = Instantiate(weaponSO.WeaponMeodelPrefab, handTr);
-                weaponModel.transform.localPosition = weaponLocalPos;
-                weaponModel.transform.localRotation = Quaternion.Euler(weaponLocalRot);
             }
 
             else
             {
                 weaponModel = Instantiate(WeaponPrimarySO.WeaponMeodelPrefab, handTr);
-                weaponModel.transform.localPosition = weaponLocalPos;
-                weaponModel.transform.localRotation = Quaternion.Euler(weaponLocalRot);
             }
+
+            weaponModel.transform.localPosition = weaponLocalPos;
+            weaponModel.transform.localRotation = Quaternion.Euler(weaponLocalRot);
         }
 
 

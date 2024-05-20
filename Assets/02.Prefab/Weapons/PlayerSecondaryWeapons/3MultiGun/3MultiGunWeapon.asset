@@ -19,4 +19,4 @@ MonoBehaviour:
   <WeaponMaterial>k__BackingField: []
   <AbilitySO>k__BackingField: {fileID: 11400000, guid: 4ecf82fbeed06e041b074549b9251368,
     type: 2}
-  <AmmoCapacity>k__BackingField: 50
+  <AmmoCapacity>k__BackingField: 35
