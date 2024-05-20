@@ -1,4 +1,5 @@
 using Abilities;
+using Entities;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -18,18 +19,21 @@ namespace Weapons
             CurrentAmmo = weaponSecondarySO.AmmoCapacity;
         }
 
-        public void ShootWeapon(Vector3 target)
+        public bool ShootWeapon(Vector3 target)
         {
-            if (CurrentAmmo > 0)
+            if (CurrentAmmo > 0 && Ability.TryCast(target, out _))
             {
-                Ability.TryCast(target, out _);
                 CurrentAmmo--;
 
                 if(CurrentAmmo <= 0)
                 {
-                    //discard weapon
+                    PlayerManager.Instance.Player.DiscardSecondary();
                 }
+
+                return true;
             }
+
+            return false;
         }
     }
 }

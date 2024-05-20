@@ -11,8 +11,8 @@ public class RandomWeaponContent : RandomBoxContent
     [SerializeField] string failureUI;
 
     [Space(15f)]
-    [SerializeField] List<WeaponPrimarySO> weaponDatas;
-    WeaponPrimarySO weapon;
+    [SerializeField] List<WeaponSecondarySO> weaponDatas;
+    WeaponSecondarySO weapon;
 
     [Space(15f)]
     [SerializeField] Transform weaponPos;

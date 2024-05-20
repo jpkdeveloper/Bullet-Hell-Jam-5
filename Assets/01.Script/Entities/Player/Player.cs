@@ -12,6 +12,8 @@ namespace Entities
 
     public class Player : Entity<PlayerSO>, IPlayer
     {
+        public WeaponSecondary WeaponSecondary { get; private set; } = null;
+
         [SerializeField, Header("Player Profile")] private PlayerSO playerSO;
 
         [SerializeField, Header("Player Components")] private Rigidbody rigidBody;
@@ -147,18 +149,6 @@ namespace Entities
             rigidBody.MovePosition(rigidBody.position + raw_input.ToIso() * movementSpeed * Time.deltaTime);
         }
 
-        public override bool Shoot(Vector3 pos)
-        {
-            if (Time.timeScale < 0.1f) return false;
-
-            if(WeaponPrimary.ShootWeapon(pos))
-            {
-                return true;
-            }
-
-            return false;
-        }
-
         private void Look()
         {
             //if (raw_input == Vector3.zero) return;
@@ -177,15 +167,37 @@ namespace Entities
             }
         }
 
-        public bool ChangeWeapon(WeaponPrimarySO weaponPrimarySO)
+        public override bool Shoot(Vector3 pos)
         {
-            this.WeaponPrimarySO = weaponPrimarySO;
-            WeaponPrimary = new(weaponPrimarySO, this);
+            if (Time.timeScale < 0.1f) return false;
 
-            if (!weaponPrimarySO.WeaponMeodelPrefab) return true;
+            if(WeaponSecondary != null && WeaponSecondary.ShootWeapon(pos))
+            {
+                return true;
+            }
+
+            else if(WeaponPrimary.ShootWeapon(pos))
+            {
+                return true;
+            }
+
+            return false;
+        }
+
+        public void DiscardSecondary()
+        {
+            ChangeWeapon(WeaponPrimarySO);
+        }
+
+
+        public bool ChangeWeapon(WeaponPrimarySO weaponSO)
+        {
+            WeaponPrimary = new(weaponSO, this);
+
+            if (!weaponSO.WeaponMeodelPrefab) return true;
 
             //Change weapon model with new weapon
-            GameObject newWeaponModel = Instantiate(weaponPrimarySO.WeaponMeodelPrefab, handTr);
+            GameObject newWeaponModel = Instantiate(weaponSO.WeaponMeodelPrefab, handTr);
             newWeaponModel.transform.localPosition = weaponModel.transform.localPosition;
             newWeaponModel.transform.localRotation = weaponModel.transform.localRotation;
 
@@ -194,6 +206,37 @@ namespace Entities
 
             return true;
         }
+
+        protected override void SetWeaponModel()
+        {
+            Transform[] allChilds = anim.transform.GetComponentsInChildren<Transform>();
+            foreach (Transform child in allChilds)
+            {
+                if (child.name == handTrName)
+                {
+                    handTr = child;
+                    break;
+                }
+            }
+            if (handTr == null) return;
+
+            if (WeaponSecondary != null)
+            {
+                var weaponSO = WeaponSecondary.WeaponSecondarySO;
+
+                weaponModel = Instantiate(weaponSO.WeaponMeodelPrefab, handTr);
+                weaponModel.transform.localPosition = weaponLocalPos;
+                weaponModel.transform.localRotation = Quaternion.Euler(weaponLocalRot);
+            }
+
+            else
+            {
+                weaponModel = Instantiate(WeaponPrimarySO.WeaponMeodelPrefab, handTr);
+                weaponModel.transform.localPosition = weaponLocalPos;
+                weaponModel.transform.localRotation = Quaternion.Euler(weaponLocalRot);
+            }
+        }
+
 
         public override void UpdateEntityStats()
         {

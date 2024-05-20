@@ -2828,17 +2828,17 @@ Material:
     m_Ints: []
     m_Floats:
     - _Ambient: 0.654
-    - _Bevel: 0.254
+    - _Bevel: 0.278
     - _BevelClamp: 0.661
-    - _BevelOffset: 0.243
+    - _BevelOffset: -0.167
     - _BevelRoundness: 0.165
-    - _BevelWidth: 0.185
+    - _BevelWidth: 0.069
     - _BumpFace: 0
     - _BumpOutline: 0
     - _ColorMask: 15
     - _CullMode: 0
     - _Diffuse: 0.887
-    - _FaceDilate: -0.112
+    - _FaceDilate: 0.06
     - _FaceUVSpeedX: 0
     - _FaceUVSpeedY: 0
     - _GlowInner: 0.778
@@ -2852,12 +2852,12 @@ Material:
     - _OutlineSoftness: 0
     - _OutlineUVSpeedX: 0
     - _OutlineUVSpeedY: 0
-    - _OutlineWidth: 0.387
+    - _OutlineWidth: 0.381
     - _PerspectiveFilter: 0.875
     - _Reflectivity: 7.61
     - _ScaleRatioA: 0.9
-    - _ScaleRatioB: 0.83205
-    - _ScaleRatioC: 0.83205
+    - _ScaleRatioB: 0.67725
+    - _ScaleRatioC: 0.67725
     - _ScaleX: 1
     - _ScaleY: 1
     - _ShaderFlags: 1
@@ -2881,10 +2881,10 @@ Material:
     m_Colors:
     - _ClipRect: {r: -32767, g: -32767, b: 32767, a: 32767}
     - _EnvMatrixRotation: {r: 0, g: 0, b: 0, a: 0}
-    - _FaceColor: {r: 19.468573, g: 0, b: 5.1786733, a: 1}
+    - _FaceColor: {r: 6.8831816, g: 0, b: 1.8309379, a: 1}
     - _GlowColor: {r: 0.3132075, g: 0.02777499, b: 0.12010497, a: 0.5}
     - _MaskCoord: {r: 0, g: 0, b: 32767, a: 32767}
-    - _OutlineColor: {r: 0.29017383, g: 0, b: 0.3236529, a: 1}
+    - _OutlineColor: {r: 0.38288668, g: 0, b: 0.42706254, a: 1}
     - _ReflectFaceColor: {r: 0, g: 0, b: 0, a: 1}
     - _ReflectOutlineColor: {r: 0, g: 0, b: 0, a: 1}
     - _SpecularColor: {r: 0.96876633, g: 0.020754695, b: 1, a: 1}

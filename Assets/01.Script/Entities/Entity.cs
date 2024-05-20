@@ -64,10 +64,10 @@ namespace Entities
         [field: SerializeField, Header("Entity Weapon")] public WeaponPrimarySO WeaponPrimarySO { get; protected set; }
         public WeaponPrimary WeaponPrimary { get; protected set; }
         protected GameObject weaponModel;
-        string handTrName = "hand_r";
+        protected string handTrName = "hand_r";
         protected Transform handTr = null;
-        Vector3 weaponLocalPos = new Vector3(0.201f, -0.102f, 0.058f);
-        Vector3 weaponLocalRot = new Vector3(74.22f, -100.318f, -101.85f);
+        protected Vector3 weaponLocalPos = new Vector3(0.201f, -0.102f, 0.058f);
+        protected Vector3 weaponLocalRot = new Vector3(74.22f, -100.318f, -101.85f);
 
         [SerializeField, ReadOnly, Header("CurrentStats")] protected int _currentHealth = 0;
 
@@ -98,8 +98,9 @@ namespace Entities
             SetWeaponModel();
         }
 
-        protected void SetWeaponModel()
+        protected virtual void SetWeaponModel()
         {
+
             if (weaponModel) return;
 
             if (!WeaponPrimarySO) return;

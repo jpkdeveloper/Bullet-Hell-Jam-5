@@ -119,7 +119,7 @@ Material:
     - _DstBlend: 10
     - _DstBlendAlpha: 0
     - _EnvironmentReflections: 1
-    - _FresnelPower: 4.63
+    - _FresnelPower: 3
     - _GlossMapScale: 0
     - _Glossiness: 0
     - _GlossyReflections: 0
@@ -138,9 +138,9 @@ Material:
     - _SrcBlend: 5
     - _SrcBlendAlpha: 1
     - _Surface: 1
-    - _VoronoiAngle: 1
-    - _VoronoiDissolve: 1
-    - _VoronoiScale: 1
+    - _VoronoiAngle: 0.5
+    - _VoronoiDissolve: 0.5
+    - _VoronoiScale: 0.5
     - _WorkflowMode: 1
     - _ZTest: 4
     - _ZWrite: 0
@@ -154,7 +154,7 @@ Material:
     - _NoiseSpeed: {r: 0, g: 0, b: 0, a: 0}
     - _NoiseTiling: {r: 1, g: 1, b: 0, a: 0}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
-    - _VoronoiColor: {r: 61.318115, g: 4.512081, b: 42.983906, a: 0}
+    - _VoronoiColor: {r: 31.626799, g: 2.3272517, b: 22.170338, a: 0}
     - _VoronoiSpeed: {r: 0, g: 0, b: 0, a: 0}
     - _VoronoiTiling: {r: 0, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []

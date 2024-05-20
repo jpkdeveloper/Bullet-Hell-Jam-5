@@ -22,7 +22,7 @@ namespace Events
 
 
         [field: SerializeField, ShowIf("PickupType", PickupType.Weapon)] 
-        public WeaponPrimarySO WeaponPickup { get; private set; }
+        public WeaponSecondarySO WeaponPickup { get; private set; }
 
         [field: SerializeField, ShowIf("PickupType", PickupType.StatModifier)]
         public StatModifier StatModifier { get; private set; }
