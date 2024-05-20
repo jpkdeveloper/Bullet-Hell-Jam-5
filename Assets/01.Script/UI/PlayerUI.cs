@@ -27,7 +27,7 @@ public class PlayerUI : MonoBehaviour
         player = GameObject.FindWithTag("Player").GetComponent<Player>();
 
         player.OnHealthChanged.AddListener(OnPlayerHealtChanged);
-        //OnPlayerHealtChanged(player.CurrentHealth);
+        OnPlayerHealtChanged(player.CurrentHealth);
     }
 
     private void Update()
