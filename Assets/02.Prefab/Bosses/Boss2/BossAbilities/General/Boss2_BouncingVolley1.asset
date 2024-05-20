@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <HitMask>k__BackingField: 12
   <ColliderMask>k__BackingField: 0
-  <AudioSource>k__BackingField: {fileID: 0}
+  <AudioSource>k__BackingField: {fileID: 7979767179307744419, guid: b725144a7e10f2046ad324273a844917,
+    type: 3}
   <VFXData>k__BackingField:
     <ParticlePrimary>k__BackingField: {fileID: 11400000, guid: bc641468a99e3d44095503ad76855113,
       type: 2}

@@ -214,7 +214,7 @@ MonoBehaviour:
   anim: {fileID: 6378216106890053954}
   turnSpeed: 7
   animationSpeed: 50
-  deathParticles: {fileID: 0}
+  deathParticles: {fileID: 11400000, guid: ea81a897c0a179e4192716903ce1bf91, type: 2}
   healthBar: {fileID: 9186627229977942930}
   healthText: {fileID: 2672578828403812449}
   healthBarRotConstraint: {fileID: 7224081634965197043}

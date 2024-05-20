@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0fffb2185d197ec4397bd75ecc212c6c, type: 3}
   m_Name: SinperEnemySO
   m_EditorClassIdentifier: 
-  <DefaultHealth>k__BackingField: 4
+  <DefaultHealth>k__BackingField: 10
   <DefaultMovementSpeed>k__BackingField: 1
   <EnemyPrefab>k__BackingField: {fileID: 7242845354902493071, guid: 4f2ac914e6c226647a6e6075170bf825,
     type: 3}

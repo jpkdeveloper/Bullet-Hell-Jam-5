@@ -128,7 +128,7 @@ namespace Entities
         {
             //probably dont want to upgrade the boss
             
-            //SetMaxHealth(EntityModifications.Instance.GetHealthModified(EntitySO));
+            SetMaxHealth(EntityModifications.Instance.GetHealthModified(EntitySO));
             //SetMovementSpeed(EntityModifications.Instance.GetMovementModified(EntitySO));
 
             //WeaponPrimary.Ability.UpdateAbilityStats();
