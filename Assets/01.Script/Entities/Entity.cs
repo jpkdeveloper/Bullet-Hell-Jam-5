@@ -164,6 +164,10 @@ namespace Entities
 
             UpdateEntityStats();
             CurrentHealth = _maxHealth;
+
+            //Using this for Hit Effects
+            started = false;
+            Invoke("StartedCheck", 0.2f);
         }
 
         private void OnValidate()
@@ -195,20 +199,19 @@ namespace Entities
             if(meshRenderer == null ) meshRenderer = GetComponentInChildren<SkinnedMeshRenderer>();
 
             defaultMaterials = (Material[])meshRenderer.materials.Clone();
-            
-            started = false;
-            StartCoroutine(StartedCheck());
         }
         
-        IEnumerator StartedCheck()
+        void StartedCheck()
         {
-            yield return new WaitForSeconds(0.2f);
             started = true;
+
         }
 
 
         void ChangeToHitMaterial(float hit)
         {
+            ChangeToDefaultMaterial();
+
             Material[] tempMats = new Material[defaultMaterials.Length];
 
             for (int i = 0; i < defaultMaterials.Length; i++)
@@ -220,15 +223,13 @@ namespace Entities
 
             for (int i=0;i<defaultMaterials.Length; i++)
             {
-                Debug.Log("Change");
-
                 meshRenderer.materials[i].SetFloat("_HitValue", hit);
             }
         }
 
         void ChangeToDefaultMaterial()
         {
-            StopCoroutine(hitEffect());
+            StopCoroutine("hitEffect");
             meshRenderer.materials = defaultMaterials;
         }
 
@@ -239,8 +240,8 @@ namespace Entities
 
             ChangeToHitMaterial(-1);
 
-            StopCoroutine(hitEffect());
-            StartCoroutine(hitEffect());
+            StopCoroutine("hitEffect");
+            StartCoroutine("hitEffect");
         }
 
         protected void HealEffect()
@@ -250,13 +251,12 @@ namespace Entities
 
             ChangeToHitMaterial(1);
 
-            StopCoroutine(hitEffect());
-            StartCoroutine(hitEffect());
+            StopCoroutine("hitEffect");
+            StartCoroutine("hitEffect");
         }
 
         IEnumerator hitEffect()
         {
-            Debug.Log("Hit");
 
             float _time = 0f;
 

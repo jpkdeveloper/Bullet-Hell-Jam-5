@@ -38,6 +38,9 @@ namespace Entities
             {
                 if (!IsActive) return;
 
+                if (_currentHealth > value) HitEffect();
+                else if(_currentHealth < value) HealEffect();
+
                 _currentHealth = value;
 
                 if (_currentHealth >= _maxHealth)
