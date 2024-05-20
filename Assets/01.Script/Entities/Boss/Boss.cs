@@ -126,15 +126,17 @@ namespace Entities
 
         public override void UpdateEntityStats()
         {
-            SetMaxHealth(EntityModifications.Instance.GetHealthModified(EntitySO));
-            SetMovementSpeed(EntityModifications.Instance.GetMovementModified(EntitySO));
+            //probably dont want to upgrade the boss
+            
+            //SetMaxHealth(EntityModifications.Instance.GetHealthModified(EntitySO));
+            //SetMovementSpeed(EntityModifications.Instance.GetMovementModified(EntitySO));
 
-            WeaponPrimary.Ability.UpdateAbilityStats();
+            //WeaponPrimary.Ability.UpdateAbilityStats();
 
-            foreach(AbilityPrimary abilityPrimary in bossAbilityMap.Values)
-            {
-                abilityPrimary.UpdateAbilityStats();
-            }
+            //foreach(AbilityPrimary abilityPrimary in bossAbilityMap.Values)
+            //{
+            //    abilityPrimary.UpdateAbilityStats();
+            //}
         }
 
         public void InsertEnemyAbility(AbilityPrimarySO abilityPrimarySO)

@@ -731,7 +731,7 @@ namespace Abilities
         //    }
         //}
 
-        void ExpireAbility()
+        public void ExpireAbility()
         {
             //TriggerAbilityOnExpiration();
             primaryParticles.ReturnParticles(PreviousRotation);

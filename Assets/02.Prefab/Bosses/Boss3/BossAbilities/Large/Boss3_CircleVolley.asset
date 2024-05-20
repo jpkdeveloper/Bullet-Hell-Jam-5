@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b45b5fc07a32f5542949710254eafd95, type: 3}
-  m_Name: Boss2_LargeSlowVolley
+  m_Name: Boss3_CircleVolley
   m_EditorClassIdentifier: 
   <HitMask>k__BackingField: 8
   <ColliderMask>k__BackingField: 12
@@ -21,9 +21,9 @@ MonoBehaviour:
     <ParticleHit>k__BackingField: {fileID: 11400000, guid: b852ca66ba70e9c4198434dfde4cc538,
       type: 2}
   <AttributeData>k__BackingField:
-    <Duration>k__BackingField: 30
+    <Duration>k__BackingField: 10
     <Damage>k__BackingField: 1
-    <Cooldown>k__BackingField: 1
+    <Cooldown>k__BackingField: 0.2
   <CompositionData>k__BackingField:
     relativeStartLocation: 0
     <LocalCoordinates>k__BackingField: 1
@@ -43,64 +43,73 @@ MonoBehaviour:
       rotationRandomRangeA: {x: 0, y: 0, z: 0}
       rotationRandomRangeB: {x: 0, y: 0, z: 0}
       <ModifiedPositionOffsetType>k__BackingField: 0
-      modifiedPositionOffset: {x: 0, y: 0, z: 0}
+      modifiedPositionOffset: {x: 0, y: 0, z: 1}
       modifiedRandomRangeA: {x: 0, y: 0, z: 0}
       modifiedRandomRangeB: {x: 0, y: 0, z: 0}
   <IncrementData>k__BackingField:
-    <NumIncrements>k__BackingField: 100
-    <TimeBetweenIncrements>k__BackingField: 1.2
-    <GapTime>k__BackingField: 1
+    <NumIncrements>k__BackingField: 10
+    <TimeBetweenIncrements>k__BackingField: 3
+    <GapTime>k__BackingField: 100
     <IncrementsPerGap>k__BackingField: 100
     angleCurveY:
       serializedVersion: 2
       m_Curve:
       - serializedVersion: 3
-        time: 0
-        value: 1
-        inSlope: 0
-        outSlope: 0
+        time: 0.034088135
+        value: -1.0000305
+        inSlope: 1.7338374
+        outSlope: 1.7338374
         tangentMode: 34
         weightedMode: 0
         inWeight: 0
-        outWeight: 0
+        outWeight: 0.33333334
       - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
+        time: 0.9988944
+        value: 0.6727866
+        inSlope: 1.7338374
+        outSlope: 1.7338374
         tangentMode: 34
         weightedMode: 0
-        inWeight: 0
+        inWeight: 0.33333334
         outWeight: 0
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
   <CapacityData>k__BackingField:
-    <AbilityAmount>k__BackingField: 10
-    <SpreadAngle>k__BackingField: 360
-    <MaximumSpreadAngle>k__BackingField: 360
+    <AbilityAmount>k__BackingField: 40
+    <SpreadAngle>k__BackingField: 286
+    <MaximumSpreadAngle>k__BackingField: 286
   <SizeData>k__BackingField:
-    baseSize: 0.5
+    baseSize: 1
     sizeCurveMultiplier:
       serializedVersion: 2
       m_Curve:
       - serializedVersion: 3
-        time: 0
-        value: 1
-        inSlope: 0
-        outSlope: 0
+        time: 0.0015048931
+        value: 0.00081289426
+        inSlope: 147.04518
+        outSlope: 147.04518
         tangentMode: 34
         weightedMode: 0
         inWeight: 0
-        outWeight: 0
+        outWeight: 0.33333334
       - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
+        time: 0.008277893
+        value: 0.9967499
+        inSlope: 0.06323144
+        outSlope: 0.06323144
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.19286054
+      - serializedVersion: 3
+        time: 0.99597204
+        value: 2.0029032
+        inSlope: 1.0186892
+        outSlope: 1.0186892
         tangentMode: 34
         weightedMode: 0
-        inWeight: 0
+        inWeight: 0.33333334
         outWeight: 0
       m_PreInfinity: 2
       m_PostInfinity: 2
@@ -187,58 +196,76 @@ MonoBehaviour:
     chainRange: 1
     chainFallback: 0
   <MovementData>k__BackingField:
-    baseSpeed: 3
+    baseSpeed: 2
     speedMultiplier:
       serializedVersion: 2
       m_Curve:
       - serializedVersion: 3
-        time: 0
-        value: 1
-        inSlope: 0
-        outSlope: 0
+        time: 0.001953125
+        value: 0.5058899
+        inSlope: 2.4792442
+        outSlope: 2.4792442
         tangentMode: 34
         weightedMode: 0
         inWeight: 0
-        outWeight: 0
+        outWeight: 0.33333334
       - serializedVersion: 3
-        time: 1
+        time: 0.19960111
+        value: 0.99590755
+        inSlope: 0.21215473
+        outSlope: 0.21215473
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.05203992
+      - serializedVersion: 3
+        time: 0.49835205
         value: 1
-        inSlope: 0
-        outSlope: 0
+        inSlope: -0.044489633
+        outSlope: -0.044489633
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.6697423
+      - serializedVersion: 3
+        time: 0.6324072
+        value: 9.974498
+        inSlope: 66.94632
+        outSlope: 66.94632
         tangentMode: 34
         weightedMode: 0
-        inWeight: 0
+        inWeight: 0.33333334
         outWeight: 0
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
     homingData:
       <Enabled>k__BackingField: 0
-      rotationSpeed: 0.1
+      rotationSpeed: 602
       rotationSpeedMultiplier:
         serializedVersion: 2
         m_Curve:
         - serializedVersion: 3
-          time: 0
-          value: 1
-          inSlope: 0
-          outSlope: 0
-          tangentMode: 0
+          time: 0.0095143765
+          value: 0.10553232
+          inSlope: 0.9030598
+          outSlope: 0.9030598
+          tangentMode: 34
           weightedMode: 0
           inWeight: 0
-          outWeight: 0
+          outWeight: 0.33333334
         - serializedVersion: 3
           time: 1
           value: 1
-          inSlope: 0
-          outSlope: 0
-          tangentMode: 0
+          inSlope: 0.9030598
+          outSlope: 0.9030598
+          tangentMode: 34
           weightedMode: 0
-          inWeight: 0
+          inWeight: 0.33333334
           outWeight: 0
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4
-      range: 0.1
+      range: 100
       rotateYAxisOnly: 1
       disableHomingOnHit: 1

@@ -22,7 +22,7 @@ MonoBehaviour:
       type: 2}
   <AttributeData>k__BackingField:
     <Duration>k__BackingField: 1
-    <Damage>k__BackingField: 2
+    <Damage>k__BackingField: 5
     <Cooldown>k__BackingField: 1.2
   <CompositionData>k__BackingField:
     relativeStartLocation: 0

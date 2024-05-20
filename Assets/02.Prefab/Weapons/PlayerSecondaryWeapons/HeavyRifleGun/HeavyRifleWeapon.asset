@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9bb5c6f7ba8eeac4aaeb71a95e576ac4, type: 3}
   m_Name: HeavyRifleWeapon
   m_EditorClassIdentifier: 
-  <WeaponMeodelPrefab>k__BackingField: {fileID: 2292674143187265876, guid: ad4af7a378c328b479efaa42f7756c12,
+  <WeaponMeodelPrefab>k__BackingField: {fileID: 5313856188506331232, guid: 7444562fe5798e846a4045a93e123308,
     type: 3}
   <WeaponModel>k__BackingField: {fileID: -7511558181221131132, guid: e6efe674338ad4a49866fd7e5c2ba6b4,
     type: 3}

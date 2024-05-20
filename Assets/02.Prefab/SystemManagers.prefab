@@ -408,9 +408,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <AvailableBosses>k__BackingField:
+  - {fileID: 11400000, guid: c98699e1b1f16274cb6db72dabe2201e, type: 2}
   - {fileID: 11400000, guid: 15c66569390fba14593062f21d3c7e52, type: 2}
-  - {fileID: 11400000, guid: c98699e1b1f16274cb6db72dabe2201e, type: 2}
-  - {fileID: 11400000, guid: c98699e1b1f16274cb6db72dabe2201e, type: 2}
+  - {fileID: 11400000, guid: f906ac2a27397ea4aa3af31696f516e1, type: 2}
   <NodeLocations>k__BackingField:
   - {fileID: 6960420897019222691}
   - {fileID: 1709063192538067652}

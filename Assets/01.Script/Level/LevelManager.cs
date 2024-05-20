@@ -1,3 +1,4 @@
+using Abilities;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -59,6 +60,7 @@ public class LevelManager : MonoBehaviour
     public void StartNextLevel()
     {
         Debug.Log("Level " + (currentLevel + 1) + " Start");
+        AbilityInitializer.Instance.ReturnAllAbilityObjects();
 
         levels[currentLevel].EndLevel();
 

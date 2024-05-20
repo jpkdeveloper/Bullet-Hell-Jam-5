@@ -213,7 +213,7 @@ namespace Abilities
         [Serializable]
         public class Capacity
         {
-            [field: SerializeField, Range(1, 10)] public int AbilityAmount { get; private set; } = 1;
+            [field: SerializeField, Range(1, 50)] public int AbilityAmount { get; private set; } = 1;
             [field: SerializeField, Range(0, 360)] public float SpreadAngle { get; private set; } = 0;
             [field: SerializeField, Range(0, 360)] public float MaximumSpreadAngle { get; private set; } = 0;
         }

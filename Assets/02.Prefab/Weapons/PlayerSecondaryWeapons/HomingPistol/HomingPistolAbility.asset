@@ -22,7 +22,7 @@ MonoBehaviour:
       type: 2}
   <AttributeData>k__BackingField:
     <Duration>k__BackingField: 4
-    <Damage>k__BackingField: 6
+    <Damage>k__BackingField: 4
     <Cooldown>k__BackingField: 0.6
   <CompositionData>k__BackingField:
     relativeStartLocation: 0
@@ -76,9 +76,9 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
   <CapacityData>k__BackingField:
-    <AbilityAmount>k__BackingField: 1
-    <SpreadAngle>k__BackingField: 33
-    <MaximumSpreadAngle>k__BackingField: 35
+    <AbilityAmount>k__BackingField: 3
+    <SpreadAngle>k__BackingField: 30.8
+    <MaximumSpreadAngle>k__BackingField: 29.5
   <SizeData>k__BackingField:
     baseSize: 0.5
     sizeCurveMultiplier:

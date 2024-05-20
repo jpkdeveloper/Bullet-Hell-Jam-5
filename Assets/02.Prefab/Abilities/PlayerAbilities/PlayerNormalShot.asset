@@ -22,8 +22,8 @@ MonoBehaviour:
     <ParticleHit>k__BackingField: {fileID: 11400000, guid: fa02773a36c55f7418276b5a2e5246b0,
       type: 2}
   <AttributeData>k__BackingField:
-    <Duration>k__BackingField: 4
-    <Damage>k__BackingField: 10
+    <Duration>k__BackingField: 2
+    <Damage>k__BackingField: 2
     <Cooldown>k__BackingField: 0.3
   <CompositionData>k__BackingField:
     relativeStartLocation: 0
@@ -188,7 +188,7 @@ MonoBehaviour:
     chainRange: 1
     chainFallback: 0
   <MovementData>k__BackingField:
-    baseSpeed: 16.8
+    baseSpeed: 18
     speedMultiplier:
       serializedVersion: 2
       m_Curve:
@@ -202,8 +202,17 @@ MonoBehaviour:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 1
-        value: 1
+        time: 0.48261315
+        value: 0.9958863
+        inSlope: -0.45252997
+        outSlope: -0.45252997
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.20895967
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1.0005853
+        value: 0.84833026
         inSlope: 0
         outSlope: 0
         tangentMode: 0
