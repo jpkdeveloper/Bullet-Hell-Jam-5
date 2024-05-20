@@ -577,7 +577,7 @@ MonoBehaviour:
   describeUI: {fileID: 6513830150148537192}
   acceptUI: {fileID: 5140921951525610894}
   afterEndDescriveUI: {fileID: 3005493896289538582}
-  maxControlItemNum: 4
+  maxControlItemNum: 5
   controlItemUIPrefab: {fileID: 4402288612781820022}
   controlUIOffset: {fileID: 2172124337256471273}
   itemButtonPrefab: {fileID: 3071991250648635820}
