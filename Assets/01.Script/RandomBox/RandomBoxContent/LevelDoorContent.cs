@@ -59,9 +59,7 @@ public class LevelDoorContent : RandomBoxContent//Level door is part of random b
 
     public override void OnRandomBoxRefuse()
     {
-#if UNITY_EDITOR
-        UnityEditor.EditorApplication.isPlaying = false;
-#endif
+        GameManager.Instance.ChangeGameState(GameState.OVER);
 
         base.OnRandomBoxRefuse();
     }

@@ -9,9 +9,11 @@ public class GameClearUI : MonoBehaviour
     [SerializeField] float timeSlowDuration = 2f;
     float _time;
 
+    [SerializeField] GameObject uiObject;
+
     private void Awake()
     {
-        this.gameObject.SetActive(false);
+        uiObject.SetActive(false);
 
         GameManager.Instance.OnGameClear.AddListener(OnGameClear);
     }
@@ -25,13 +27,17 @@ public class GameClearUI : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        Time.timeScale = Mathf.Lerp(Time.timeScale, 0f, _time / timeSlowDuration);
-        if (_time < timeSlowDuration) _time += Time.unscaledDeltaTime;
+        if (uiObject.activeSelf)
+        {
+            Time.timeScale = Mathf.Lerp(Time.timeScale, 0f, _time / timeSlowDuration);
+            if (_time < timeSlowDuration) _time += Time.unscaledDeltaTime;
+        }
+        
     }
 
     public void OnGameClear()
     {
-        this.gameObject.SetActive(true);
+        uiObject.SetActive(true);
     }
 
     public void GoToMenu()

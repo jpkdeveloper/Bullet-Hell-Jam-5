@@ -14,6 +14,7 @@ public class LevelManager : MonoBehaviour
 
     public LevelContent CurrentLevel { get => levels[currentLevel]; }
 
+    public int CurrentLevelNum {  get { return currentLevel; } }
     public bool IsFinalLevel { get => currentLevel == levels.Count - 1; }
 
     [Space(10f)]

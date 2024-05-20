@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Entities;
 using UnityEngine.UI;
+using TMPro;
 
 public class PlayerUI : MonoBehaviour
 {
@@ -17,6 +18,9 @@ public class PlayerUI : MonoBehaviour
     [SerializeField] Color hpColor = Color.white;
     [SerializeField] Color nonHpColor;
 
+    [Header("Level Setting")]
+    [SerializeField] TMP_Text levelText;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -24,6 +28,13 @@ public class PlayerUI : MonoBehaviour
 
         player.OnHealthChanged.AddListener(OnPlayerHealtChanged);
         //OnPlayerHealtChanged(player.CurrentHealth);
+    }
+
+    private void Update()
+    {
+        float level = LevelManager.Instance.CurrentLevelNum;
+        if (level == 0) levelText.text = string.Empty;
+        else levelText.text = "Level " + level;
     }
 
     void OnPlayerHealtChanged(int hp)
