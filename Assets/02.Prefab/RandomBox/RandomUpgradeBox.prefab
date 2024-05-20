@@ -203,10 +203,13 @@ MonoBehaviour:
   activateItemWhenSelecting: 1
   describeUI: 
   upgradeContents:
+  - {fileID: 11400000, guid: b404c3eb4ae46c345a48df35178e15af, type: 2}
+  - {fileID: 11400000, guid: fcfd111a1fff2bd47922fa4d1729e4bd, type: 2}
   - {fileID: 11400000, guid: c547064b4d588424ab452cd9a159856b, type: 2}
-  - {fileID: 11400000, guid: 2406d14e89e4e324f86407c6be8764be, type: 2}
   - {fileID: 11400000, guid: 30b7ddadcc16ece4483231794a4a4e54, type: 2}
-  - {fileID: 11400000, guid: 496c5ca4cb1c2db4a9d7e0eb4b60b5e0, type: 2}
+  - {fileID: 11400000, guid: 5d07d2821d377374f97ea8a269e6a089, type: 2}
+  - {fileID: 11400000, guid: 5d715c3bd646f1249a1fc0460ced7a87, type: 2}
+  - {fileID: 11400000, guid: 2406d14e89e4e324f86407c6be8764be, type: 2}
   debuging: 0
 --- !u!1001 &7503036930053053875
 PrefabInstance:

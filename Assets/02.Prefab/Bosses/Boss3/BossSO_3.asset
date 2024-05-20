@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c80f66a405a17b46a638ffb3741ee34, type: 3}
   m_Name: BossSO_3
   m_EditorClassIdentifier: 
-  <DefaultHealth>k__BackingField: 300
+  <DefaultHealth>k__BackingField: 350
   <DefaultMovementSpeed>k__BackingField: 1
   <BossPrefab>k__BackingField: {fileID: -1009966919071991279, guid: 49a375fc3e49da34485d3164300a2929,
     type: 3}

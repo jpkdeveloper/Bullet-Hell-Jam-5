@@ -1,6 +1,7 @@
 using Abilities;
 using BehaviorTree;
 using Modifications;
+using Particles;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -47,6 +48,9 @@ namespace Entities
                 else if (_currentHealth <= 0)
                 {
                     //EnemyManager.Instance.ReturnEnemyToPool(this);
+                    var system = ParticleManager.Instance.RequestParticleSystem(deathParticles);
+                    system.SetOrientation(transform.position, transform.rotation);
+                    system.Activate();
                     DestroyEntity();
                 }
 
