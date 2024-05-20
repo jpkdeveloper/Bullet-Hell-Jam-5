@@ -22,7 +22,7 @@ public class BasicUIButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
 
         tr = GetComponent<RectTransform>();
 
-        GetComponent<Button>().onClick.AddListener(Reset);
+        GetComponent<Button>().onClick.AddListener(ButtonReset);
     }
 
     // Update is called once per frame
@@ -52,7 +52,7 @@ public class BasicUIButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
         isIn = false;
     }
 
-    void Reset()
+    void ButtonReset()
     {
         isIn = false;
 

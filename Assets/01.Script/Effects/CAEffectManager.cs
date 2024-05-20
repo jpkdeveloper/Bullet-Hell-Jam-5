@@ -14,6 +14,15 @@ public class CAEffectManager : StaticInstance<CAEffectManager>
     [SerializeField] AnimationCurve _CASmoothOffCurve;
     [SerializeField] float _CASmoothOffDuration = 0.8f;
 
+    [Space(10f)]
+    [SerializeField] AnimationCurve _CASmoothOnCurve;
+    [SerializeField] float _CASmoothOnDuration = 0.8f;
+
+    private void Start()
+    {
+        GameManager.Instance.OnGameOver.AddListener(TurnOnCAEffectSmooth);
+        GameManager.Instance.OnGameClear.AddListener(TurnOnCAEffectSmooth);
+    }
 
     private void OnDestroy()
     {
@@ -33,16 +42,29 @@ public class CAEffectManager : StaticInstance<CAEffectManager>
 
     public void PlayCAEffect()
     {
-        StopCoroutine(CAEffect());
+        StopAllCoroutines();
+        //StopCoroutine(CAEffect());
         StartCoroutine(CAEffect());
     }
 
     public void TurnOffCAEffectSmooth()
     {
-        StopCoroutine(CAEffect());
-        StopCoroutine(CASmoothOnEffect());
+        StopAllCoroutines();
+        //StopCoroutine(CAEffect());
+        //StopCoroutine(CASmoothOnEffect());
 
         _CAEffectMaterial.SetFloat("_Value", 0f);
+
+        StartCoroutine(CASmoothOffEffect());
+    }
+
+    public void TurnOnCAEffectSmooth()
+    {
+        
+
+        StopAllCoroutines();
+
+        _CAEffectMaterial.SetFloat("_Value", 0.2f);
 
         StartCoroutine(CASmoothOnEffect());
     }
@@ -64,11 +86,11 @@ public class CAEffectManager : StaticInstance<CAEffectManager>
         yield break;
     }
 
-    IEnumerator CASmoothOnEffect()
+    IEnumerator CASmoothOffEffect()
     {
         float _time = 0f;
 
-        while (_time < _CAEffectDuration)
+        while (_time < _CASmoothOffDuration)
         {
             _CAEffectMaterial.SetFloat("_OnValue", _CASmoothOffCurve.Evaluate(_time / _CASmoothOffDuration));
 
@@ -78,6 +100,29 @@ public class CAEffectManager : StaticInstance<CAEffectManager>
         }
 
         _CAEffectMaterial.SetFloat("_OnValue", 0f);
+        yield break;
+    }
+
+    IEnumerator CASmoothOnEffect()
+    {
+        Debug.Log("In");
+
+        float _time = 0f;
+
+        //WaitForSecondsRealtime wait = new WaitForSecondsRealtime(Time.unscaledDeltaTime);
+
+        while (_time < _CASmoothOnDuration)
+        {
+            _CAEffectMaterial.SetFloat("_OnValue", _CASmoothOnCurve.Evaluate(_time / _CASmoothOnDuration));
+
+            _time += Time.unscaledDeltaTime;
+
+            Debug.Log("In");
+
+            yield return null;
+        }
+
+        _CAEffectMaterial.SetFloat("_OnValue", 1f);
         yield break;
     }
 

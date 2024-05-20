@@ -73,11 +73,11 @@ namespace Entities
                     //Defeat scenario
                     DestroyEntity();
                 }
-
                 else
                 {
-                    //HealthBar.ToggleHealthBar(true);
+                    
                 }
+
 
                 //HealthBar.SetHealthBarValue(_currentHealth, _maxHealth);
             }

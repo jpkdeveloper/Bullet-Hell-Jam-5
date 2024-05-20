@@ -1,6 +1,7 @@
 using Audio;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -9,9 +10,12 @@ public class GameOverUI : MonoBehaviour
     [SerializeField] float timeSlowDuration = 2f;
     float _time;
 
+    [SerializeField] GameObject uiObject;
+    [SerializeField] TMP_Text levelText;
+
     private void Awake()
     {
-        this.gameObject.SetActive(false);
+        uiObject.SetActive(false);
 
         GameManager.Instance.OnGameOver.AddListener(OnGameOver);
     }
@@ -25,13 +29,17 @@ public class GameOverUI : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        Time.timeScale = Mathf.Lerp(Time.timeScale, 0f, _time / timeSlowDuration);
-        if (_time < timeSlowDuration) _time += Time.unscaledDeltaTime;
+        if (uiObject.activeSelf)
+        {
+            Time.timeScale = Mathf.Lerp(Time.timeScale, 0f, _time / timeSlowDuration);
+            if (_time < timeSlowDuration) _time += Time.unscaledDeltaTime;
+        }        
     }
 
     public void OnGameOver()
     {
-        this.gameObject.SetActive(true);
+        uiObject.SetActive(true);
+        levelText.text = "Current Level : Level " + LevelManager.Instance.CurrentLevelNum;
     }
 
     public void GoToMenu()
@@ -46,6 +54,7 @@ public class GameOverUI : MonoBehaviour
     {
         ResetManager();
 
+        AudioManager.Instance.ChangeBGMusicState(BGMusic.Game);
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         
     }

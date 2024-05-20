@@ -296,6 +296,7 @@ public class RandomBoxManager : MonoBehaviour
         successPercentage = value;
 
         percentageUI.color = percentageUIColorGradient.Evaluate(successPercentage / 100f);
+        percentageUI.material.SetColor("_OutlineColor", percentageUIColorGradient.Evaluate(successPercentage / 100f));
         percentageUI.text = value.ToString() + "%";
 
         currentShakePower = Mathf.Lerp(maxPercentageUIShakePower, minPercentageUIShakePower, successPercentage / 100f);
