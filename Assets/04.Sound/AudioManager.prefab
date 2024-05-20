@@ -47,16 +47,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   SFX_Sources:
   - {fileID: 7979767179307744419, guid: b725144a7e10f2046ad324273a844917, type: 3}
+  - {fileID: 1917234586333573976, guid: b6cacf28fa8edc04c86a08dc4e335876, type: 3}
+  - {fileID: 6545066464891821836, guid: 958b6eb853cf8b444ae3710958f50ba4, type: 3}
+  - {fileID: 1282348447095070534, guid: 3ea1c6d78e24bfb4bb524ba4f2571f31, type: 3}
+  - {fileID: 5781426323375070138, guid: 35fb13a841c64674fae593327599d3cd, type: 3}
+  - {fileID: 4694165735273677107, guid: 28c7aa34ac1a21a49ab6f3570c1e261b, type: 3}
   SFXMuffleRange: 5
   SFXMuffleTime: 0.1
   bg_source: {fileID: 554424502344793013}
   MainMenu_BG_Clip: {fileID: 8300000, guid: f4c8afad3096f8540afed107b39160df, type: 3}
-  Game_BG_Clip: {fileID: 8300000, guid: 8c2b32e2ec28a724ea1e2e8c0237cab1, type: 3}
+  Game_BG_Clip: {fileID: 8300000, guid: d202b91191f81024fb3b8a955a134f32, type: 3}
   Boss_BG_Clip: {fileID: 8300000, guid: 2c11d0a427c7cd14f8a95a8424bdbc84, type: 3}
   BG_Max_Volume: 50
   BG_Fade_Time: 2
-  initalPoolSize: 100
-  poolExtension: 25
+  initalPoolSize: 20
+  poolExtension: 10
   audioSourceTest: {fileID: 7979767179307744419, guid: b725144a7e10f2046ad324273a844917,
     type: 3}
   _SFXVolume: 1

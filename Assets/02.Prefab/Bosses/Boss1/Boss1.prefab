@@ -215,6 +215,8 @@ MonoBehaviour:
   turnSpeed: 7
   animationSpeed: 50
   deathParticles: {fileID: 11400000, guid: ea81a897c0a179e4192716903ce1bf91, type: 2}
+  deathAudio: {fileID: 4694165735273677107, guid: 28c7aa34ac1a21a49ab6f3570c1e261b,
+    type: 3}
   healthBar: {fileID: 9186627229977942930}
   healthText: {fileID: 2672578828403812449}
   healthBarRotConstraint: {fileID: 7224081634965197043}
@@ -223,6 +225,14 @@ MonoBehaviour:
   _currentHealth: 0
   _maxHealth: 0
   movementSpeed: 1
+  hitMaterial: {fileID: 0}
+  hitEffectDuration: 1
+  hitAnimCurve:
+    serializedVersion: 2
+    m_Curve: []
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
   OnHealthChanged:
     m_PersistentCalls:
       m_Calls: []

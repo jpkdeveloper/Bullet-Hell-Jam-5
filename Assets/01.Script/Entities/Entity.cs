@@ -57,6 +57,7 @@ namespace Entities
         [SerializeField] protected float turnSpeed = 360;
         [SerializeField, Range(1, 100)] protected float animationSpeed = 50;
         [SerializeField] protected ParticleSO deathParticles;
+        [SerializeField] protected AudioSource deathAudio;
 
         [SerializeField, Header("Health UI")] protected HealthBar healthBar;
         [SerializeField] protected TMP_Text healthText;
@@ -94,6 +95,7 @@ namespace Entities
         
         protected virtual void Start()
         {
+
             ConstraintSource source = new ConstraintSource
             {
                 sourceTransform = TextConstraint.Instance.transform,
@@ -172,7 +174,7 @@ namespace Entities
 
         private void OnValidate()
         {
-            anim.speed = movementSpeed * (animationSpeed / 100.0f);
+            
         }
 
         #region Destroy Setting
