@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b45b5fc07a32f5542949710254eafd95, type: 3}
   m_Name: MultiShotEnemyEntity
   m_EditorClassIdentifier: 
-  <HitMask>k__BackingField: 8
+  <HitMask>k__BackingField: 10
   <ColliderMask>k__BackingField: 14
   <AudioSource>k__BackingField: {fileID: 1917234586333573976, guid: b6cacf28fa8edc04c86a08dc4e335876,
     type: 3}

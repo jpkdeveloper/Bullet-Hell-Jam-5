@@ -12,17 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b45b5fc07a32f5542949710254eafd95, type: 3}
   m_Name: BossHomingShot
   m_EditorClassIdentifier: 
-  <HitMask>k__BackingField: 8
+  <HitMask>k__BackingField: 10
   <ColliderMask>k__BackingField: 14
-  <AttributeData>k__BackingField:
-    <Duration>k__BackingField: 10
-    <Damage>k__BackingField: 1
-    <Cooldown>k__BackingField: 0.8
+  <AudioSource>k__BackingField: {fileID: 0}
   <VFXData>k__BackingField:
     <ParticlePrimary>k__BackingField: {fileID: 11400000, guid: a3cfecda35c2b734cbd093e2c03fa6f0,
       type: 2}
     <ParticleHit>k__BackingField: {fileID: 11400000, guid: a7209a4717144784590d13f81f039127,
       type: 2}
+  <AttributeData>k__BackingField:
+    <Duration>k__BackingField: 10
+    <Damage>k__BackingField: 1
+    <Cooldown>k__BackingField: 0.8
   <CompositionData>k__BackingField:
     relativeStartLocation: 0
     <LocalCoordinates>k__BackingField: 1

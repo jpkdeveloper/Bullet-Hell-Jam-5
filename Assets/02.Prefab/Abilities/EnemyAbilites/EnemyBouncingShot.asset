@@ -12,17 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b45b5fc07a32f5542949710254eafd95, type: 3}
   m_Name: EnemyBouncingShot
   m_EditorClassIdentifier: 
-  <HitMask>k__BackingField: 12
+  <HitMask>k__BackingField: 14
   <ColliderMask>k__BackingField: 0
-  <AttributeData>k__BackingField:
-    <Duration>k__BackingField: 3
-    <Damage>k__BackingField: 1
-    <Cooldown>k__BackingField: 0.3
+  <AudioSource>k__BackingField: {fileID: 0}
   <VFXData>k__BackingField:
     <ParticlePrimary>k__BackingField: {fileID: 11400000, guid: bc641468a99e3d44095503ad76855113,
       type: 2}
     <ParticleHit>k__BackingField: {fileID: 11400000, guid: 5b43217ddf384bb47baf922bef6f4b70,
       type: 2}
+  <AttributeData>k__BackingField:
+    <Duration>k__BackingField: 3
+    <Damage>k__BackingField: 1
+    <Cooldown>k__BackingField: 0.3
   <CompositionData>k__BackingField:
     relativeStartLocation: 0
     <LocalCoordinates>k__BackingField: 1

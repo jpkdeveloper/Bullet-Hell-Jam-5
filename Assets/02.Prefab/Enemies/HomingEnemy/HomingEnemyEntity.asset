@@ -12,17 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b45b5fc07a32f5542949710254eafd95, type: 3}
   m_Name: HomingEnemyEntity
   m_EditorClassIdentifier: 
-  <HitMask>k__BackingField: 8
+  <HitMask>k__BackingField: 10
   <ColliderMask>k__BackingField: 12
-  <AttributeData>k__BackingField:
-    <Duration>k__BackingField: 4
-    <Damage>k__BackingField: 1
-    <Cooldown>k__BackingField: 1
+  <AudioSource>k__BackingField: {fileID: 0}
   <VFXData>k__BackingField:
     <ParticlePrimary>k__BackingField: {fileID: 11400000, guid: a3cfecda35c2b734cbd093e2c03fa6f0,
       type: 2}
     <ParticleHit>k__BackingField: {fileID: 11400000, guid: b852ca66ba70e9c4198434dfde4cc538,
       type: 2}
+  <AttributeData>k__BackingField:
+    <Duration>k__BackingField: 4
+    <Damage>k__BackingField: 1
+    <Cooldown>k__BackingField: 1
   <CompositionData>k__BackingField:
     relativeStartLocation: 0
     <LocalCoordinates>k__BackingField: 1
