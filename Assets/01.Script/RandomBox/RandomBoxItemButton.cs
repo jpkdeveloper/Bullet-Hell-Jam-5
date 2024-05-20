@@ -71,6 +71,8 @@ public class RandomBoxItemButton : MonoBehaviour, IPointerEnterHandler, IPointer
 
         itemDescription = item.Description;
         itemDescribeUI.text = "";
+
+        isIn = false;
     }
 
     public void OnItemButtonClicked()

@@ -25,15 +25,28 @@ namespace Audio
             private bool isPlaying = false;
 
             private AudioSource audioSource;
+            private float defaultAudioVolume;
+            private float volumeMultiplier = 0.5f;
 
-            public bool Initialize(AudioSource audioSource)
+            public bool Initialize(AudioSource audioSource, float volumeMultiplier = 0.5f)
             {
                 if (isInitialized) return false;
 
                 this.audioSource = audioSource;
                 audioSource.transform.position = Vector3.zero;
 
+                //Add default volume and volume mutiplier
+                defaultAudioVolume = this.audioSource.volume;
+                this.volumeMultiplier = volumeMultiplier;   
+
+                ChangeVolume(volumeMultiplier);
+
                 return true;
+            }
+
+            public void ChangeVolume(float volumeMultiplier)
+            {
+                this.audioSource.volume = defaultAudioVolume * volumeMultiplier;
             }
 
             public AudioSource GetAudioSource()
@@ -96,6 +109,10 @@ namespace Audio
         private List<AudioWrapper> audioToRemove = new(50);
         private List<(Vector3 pos, float time)> currentAudioPositions = new(50);
         private List<(Vector3 pos, float time)> audioPositionsToRemove = new(50);
+
+        [ReadOnly, SerializeField] float _SFXVolume = 1f;
+        public float SFXVolume { get => _SFXVolume/2f; }//Remap 0-2 to 0-1
+        public float BGMVolume { get => BG_Max_Volume / 100f; }
 
         protected override void Awake()
         {
@@ -186,7 +203,7 @@ namespace Audio
                 AudioSource newAudio = Instantiate(audioSource, Vector3.zero, Quaternion.identity, transform);
                 AudioWrapper audioWrapper = newAudio.AddComponent<AudioWrapper>();
                 audioWrapper.gameObject.SetActive(false);
-                audioWrapper.Initialize(newAudio);
+                audioWrapper.Initialize(newAudio, _SFXVolume);
 
                 audioPools[audioSource].Enqueue(audioWrapper);
             }
@@ -272,6 +289,27 @@ namespace Audio
 
         //    source.Play();
         //}
+
+        #region Volume Setting
+        public void SetBGMVolume(float volume)
+        {
+            bg_source.volume = volume;
+            BG_Max_Volume = volume * 100f;
+        }
+
+        public void SetSFXVolume(float volume)
+        {
+            foreach(KeyValuePair<AudioSource,Queue<AudioWrapper>> kinds in audioPools)
+            {
+                foreach(AudioWrapper audioWrapper in kinds.Value)
+                {
+                    //Remap 0-1 to 0-2
+                    audioWrapper.ChangeVolume(volume * 2f);
+                }
+            }
+        }
+
+        #endregion Volume Setting
 
         private void Update()
         {
