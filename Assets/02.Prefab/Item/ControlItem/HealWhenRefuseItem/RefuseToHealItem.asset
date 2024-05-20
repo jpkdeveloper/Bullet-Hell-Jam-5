@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemImage: {fileID: 21300000, guid: 49f151a5fec82e5429f42c0c0eb6d932, type: 3}
   description: Heals you when you refuse this item
-  healAmount: 1
-  refuseUI: Heal +1
+  healAmount: 2
+  refuseUI: Heal +2

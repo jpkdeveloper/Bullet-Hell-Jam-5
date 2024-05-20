@@ -537,7 +537,7 @@ MonoBehaviour:
     <AbilitySpeed>k__BackingField: {x: 0.1, y: 20}
     <AbilitySize>k__BackingField: {x: 0.25, y: 5}
   <EnemyModifierValues>k__BackingField:
-    <Health>k__BackingField: 15
+    <Health>k__BackingField: 8
     <Damage>k__BackingField: 1
     <CooldownReduction>k__BackingField: 15
     <MovementSpeed>k__BackingField: 10
