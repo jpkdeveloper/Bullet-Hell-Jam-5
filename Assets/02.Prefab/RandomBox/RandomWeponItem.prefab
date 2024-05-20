@@ -126,6 +126,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: f52fe6fb69d6e1e4b9ea9d1e88132278, type: 2}
   - {fileID: 11400000, guid: dc10cb7444db4d54988f15253a049065, type: 2}
   - {fileID: 11400000, guid: 3c76a7ee01e95cd45a79a70e99869e3b, type: 2}
+  - {fileID: 11400000, guid: 0befb7456024598458a331bc2c7e1aa6, type: 2}
+  - {fileID: 11400000, guid: 1f5df424f3c8bab4594d9f1d48ce6ddc, type: 2}
+  - {fileID: 11400000, guid: edd29e9307b27d04ab76b2e026bd8113, type: 2}
+  - {fileID: 11400000, guid: bbaa74f4d3083ba41ad721f5cb88c6fa, type: 2}
+  - {fileID: 11400000, guid: 8ba687ddcf68c554088fcdcc6df45ac8, type: 2}
   weaponPos: {fileID: 8855609716379499674}
   weaponScaleMultiplier: 1.7
 --- !u!1001 &5295199384492502821

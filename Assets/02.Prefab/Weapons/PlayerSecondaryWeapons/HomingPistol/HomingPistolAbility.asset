@@ -14,15 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <HitMask>k__BackingField: 18
   <ColliderMask>k__BackingField: 22
+  <AudioSource>k__BackingField: {fileID: 0}
+  <VFXData>k__BackingField:
+    <ParticlePrimary>k__BackingField: {fileID: 11400000, guid: 7bede1dc24ece33469c7ec69dbcda895,
+      type: 2}
+    <ParticleHit>k__BackingField: {fileID: 11400000, guid: 8181cb2eb5b923b4e8867c4ac5f0c7e9,
+      type: 2}
   <AttributeData>k__BackingField:
     <Duration>k__BackingField: 4
-    <Damage>k__BackingField: 3
-    <Cooldown>k__BackingField: 0.8
-  <VFXData>k__BackingField:
-    <ParticlePrimary>k__BackingField: {fileID: 11400000, guid: d8906ff15088ea14b96c716eb1533ffd,
-      type: 2}
-    <ParticleHit>k__BackingField: {fileID: 11400000, guid: fa02773a36c55f7418276b5a2e5246b0,
-      type: 2}
+    <Damage>k__BackingField: 6
+    <Cooldown>k__BackingField: 0.6
   <CompositionData>k__BackingField:
     relativeStartLocation: 0
     <LocalCoordinates>k__BackingField: 1
@@ -79,27 +80,27 @@ MonoBehaviour:
     <SpreadAngle>k__BackingField: 33
     <MaximumSpreadAngle>k__BackingField: 35
   <SizeData>k__BackingField:
-    baseSize: 0.8
+    baseSize: 0.5
     sizeCurveMultiplier:
       serializedVersion: 2
       m_Curve:
       - serializedVersion: 3
         time: 0
         value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
+        inSlope: 1
+        outSlope: 1
+        tangentMode: 34
         weightedMode: 0
         inWeight: 0
-        outWeight: 0
+        outWeight: 0.33333334
       - serializedVersion: 3
         time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
+        value: 2
+        inSlope: 1
+        outSlope: 1
+        tangentMode: 34
         weightedMode: 0
-        inWeight: 0
+        inWeight: 0.33333334
         outWeight: 0
       m_PreInfinity: 2
       m_PostInfinity: 2
@@ -186,27 +187,27 @@ MonoBehaviour:
     chainRange: 1
     chainFallback: 0
   <MovementData>k__BackingField:
-    baseSpeed: 30.4
+    baseSpeed: 20
     speedMultiplier:
       serializedVersion: 2
       m_Curve:
       - serializedVersion: 3
         time: 0
         value: 1
-        inSlope: 0
-        outSlope: 0
+        inSlope: 1
+        outSlope: 1
         tangentMode: 34
         weightedMode: 0
         inWeight: 0
-        outWeight: 0
+        outWeight: 0.33333334
       - serializedVersion: 3
         time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
+        value: 2
+        inSlope: 1
+        outSlope: 1
         tangentMode: 34
         weightedMode: 0
-        inWeight: 0
+        inWeight: 0.33333334
         outWeight: 0
       m_PreInfinity: 2
       m_PostInfinity: 2
