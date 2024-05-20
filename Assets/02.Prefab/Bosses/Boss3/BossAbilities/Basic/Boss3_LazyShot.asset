@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b45b5fc07a32f5542949710254eafd95, type: 3}
   m_Name: Boss3_LazyShot
   m_EditorClassIdentifier: 
-  <HitMask>k__BackingField: 8
+  <HitMask>k__BackingField: 10
   <ColliderMask>k__BackingField: 12
   <AudioSource>k__BackingField: {fileID: 7979767179307744419, guid: b725144a7e10f2046ad324273a844917,
     type: 3}
