@@ -1,3 +1,4 @@
+using Audio;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -37,6 +38,7 @@ public class GameClearUI : MonoBehaviour
     {
         ResetManager();
 
+        AudioManager.Instance.ChangeBGMusicState(BGMusic.MainMenu);
         SceneManager.LoadScene("MENU");
     }
 
@@ -44,6 +46,7 @@ public class GameClearUI : MonoBehaviour
     {
         ResetManager();
 
+        AudioManager.Instance.ChangeBGMusicState(BGMusic.Game);
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
 
     }

@@ -46,6 +46,7 @@ public class GameOverUI : MonoBehaviour
     {
         ResetManager();
 
+        AudioManager.Instance.ChangeBGMusicState(BGMusic.Game);
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         
     }
