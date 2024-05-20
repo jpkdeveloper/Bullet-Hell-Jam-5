@@ -16,6 +16,8 @@ public class MenuUI : MonoBehaviour
 
     private List<(TMP_Text, Color)> textRefs = new(10);
 
+    [SerializeField] GameObject currentUI;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -87,5 +89,14 @@ public class MenuUI : MonoBehaviour
 #else
         Application.Quit();
 #endif
+    }
+
+    public void ChangeUI(GameObject ui)
+    {
+        currentUI.SetActive(false);
+
+        currentUI = ui;
+
+        currentUI.SetActive(true);
     }
 }

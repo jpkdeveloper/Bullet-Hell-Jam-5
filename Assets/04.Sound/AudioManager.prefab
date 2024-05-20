@@ -59,6 +59,7 @@ MonoBehaviour:
   poolExtension: 25
   audioSourceTest: {fileID: 7979767179307744419, guid: b725144a7e10f2046ad324273a844917,
     type: 3}
+  _SFXVolume: 1
 --- !u!1 &3875614912343727864
 GameObject:
   m_ObjectHideFlags: 0
