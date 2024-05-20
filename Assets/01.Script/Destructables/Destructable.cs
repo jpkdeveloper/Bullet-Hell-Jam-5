@@ -16,7 +16,12 @@ namespace Entities
         public virtual Guid TargetID { get; protected set; }
         public bool IsActive { get; protected set; } = false;
         [SerializeField, ReadOnly, Header("CurrentStats")] protected int _currentHealth = 0;
+        int maxHp;
         [SerializeField] protected ParticleSO deathParticles;
+
+        [SerializeField] List<GameObject> rewards;
+
+        Renderer rd;
 
         public int CurrentHealth
         {
@@ -24,7 +29,11 @@ namespace Entities
             {
                 if (!IsActive) return;
 
-                if (value < _currentHealth) _currentHealth--;//Damage only with 1 hp per one damage
+                if (value < _currentHealth)
+                {
+                    _currentHealth--;//Damage only with 1 hp per one damage
+                    rd.material.SetFloat("_Amount", 0.5f - (float)_currentHealth / maxHp * 0.5f);
+                }
 
                 else _currentHealth = value;
 
@@ -47,6 +56,10 @@ namespace Entities
             system.SetOrientation(transform.position, transform.rotation);
             system.Activate();
             Destroy(gameObject);
+
+            Vector3 pos = this.transform.position;
+            pos.y = 0;
+            Instantiate(rewards[UnityEngine.Random.Range(0, rewards.Count)], pos, Quaternion.identity);
         }
 
 
@@ -54,6 +67,10 @@ namespace Entities
         {
             IsActive = true;
             CurrentHealth = DestructableSO.DefaultHealth;
+
+            rd = gameObject.GetComponent<Renderer>();
+
+            maxHp = _currentHealth;
         }
     }
 

@@ -428,7 +428,7 @@ MonoBehaviour:
   valuableItems:
   - {fileID: 9156282005194411330, guid: 680d1ab35e32dac488b4d3054dc0e9f8, type: 3}
   - {fileID: 8314565770687075771, guid: 1f768bb35dfc89142abff252a3d8e80f, type: 3}
-  valuableItemDropPercentage: 5
+  valuableItemDropPercentage: 10
   EnemySOTest: {fileID: 0}
   attackDelay: 2
   delayAfterAttack: 1

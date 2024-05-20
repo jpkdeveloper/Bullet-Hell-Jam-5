@@ -64,7 +64,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: e36b3ffbd3573174180f3dfc3eb2d5fd, type: 2}
+  - {fileID: 2100000, guid: ae526176406374f4e93f77abb91fbf70, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -139,3 +139,6 @@ MonoBehaviour:
     type: 2}
   _currentHealth: 0
   deathParticles: {fileID: 11400000, guid: e979f83a48337a64f9cbf87dca0cd94d, type: 2}
+  rewards:
+  - {fileID: 9156282005194411330, guid: 680d1ab35e32dac488b4d3054dc0e9f8, type: 3}
+  - {fileID: 8314565770687075771, guid: 1f768bb35dfc89142abff252a3d8e80f, type: 3}
