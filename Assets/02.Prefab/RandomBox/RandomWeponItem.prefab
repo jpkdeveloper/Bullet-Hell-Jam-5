@@ -122,11 +122,10 @@ MonoBehaviour:
   successUI: Success to Change Weapon
   failureUI: Weapon explode
   weaponDatas:
-  - {fileID: 11400000, guid: 1441129218a6c1149a8e2061656aeab5, type: 2}
-  - {fileID: 11400000, guid: 2ed3af54964bf154587e6a9d19eb8a7c, type: 2}
-  - {fileID: 11400000, guid: 9f5979ce38907bf45add8f6099202c9d, type: 2}
-  - {fileID: 11400000, guid: e338a6ce8f9628849aa9cf28c041c5ad, type: 2}
-  - {fileID: 11400000, guid: 833255ca228d77742b6fcb8c183920b7, type: 2}
+  - {fileID: 11400000, guid: c0469d740ea5d434ea6bd0cd9eb654b0, type: 2}
+  - {fileID: 11400000, guid: f52fe6fb69d6e1e4b9ea9d1e88132278, type: 2}
+  - {fileID: 11400000, guid: dc10cb7444db4d54988f15253a049065, type: 2}
+  - {fileID: 11400000, guid: 3c76a7ee01e95cd45a79a70e99869e3b, type: 2}
   weaponPos: {fileID: 8855609716379499674}
   weaponScaleMultiplier: 1.7
 --- !u!1001 &5295199384492502821
