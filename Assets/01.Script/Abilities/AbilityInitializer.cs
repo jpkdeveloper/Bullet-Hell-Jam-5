@@ -7,6 +7,7 @@ using Modifications;
 using static AbilityTools;
 using System.Collections;
 using Audio;
+using static Audio.AudioManager;
 
 namespace Abilities
 {
@@ -113,6 +114,7 @@ namespace Abilities
         [SerializeField, ReadOnly] int currentActive = 0;
 
         readonly Queue<AbilityObject> abilityPool = new();
+        private HashSet<AbilityObject> currentDequeuedObjects = new(50);
 
         public Coroutine Initialize(AbilityCastingData castingData)
         {
@@ -427,6 +429,7 @@ namespace Abilities
             }
 
             AbilityObject ability = abilityPool.Dequeue();
+            currentDequeuedObjects.Add(ability);
             currentActive++;
 
             ability.AssignAbility(castingData, initializeData);
@@ -436,6 +439,7 @@ namespace Abilities
         {
             ability.gameObject.SetActive(false);
             abilityPool.Enqueue(ability);
+            currentDequeuedObjects.Remove(ability);
             currentActive--;
         }
 
@@ -448,6 +452,17 @@ namespace Abilities
                 newAbility.gameObject.SetActive(false);
                 abilityPool.Enqueue(newAbility);
                 poolSize++;
+            }
+        }
+
+        public void ReturnAllAbilityObjects()
+        {
+            List<AbilityObject> objectsToExpire = new(currentDequeuedObjects);
+
+            // Iterate over the copy
+            foreach (AbilityObject abilityObject in objectsToExpire)
+            {
+                abilityObject.ExpireAbility();
             }
         }
     }

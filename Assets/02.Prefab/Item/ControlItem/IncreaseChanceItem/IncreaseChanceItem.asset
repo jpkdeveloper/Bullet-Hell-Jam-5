@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: IncreaseChanceItem
   m_EditorClassIdentifier: 
   itemImage: {fileID: 21300000, guid: fe4eec60f460a8c4aa8eb63ddd973a1f, type: 3}
-  description: Increase the chance of Item
+  description: Increases your chance at this item

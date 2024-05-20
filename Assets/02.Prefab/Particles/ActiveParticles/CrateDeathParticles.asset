@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9c63125062cb4bb4da235f2ddc09ab22, type: 3}
-  m_Name: CreateDeathParticles
+  m_Name: CrateDeathParticles
   m_EditorClassIdentifier: 
   <ParticleSystemPrefab>k__BackingField: {fileID: 8537537692348187239, guid: a527a5c6cae8403439d6b536a4c74745,
     type: 3}

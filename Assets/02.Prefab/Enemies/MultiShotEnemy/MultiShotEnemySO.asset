@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0fffb2185d197ec4397bd75ecc212c6c, type: 3}
   m_Name: MultiShotEnemySO
   m_EditorClassIdentifier: 
-  <DefaultHealth>k__BackingField: 5
+  <DefaultHealth>k__BackingField: 14
   <DefaultMovementSpeed>k__BackingField: 3
   <EnemyPrefab>k__BackingField: {fileID: 1589202529237190735, guid: 441c8832d8a70ae4faae24453b1c8e28,
     type: 3}

@@ -25,6 +25,11 @@ namespace Entities
         [Header("Controller Components")]
         [SerializeField, Range(1, 20)] private float inputSmoothing = 8f;
 
+        [Header("Invincibility Component")]
+        [SerializeField, Range(0, 20)] float invincibilityDuration = 1.5f;
+        float invincibilityTimer = 0f;
+        bool isInvincible = false;
+
         private Vector3 raw_input;
         private Vector3 calculated_input;
         private Vector3 world_input;
@@ -42,6 +47,13 @@ namespace Entities
 
                 if (_currentHealth > value)
                 {
+                	if (isInvincible)
+                    {
+                        return;
+                    }
+                	isInvincible = true;
+                    invincibilityTimer = invincibilityDuration;
+                	
                     _currentHealth -= 1;//Damage only with 1 hp per one damage
                     HitEffect();
                 }
@@ -137,6 +149,19 @@ namespace Entities
             world_input = model.transform.InverseTransformDirection(calculated_input.ToIso()).normalized * 2f;
             anim.SetFloat("x", world_input.x);
             anim.SetFloat("y", world_input.z);
+
+
+            if (isInvincible)
+            {
+   
+                invincibilityTimer -= Time.deltaTime;
+
+                if (invincibilityTimer <= 0f)
+                {
+
+                    isInvincible = false;
+                }
+            }
 
             if (Input.GetMouseButton(0))
             {

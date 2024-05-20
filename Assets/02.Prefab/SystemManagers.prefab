@@ -408,9 +408,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <AvailableBosses>k__BackingField:
+  - {fileID: 11400000, guid: c98699e1b1f16274cb6db72dabe2201e, type: 2}
   - {fileID: 11400000, guid: 15c66569390fba14593062f21d3c7e52, type: 2}
-  - {fileID: 11400000, guid: c98699e1b1f16274cb6db72dabe2201e, type: 2}
-  - {fileID: 11400000, guid: c98699e1b1f16274cb6db72dabe2201e, type: 2}
+  - {fileID: 11400000, guid: f906ac2a27397ea4aa3af31696f516e1, type: 2}
   <NodeLocations>k__BackingField:
   - {fileID: 6960420897019222691}
   - {fileID: 1709063192538067652}
@@ -1368,9 +1368,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6cbcbac4c3fadf947aa40e69fc4a0d1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  <ParticleSystemPreloadData>k__BackingField: []
-  initalPoolSize: 5
-  poolExtension: 5
+  <ParticleSystemPreloadData>k__BackingField:
+  - {fileID: 11400000, guid: ea81a897c0a179e4192716903ce1bf91, type: 2}
+  - {fileID: 11400000, guid: e979f83a48337a64f9cbf87dca0cd94d, type: 2}
+  - {fileID: 11400000, guid: 5b43217ddf384bb47baf922bef6f4b70, type: 2}
+  - {fileID: 11400000, guid: bc641468a99e3d44095503ad76855113, type: 2}
+  - {fileID: 11400000, guid: a7209a4717144784590d13f81f039127, type: 2}
+  - {fileID: 11400000, guid: a3cfecda35c2b734cbd093e2c03fa6f0, type: 2}
+  - {fileID: 11400000, guid: b852ca66ba70e9c4198434dfde4cc538, type: 2}
+  - {fileID: 11400000, guid: 84365ee30a63a2a4fabcb245d2b12b7a, type: 2}
+  - {fileID: 11400000, guid: 32ebc7415d4bf4f40b146ec96179bf08, type: 2}
+  - {fileID: 11400000, guid: 4a03a22cec303654299d7e078b935f7c, type: 2}
+  - {fileID: 11400000, guid: a0199857103916241a98ba26f9a1c0cf, type: 2}
+  - {fileID: 11400000, guid: 8181cb2eb5b923b4e8867c4ac5f0c7e9, type: 2}
+  - {fileID: 11400000, guid: 7bede1dc24ece33469c7ec69dbcda895, type: 2}
+  - {fileID: 11400000, guid: fa02773a36c55f7418276b5a2e5246b0, type: 2}
+  - {fileID: 11400000, guid: d8906ff15088ea14b96c716eb1533ffd, type: 2}
+  initalPoolSize: 150
+  poolExtension: 50
   testParticleSO: {fileID: 11400000, guid: 2d9479e20ee1c124ab481c50294e8476, type: 2}
   testSpawnLocation: {x: 0, y: 0, z: 0}
 --- !u!1 &7583754772207269119

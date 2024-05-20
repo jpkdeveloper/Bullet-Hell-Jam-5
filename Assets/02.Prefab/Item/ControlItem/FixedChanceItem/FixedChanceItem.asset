@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: FixedChanceItem
   m_EditorClassIdentifier: 
   itemImage: {fileID: 21300000, guid: f6ca7837cc857c64cabf646ce86ce0fd, type: 3}
-  description: Show the finial chance
+  description: Shows your absolute chance to gain this item
