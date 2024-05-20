@@ -688,6 +688,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: AudioManager
       objectReference: {fileID: 0}
+    - target: {fileID: 5210791202798592800, guid: 4010fec36b7280348b38b9387f2821e8,
+        type: 3}
+      propertyPath: Game_BG_Clip
+      value: 
+      objectReference: {fileID: 8300000, guid: d202b91191f81024fb3b8a955a134f32, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
