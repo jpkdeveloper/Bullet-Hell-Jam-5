@@ -9,6 +9,7 @@ using UnityEngine.Events;
 using UnityEngine.Animations;
 using TMPro;
 using Particles;
+using System.Linq;
 
 public interface IEntity : IDamagable
 {
@@ -77,11 +78,20 @@ namespace Entities
         [SerializeField, ReadOnly] protected float movementSpeed = 1;
         public float MovementSpeed { get => movementSpeed; }
 
+        //DamagedEffectSetting
+        [Header("Effect Setting")]
+        SkinnedMeshRenderer meshRenderer;
+        [SerializeField] Material hitMaterial;
+        [SerializeField] float hitEffectDuration = 1f;
+        [SerializeField] AnimationCurve hitAnimCurve;
+        
+        Material[] defaultMaterials;
+
         [Header("Entity Events")]
         public UnityEvent<int> OnHealthChanged;
 
         public abstract int CurrentHealth { get; set; }
-
+        
         protected virtual void Start()
         {
             ConstraintSource source = new ConstraintSource
@@ -96,6 +106,10 @@ namespace Entities
 
             //Add weapon model to models hand
             SetWeaponModel();
+
+
+            //Set default Effect setting
+            InitEffect();
         }
 
         protected virtual void SetWeaponModel()
@@ -106,8 +120,6 @@ namespace Entities
             if (!WeaponPrimarySO) return;
 
             if (!WeaponPrimarySO.WeaponMeodelPrefab) return;
-
-            Debug.Log("In");
 
             //Find hand transform in model
 
@@ -167,11 +179,103 @@ namespace Entities
             //Call OnDestroyed Events and remove all event listeners
             OnEntityDestroyed.Invoke();
             OnEntityDestroyed.RemoveAllListeners();
+
+            ChangeToDefaultMaterial();
         }
 
 
         #endregion Destroy Setting
 
+        #region Effect Setting
+        bool started = false;
+
+        protected void InitEffect()
+        {
+            if (meshRenderer == null) meshRenderer = anim.gameObject.GetComponentInChildren<SkinnedMeshRenderer>();
+            if(meshRenderer == null ) meshRenderer = GetComponentInChildren<SkinnedMeshRenderer>();
+
+            defaultMaterials = (Material[])meshRenderer.materials.Clone();
+            
+            started = false;
+            StartCoroutine(StartedCheck());
+        }
+        
+        IEnumerator StartedCheck()
+        {
+            yield return new WaitForSeconds(0.2f);
+            started = true;
+        }
+
+
+        void ChangeToHitMaterial(float hit)
+        {
+            Material[] tempMats = new Material[defaultMaterials.Length];
+
+            for (int i = 0; i < defaultMaterials.Length; i++)
+            {
+                tempMats[i] = hitMaterial;
+            }
+
+            meshRenderer.materials = tempMats;
+
+            for (int i=0;i<defaultMaterials.Length; i++)
+            {
+                Debug.Log("Change");
+
+                meshRenderer.materials[i].SetFloat("_HitValue", hit);
+            }
+        }
+
+        void ChangeToDefaultMaterial()
+        {
+            StopCoroutine(hitEffect());
+            meshRenderer.materials = defaultMaterials;
+        }
+
+        protected void HitEffect()
+        {
+            if (!started) return;
+            if (hitMaterial == null) return;
+
+            ChangeToHitMaterial(-1);
+
+            StopCoroutine(hitEffect());
+            StartCoroutine(hitEffect());
+        }
+
+        protected void HealEffect()
+        {
+            if (!started) return;
+            if (hitMaterial == null) return;
+
+            ChangeToHitMaterial(1);
+
+            StopCoroutine(hitEffect());
+            StartCoroutine(hitEffect());
+        }
+
+        IEnumerator hitEffect()
+        {
+            Debug.Log("Hit");
+
+            float _time = 0f;
+
+            while(_time < hitEffectDuration)
+            {
+                for(int i=0; i<defaultMaterials.Length; i++)
+                {
+                    meshRenderer.materials[i].SetFloat("_Value", hitAnimCurve.Evaluate(_time / hitEffectDuration));
+                }
+
+                _time += Time.deltaTime;
+                yield return null;
+            }
+
+            Debug.Log("Hit End");
+            ChangeToDefaultMaterial();
+        }
+
+        #endregion Effect Setting
 
         protected virtual void Update()
         {

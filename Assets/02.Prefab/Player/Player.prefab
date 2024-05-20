@@ -425,20 +425,46 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c977720eda506348918308e5435ad1d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  model: {fileID: 7698466709345837716}
-  headAim: {fileID: 7698466709345837716}
-  anim: {fileID: 5162336185176442843}
+  model: {fileID: 0}
+  headAim: {fileID: 0}
+  anim: {fileID: 0}
   turnSpeed: 720
   animationSpeed: 25
   deathParticles: {fileID: 11400000, guid: 32ebc7415d4bf4f40b146ec96179bf08, type: 2}
-  healthBar: {fileID: 5271199541952109835}
-  healthText: {fileID: 3706285717087760638}
-  healthBarRotConstraint: {fileID: 7882676309392531813}
+  healthBar: {fileID: 0}
+  healthText: {fileID: 0}
+  healthBarRotConstraint: {fileID: 0}
   <WeaponPrimarySO>k__BackingField: {fileID: 11400000, guid: a1aad5108eb4a4845b431c7d88129e08,
     type: 2}
   _currentHealth: 1
   _maxHealth: 1
   movementSpeed: 1
+  hitMaterial: {fileID: 2100000, guid: 0bd26568cbcf91444bbf68729b1fa68d, type: 2}
+  hitEffectDuration: 1
+  hitAnimCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: -2.655673
+      outSlope: -2.655673
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.031001952
+    - serializedVersion: 3
+      time: 0.9992241
+      value: 0.006608944
+      inSlope: -0.023297029
+      outSlope: -0.023297029
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.042478632
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
   OnHealthChanged:
     m_PersistentCalls:
       m_Calls:
@@ -458,7 +484,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   playerSO: {fileID: 11400000, guid: da052c53365d39649aae6b05b5bcdff8, type: 2}
-  rigidBody: {fileID: 4924013388121192458}
+  rigidBody: {fileID: 0}
   camFollow: {fileID: 0}
   dirToMouse: {x: 0, y: 0, z: 0}
   inputSmoothing: 8
@@ -1120,9 +1146,3 @@ MonoBehaviour:
   - m_Rig: {fileID: 6821718111418739301}
     m_Active: 1
   m_Effectors: []
---- !u!95 &5162336185176442843 stripped
-Animator:
-  m_CorrespondingSourceObject: {fileID: 9500000, guid: d917c7129a9e4c74e84188b278d96de7,
-    type: 3}
-  m_PrefabInstance: {fileID: 5162336185167033019}
-  m_PrefabAsset: {fileID: 0}

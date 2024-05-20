@@ -40,8 +40,16 @@ namespace Entities
             {
                 if (!IsActive) return;
 
-                if (_currentHealth > value) _currentHealth -= 1;//Damage only with 1 hp per one damage
-                else _currentHealth = value;
+                if (_currentHealth > value)
+                {
+                    _currentHealth -= 1;//Damage only with 1 hp per one damage
+                    HitEffect();
+                }
+                else
+                {
+                    _currentHealth = value;
+                    HealEffect();
+                }
 
                 _currentHealth = _currentHealth < 0 ? 0 : _currentHealth;
 
@@ -105,6 +113,9 @@ namespace Entities
 
         protected override void Start()
         {
+            //Set default Effect setting
+            InitEffect();
+
             AssignEntity(playerSO);
 
             mainCamera = Camera.main;
@@ -114,6 +125,8 @@ namespace Entities
 
             //Add weapon model to models hand
             SetWeaponModel();
+
+            Debug.Log("In");
         }
 
         protected override void Update()
