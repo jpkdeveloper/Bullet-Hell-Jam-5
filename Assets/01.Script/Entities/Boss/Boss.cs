@@ -96,15 +96,7 @@ namespace Entities
 
         protected override void Start()
         {
-            ConstraintSource source = new ConstraintSource
-            {
-                sourceTransform = EnemyManager.Instance.transform,
-                weight = 1,
-            };
-
-            healthBarRotConstraint.weight = 1;
-            healthBarRotConstraint.AddSource(source);
-            healthBarRotConstraint.constraintActive = true;
+            base.Start();
 
             if (BossSOTest != null)
             {
